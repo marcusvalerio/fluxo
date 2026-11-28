@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef } from "react"
 import { useReducedMotion } from "framer-motion"
+import { fantasiaMarkup, fantasiaRosto, type Fantasia } from "@/lib/fantasia"
 import { lightsBack, lightsFront } from "@/lib/natal"
 import { COFRE, COFRINHO_COLOR, COFRINHO_DARK, COFRINHO_LEGS, SHAPES, type CofrinhoState, type ShapeSpec } from "@/lib/cofrinho"
 
@@ -42,10 +43,12 @@ export interface CofrinhoProps {
   lights?: boolean
   /** Perninhas: só quando ele está sentado em cima do +. */
   legs?: boolean
+  /** Fantasia de Natal: árvore ou floco de neve, só a cara de fora. */
+  fantasia?: Fantasia | null
 }
 
 /** O Fluximetro. Troca de forma de um jeito contínuo, sem saltos, quando `state` muda. */
-export function Cofrinho({ state = "normal", swing = false, follow = false, className, label = "Fluximetro", lights = false, legs: withLegs = false }: CofrinhoProps) {
+export function Cofrinho({ state = "normal", swing = false, follow = false, className, label = "Fluximetro", lights = false, legs: withLegs = false, fantasia = null }: CofrinhoProps) {
   const reduced = !!useReducedMotion()
   const svg = useRef<SVGSVGElement>(null)
   const body = useRef<SVGGElement>(null)
@@ -175,6 +178,10 @@ export function Cofrinho({ state = "normal", swing = false, follow = false, clas
     return () => clearTimeout(decoTimer)
   }, [state, reduced, withLegs])
 
+  // a fantasia só cabe quando ele está na forma de cofrinho; nas outras formas ela some
+  const vestido = !!fantasia && SHAPES[state].body[0] === COFRE
+  const fade = { transition: "opacity .35s ease" }
+  if (vestido) lights = false
   return (
     <svg ref={svg} viewBox="-10 -10 120 120" role="img" aria-label={label} className={className} style={{ overflow: "visible", display: "block" }}>
       <g ref={legs} className={swing && !reduced ? "cf-swing" : undefined} style={{ opacity: withLegs ? 1 : 0, transition: "opacity .35s ease" }}>
@@ -189,8 +196,11 @@ export function Cofrinho({ state = "normal", swing = false, follow = false, clas
           <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" />
         </filter>
       </defs>
-      <g filter={`url(#${gooId})`}><g ref={body}><path d={COFRE} fill={COFRINHO_COLOR} /></g></g>
-      <g ref={deco} className="text-ink" dangerouslySetInnerHTML={{ __html: decoMarkup("slot") }} />
+      <g style={{ ...fade, opacity: vestido ? 0 : 1 }}>
+        <g filter={`url(#${gooId})`}><g ref={body}><path d={COFRE} fill={COFRINHO_COLOR} /></g></g>
+        <g ref={deco} className="text-ink" dangerouslySetInnerHTML={{ __html: decoMarkup("slot") }} />
+      </g>
+      {fantasia && <g style={{ ...fade, opacity: vestido ? 1 : 0 }} dangerouslySetInnerHTML={{ __html: fantasiaMarkup(fantasia) }} />}
       <g ref={eyes} style={{ transition: "transform .68s cubic-bezier(.65,0,.35,1), opacity .3s ease" }}>
         <g ref={open} style={{ transition: "opacity .3s ease" }}>
           <ellipse cx="42" cy="47" rx="3.8" ry="5" fill="#F7F7F7" />
@@ -201,6 +211,7 @@ export function Cofrinho({ state = "normal", swing = false, follow = false, clas
           <path d="M34 48q6-8 12 0M54 48q6-8 12 0" stroke="#fff" strokeWidth="3.6" fill="none" strokeLinecap="round" />
         </g>
       </g>
+      {fantasia && <g style={{ ...fade, opacity: vestido && state === "normal" ? 1 : 0 }} dangerouslySetInnerHTML={{ __html: fantasiaRosto() }} />}
       {lights && <g dangerouslySetInnerHTML={{ __html: lightsFront(50, 47, 34) }} />}
       <g ref={coin} style={{ opacity: 0 }}>
         <circle cx="50" cy="0" r="7" fill="#F7F7F7" stroke="#8FA4D0" strokeWidth="2" /><path d="M47.5 -2.5h5" stroke="#8FA4D0" strokeWidth="1.6" strokeLinecap="round" />

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { BellRing, CalendarClock, MessageCircleHeart, TrendingUp } from "lucide-react"
 import type { CofrinhoState } from "@/lib/cofrinho"
 import { Cofrinho } from "./cofrinho"
+import { fantasiaDoDia } from "@/lib/fantasia"
 import { Sheet } from "./ui"
 import type { Snapshot } from "@/lib/types"
 import type { Analysis } from "@/lib/finance"
@@ -109,7 +110,7 @@ export function FluximetroBuddy({ ready, hello, snap, a, natal = false }: { read
         animate={reduced ? { opacity: 1 } : { y: [null, 0, -26, 0], rotate: [null, 8, -4, 0], scaleX: [1, 1.14, 0.95, 1], scaleY: [1, 0.82, 1.06, 1] }}
         transition={reduced ? { duration: 0.3 } : { duration: 1.1, times: [0, 0.62, 0.8, 1], ease: ["easeIn", "easeOut", "easeIn"] }}
         onAnimationComplete={() => setLanded(true)} style={{ transformOrigin: "50% 100%" }}>
-        <Cofrinho state={state} swing follow legs label="" lights={natal} />
+        <Cofrinho state={state} swing follow legs label="" lights={natal} fantasia={natal ? fantasiaDoDia() : null} />
       </motion.button>
 
       <AnimatePresence>
