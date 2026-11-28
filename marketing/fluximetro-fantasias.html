@@ -8,11 +8,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: brincalhão, de vitrine de doce de Natal
-   IDEA: caixa de presente aberta com papel de seda, o bonequinho dentro
+   IDEA: bonequinho de massinha numa vitrine clara
    PICTURE: os dois Fluximetros fantasiados, em volume de massinha, olhando de lado
-   COLOUR and TYPE: vermelho de caixa, papel off-white, azul Tinta da marca; Syne + Inter
-   LAYOUT: título curto, duas caixas lado a lado, controles embaixo */
-:root{color-scheme:light dark;--bg:light-dark(#ECE8E3,#17151A);--ink:light-dark(#1B2440,#F1EEE9);--mute:light-dark(#6B6A72,#A9A6AE);--box:#D8222B;--boxd:#A8141C;--card:light-dark(#F6F3EF,#221F26)}
+   COLOUR and TYPE: vermelho e cinza das roupas, fundo claro, azul Tinta da marca; Syne + Inter
+   LAYOUT: título curto, duas figuras lado a lado, controles embaixo */
+:root{color-scheme:light dark;--bg:light-dark(#EEEBE7,#1B191E);--ink:light-dark(#1B2440,#F1EEE9);--mute:light-dark(#6B6A72,#A9A6AE);--box:#D8222B;--boxd:#A8141C;--card:light-dark(#F6F3EF,#221F26)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -21,12 +21,7 @@ h1{font:800 clamp(32px,5vw,52px)/1.05 Syne,sans-serif;margin:0 0 8px;text-wrap:b
 p.lead{color:var(--mute);margin:0 0 32px;max-width:60ch}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
-.caixa{position:relative;aspect-ratio:1/1.05;border-radius:6px;background:linear-gradient(160deg,var(--box),var(--boxd));padding:7%;box-shadow:0 30px 60px -25px rgb(80 0 0/.55)}
-.caixa::before{content:"";position:absolute;inset:7%;border-radius:4px;background:
- radial-gradient(120% 80% at 30% 20%,#E8323A 0 30%,transparent 60%),
- radial-gradient(90% 70% at 80% 85%,#B8121B 0 30%,transparent 70%),
- conic-gradient(from 40deg at 55% 50%,#C91A23,#E43139,#B3121A,#D9262E,#A80F17,#E23038,#C91A23);
- box-shadow:inset 0 10px 30px rgb(0 0 0/.35)}
+.caixa{position:relative;aspect-ratio:1/1.05}
 .caixa svg{position:relative;width:100%;height:100%;display:block;cursor:pointer;overflow:visible}
 .nome{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;gap:12px;flex-wrap:wrap}
 .nome b{font:800 22px/1.1 Syne,sans-serif}
@@ -52,8 +47,8 @@ p.lead{color:var(--mute);margin:0 0 32px;max-width:60ch}
   </div>
   <div class="ctrl" role="group" aria-label="Cor da cara">
     <span>Cor da cara</span>
-    <button id="c-azul" aria-pressed="true">Azul do Fluximetro</button>
-    <button id="c-pele" aria-pressed="false">Pele, como na foto</button>
+    <button id="c-azul" aria-pressed="false">Azul do Fluximetro</button>
+    <button id="c-pele" aria-pressed="true">Pele, como na foto</button>
   </div>
   <p class="nota">Rascunho pra aprovar o visual. Depois de aprovado, esse desenho vai pro app no lugar da versão chapada.</p>
 </main>
@@ -94,7 +89,8 @@ function cara(svg,cx,cy,rx,ry,olhar){
    ${[-1,1].map(s=>`<g class="olho">
      <ellipse cx="${cx+s*12}" cy="${cy-1}" rx="7.4" ry="6.4" fill="#F4F1EC"/>
      <g class="pupila"><circle cx="${cx+s*12}" cy="${cy}" r="3.6" fill="#232029"/><circle cx="${cx+s*12-1.2}" cy="${cy-1.3}" r="1" fill="#fff"/></g>
-     <path class="palpebra" d="M${cx+s*12-9} ${cy-9}H${cx+s*12+9}V${cy-1.6}Q${cx+s*12} ${cy-3.4+s*.8} ${cx+s*12-9} ${cy-1.6+s*1.4}Z"/>
+     <clipPath id="ol-${svg}${s}"><ellipse cx="${cx+s*12}" cy="${cy-1}" rx="7.4" ry="6.4"/></clipPath>
+     <path clip-path="url(#ol-${svg}${s})" class="palpebra" d="M${cx+s*12-9} ${cy-9}H${cx+s*12+9}V${cy-1.6}Q${cx+s*12} ${cy-3.4+s*.8} ${cx+s*12-9} ${cy-1.6+s*1.4}Z"/>
      <path d="M${cx+s*12-7.6} ${cy-1.6+s*.7}Q${cx+s*12} ${cy-3.6} ${cx+s*12+7.6} ${cy-1.6-s*.7}" stroke="#2A2230" stroke-opacity=".55" stroke-width="1.3" fill="none" stroke-linecap="round"/>
    </g>`).join('')}
    ${[[-4,4],[-6.5,6.2],[-2.2,7.2],[4,4.4],[6.4,6.6],[2.4,7.6],[-8.5,3.6],[8.4,3.8]].map(([x,y])=>`<circle cx="${cx+x}" cy="${cy+y}" r=".75" class="sarda"/>`).join('')}
@@ -127,15 +123,17 @@ function arvore(){
   const neve='M84 52C90 40 110 40 116 52C113 55 111 52 109 56C107 53 105 58 102 55C99 58 97 54 94 57C92 53 89 57 87 54C86 56 85 54 84 52Z'
   const face=[100,120,27,17]
   return `${defs}
-  <ellipse cx="100" cy="182" rx="78" ry="10" fill="#4a0008" opacity=".55" filter="url(#sombra)"/>
+  <ellipse cx="100" cy="182" rx="78" ry="10" fill="#3a2a2a" opacity=".35" filter="url(#sombra)"/>
   <g class="pulo"><g filter="url(#clay)">
     <path d="${corpo}" fill="${R}" stroke="${R}" stroke-width="4" stroke-linejoin="round"/>
     ${espinhos}
     <rect x="97" y="22" width="6" height="14" rx="3" fill="${R}"/>
     <path d="${estrela}" fill="${R}" stroke="${R}" stroke-width="4" stroke-linejoin="round"/>
   </g>
-  <g>${bolinhasDentro(corpo,46,1.6,4.6,'#C4213B',face)}</g>
+  <g filter="url(#clay)">${bolinhasDentro(corpo,70,1.4,4.2,'#A80F27',face)}</g>
   <g opacity=".55">${bolinhasDentro(corpo,40,.5,1,'#fff',face)}</g>
+  <mask id="ma"><path d="${corpo}" fill="#fff"/></mask>
+  <rect width="200" height="210" filter="url(#frost)" mask="url(#ma)" opacity=".22"/>
   <path d="${neve}" fill="#F6F1EE" filter="url(#clay)"/>
   ${bolinhasDentro(neve,10,.5,.9,'#fff',null)}
   ${cara('a',...face,'esq')}</g>`
@@ -150,7 +148,7 @@ function floco(){
   const bracos=[0,1,2,3,4,5].map(i=>`<path d="${braco}" transform="${rot(i)}"/>`).join('')
   const veias=[0,1,2,3,4,5].map(i=>`<path d="${veia}" transform="${rot(i)}"/>`).join('')
   return `${defs}
-  <ellipse cx="100" cy="186" rx="70" ry="9" fill="#4a0008" opacity=".5" filter="url(#sombra)"/>
+  <ellipse cx="100" cy="186" rx="70" ry="9" fill="#3a2a2a" opacity=".3" filter="url(#sombra)"/>
   <g class="pulo">
   <g filter="url(#clay)" fill="${G}" stroke="${G}" stroke-width="7" stroke-linejoin="round">${bracos}<circle cx="100" cy="104" r="40"/></g>
   <g stroke="#000" stroke-opacity=".16" stroke-width="3.2" fill="none" stroke-linecap="round" transform="translate(.6 1)">${veias}</g>
@@ -170,9 +168,9 @@ const tom=t=>{
   document.getElementById('c-azul').setAttribute('aria-pressed',!pele)
   document.getElementById('c-pele').setAttribute('aria-pressed',pele)
 }
-document.getElementById('c-azul').onclick=()=>tom('azul')
+document.getElementById('c-azul').onclick=()=>tom('pele')
 document.getElementById('c-pele').onclick=()=>tom('pele')
-tom('azul')
+tom('pele')
 
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches
 // olhar de lado, devagar, e piscar com a pálpebra caindo
