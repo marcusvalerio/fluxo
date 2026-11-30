@@ -37,9 +37,9 @@ Dois temas: **Papel** (claro) e **Noite** (escuro).
 
 ## Tipo
 
-- **Syne** só no título da tela (`page-title`, 32 px). Em nenhum outro lugar.
+- **Geist** (Vercel) só no título da tela (`page-title`, 28 px, peso 600). É estreita: o título cabe em uma linha a 390 px. Em nenhum outro lugar.
 - **Inter** em todo o resto. Números sempre com algarismos tabulares (`font-feature-settings: "tnum"`).
-- Escala: 12 · 13 · 15 · 17 · 20 · 32 · 48. Nada fora dela.
+- Escala: 12 · 13 · 15 · 17 · 20 · 28 · 32 · 48. Nada fora dela.
 - O número principal da tela usa `figure-hero` (48 px, peso 500). O símbolo `R$` vai a metade do tamanho, 62% de opacidade.
 
 ## Medidas
@@ -53,7 +53,7 @@ Dois temas: **Papel** (claro) e **Noite** (escuro).
 ## Estrutura de toda tela
 
 ```
-cabeçalho   rótulo 13 · título Syne 32 · uma ação à direita (44 px)
+cabeçalho   rótulo 13 · título Geist 28 · uma ação à direita (44 px)
 ↓ 32
 leitura     o número da tela (cartão de tinta ou cartão comum)
 ↓ 32
@@ -89,4 +89,4 @@ Traço de 1,75 px, pontas redondas, 20 px em linhas e 18 px em chips. Dentro de 
 
 ## O que não usar
 
-Mascote, emoji em interface, degradê, vidro, listras, sombra em cartão, mais de uma área grande de tinta por tela, Syne fora do título, texto em `faint`, cores de estado como enfeite.
+Mascote, emoji em interface, degradê, vidro, listras, sombra em cartão, mais de uma área grande de tinta por tela, Geist fora do título, texto em `faint`, cores de estado como enfeite.
