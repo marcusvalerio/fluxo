@@ -1,0 +1,1 @@
+O cartão de leitura mostra o número da tela com o medidor em régua; aparece uma vez, no Início. Fundo `leitura`, texto `on-leitura`, número em `figure-hero` com `R$` à metade. O medidor tem 30 traços de 3 px e um maior a cada 5; os acesos são o que ainda cabe.

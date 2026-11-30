@@ -1,0 +1,29 @@
+<!-- @dsCard height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Syne:wght@700&display=swap">
+<style>
+.cv{position:relative;width:960px;height:300px;background:var(--paper);overflow:hidden;font-family:var(--font-sans)}
+.cv svg{position:absolute;inset:0}
+.tinta{fill:var(--tinta)}.ink{fill:var(--ink)}.sky{fill:var(--sky)}.sunk{fill:var(--sunken)}
+.tk{stroke:var(--on-tinta);stroke-width:3;stroke-linecap:butt}.tk.off{opacity:.25}
+.rule{stroke:var(--line);stroke-width:1}
+.nm{position:absolute;left:48px;bottom:44px;max-width:440px}
+.nm h1{font-family:var(--font-display);font-weight:700;font-size:120px;line-height:.92;letter-spacing:-.04em;margin:0;color:var(--ink)}
+.nm p{margin:12px 0 0;font-size:14px;color:var(--mute)}
+</style>
+<div class="cv">
+<svg width="960" height="300" viewBox="0 0 960 300" aria-hidden="true">
+<!-- blocos: tinta 280×300 (marca, maior), ink 120×300, sky 96×144, sunken 96×156; raio 0 nas bordas que sangram, 22 (radius-lg) no canto livre
+     arranjo: faixas verticais desiguais sangrando pela direita, de x=480
+     padrão: régua de instrumento (30 traços, um maior a cada 5) dentro do bloco tinta — o sistema se descreve como instrumento de precisão e o medidor é a peça-assinatura
+     escalas: traço 3px, passo 8px (space-2), raio 22 (radius-lg) -->
+<rect class="sunk" x="480" y="144" width="96" height="156" rx="22"/>
+<rect class="sky" x="480" y="0" width="96" height="132" rx="22"/>
+<rect class="ink" x="588" y="0" width="92" height="300" rx="22"/>
+<rect class="tinta" x="692" y="0" width="268" height="300"/>
+<g id="ticks"></g>
+</svg>
+<div class="nm"><h1>Fluxo</h1><p>Instrumento de precisão para o dinheiro do mês.</p></div>
+</div>
+<script>
+{const g=document.getElementById('ticks'),N=30,cx=826,cy=232,fill=.4;let h='';for(let i=0;i<=N;i++){const a=Math.PI-(i/N)*Math.PI,c=Math.cos(a),s=Math.sin(a),maj=i%5===0,r1=maj?82:92,r2=108;h+='<line class="tk'+(i/N<=fill?'':' off')+'" x1="'+(cx+r1*c).toFixed(1)+'" y1="'+(cy-r1*s).toFixed(1)+'" x2="'+(cx+r2*c).toFixed(1)+'" y2="'+(cy-r2*s).toFixed(1)+'"/>'}g.innerHTML=h}
+</script>

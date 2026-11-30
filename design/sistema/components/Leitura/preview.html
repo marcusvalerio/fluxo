@@ -1,0 +1,16 @@
+<!-- @dsCard group="Peças" height=420 subtitle="O número da tela, com o medidor" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700&display=swap">
+<div class="fx" style="padding:16px;background:var(--paper);max-width:390px">
+  <section class="fx-card ink" aria-label="R$ 1.418,90 livres até dia 30">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="fx-label">Livre até dia 30</span><span class="fx-label num">Falta 1 dia</span>
+    </div>
+    <svg class="fx-gauge" id="g" viewBox="0 0 300 150" aria-hidden="true" style="margin-top:12px"></svg>
+    <p class="num fx-fig-hero" style="margin:-44px 0 0;text-align:center"><span class="cur">R$</span>1.418<span style="font-size:.5em;opacity:.62">,90</span></p>
+    <p style="margin:8px 0 0;text-align:center;font-size:13px;opacity:.85">Você pode gastar até <b class="num">R$ 1.418</b> por dia.</p>
+    <div class="num" style="display:flex;justify-content:space-between;margin-top:16px;font-size:12px;opacity:.7"><span>R$ 0</span><span>teto R$ 4.200</span></div>
+  </section>
+</div>
+<script>
+{const g=document.getElementById('g'),N=30,fill=.34;let h='';for(let i=0;i<=N;i++){const a=Math.PI-(i/N)*Math.PI,c=Math.cos(a),s=Math.sin(a),maj=i%5===0,r1=maj?112:118,r2=134;h+='<line class="'+(i/N<=fill?'on':'off')+'" x1="'+(150+r1*c).toFixed(1)+'" y1="'+(142-r1*s).toFixed(1)+'" x2="'+(150+r2*c).toFixed(1)+'" y2="'+(142-r2*s).toFixed(1)+'"/>'}g.innerHTML=h}
+</script>

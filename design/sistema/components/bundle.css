@@ -1,0 +1,82 @@
+/* Fluxo · Instrumento — componentes. Só tokens: nada de cor solta aqui. */
+.fx{font-family:var(--font-sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+.fx *{box-sizing:border-box}
+.fx .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.fx .cur{font-size:.5em;font-weight:500;color:currentColor;opacity:.62;margin-right:.18em;vertical-align:.32em}
+
+/* tela */
+.fx-screen{background:var(--paper);padding:24px var(--space-4) 32px;display:flex;flex-direction:column;gap:var(--space-8)}
+.fx-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-3)}
+.fx-eyebrow{font-size:13px;line-height:18px;color:var(--mute);margin:0 0 var(--space-1)}
+.fx-title{font-family:var(--font-display);font-size:32px;line-height:36px;font-weight:700;letter-spacing:-.03em;margin:0}
+
+/* seção */
+.fx-section{display:flex;flex-direction:column;gap:var(--space-3)}
+.fx-section-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 var(--space-1)}
+.fx-section-title{font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.01em;margin:0}
+.fx-link{font-size:13px;font-weight:600;color:var(--tinta);background:none;border:0;padding:0;min-height:var(--touch);cursor:pointer}
+
+/* cartão */
+.fx-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-5)}
+.fx-card.list{padding:0 var(--space-4)}
+.fx-card.ink{background:var(--leitura);border-color:transparent;color:var(--on-leitura)}
+.fx-label{font-size:13px;line-height:18px;font-weight:500;color:var(--mute)}
+.fx-card.ink .fx-label{color:var(--on-leitura);opacity:.78}
+
+/* números */
+.fx-fig-hero{font-size:48px;line-height:52px;font-weight:500;letter-spacing:-.035em}
+.fx-fig-lg{font-size:32px;line-height:36px;font-weight:500;letter-spacing:-.03em}
+.fx-fig{font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.02em}
+.fx-pos{color:var(--pos)}.fx-neg{color:var(--neg)}
+
+/* linha de lista */
+.fx-row{display:flex;align-items:center;gap:var(--space-3);min-height:var(--row);padding:var(--space-3) 0;border-top:1px solid var(--line)}
+.fx-row:first-child{border-top:0}
+.fx-tile{width:var(--icon-tile);height:var(--icon-tile);border-radius:var(--radius-sm);background:var(--sunken);display:grid;place-items:center;color:var(--ink-2);flex:none}
+.fx-tile.pos{background:var(--pos-soft);color:var(--pos)}
+.fx-row-main{flex:1;min-width:0}
+.fx-row-title{font-size:15px;line-height:22px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-row-meta{font-size:12px;line-height:16px;color:var(--mute);margin:2px 0 0}
+.fx-row-value{font-size:15px;line-height:22px;font-weight:600;white-space:nowrap}
+
+/* botões */
+.fx-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);border:0;border-radius:var(--radius-pill);font:600 15px/1 var(--font-sans);cursor:pointer;padding:0 var(--space-5);min-height:var(--touch)}
+.fx-btn.primary{background:var(--tinta);color:var(--on-tinta);min-height:var(--button);width:100%}
+.fx-btn.secondary{background:var(--sunken);color:var(--ink)}
+.fx-btn.ghost{background:transparent;color:var(--tinta);padding:0 var(--space-2)}
+.fx-btn:disabled{opacity:.4;cursor:default}
+.fx-btn:focus-visible,.fx-chip:focus-visible,.fx-seg button:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+
+/* chip */
+.fx-chip{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 var(--space-4);border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 13px/1 var(--font-sans);cursor:pointer;white-space:nowrap}
+.fx-chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* segmentado */
+.fx-seg{display:flex;gap:4px;padding:4px;background:var(--sunken);border-radius:var(--radius-pill)}
+.fx-seg button{flex:1;height:36px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--mute);font:600 13px/1 var(--font-sans);cursor:pointer;padding:0 var(--space-4);white-space:nowrap}
+.fx-seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(27,36,64,.08)}
+
+/* selo */
+.fx-badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:var(--radius-pill);font:600 12px/1 var(--font-sans);background:var(--sunken);color:var(--ink-2)}
+.fx-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.fx-badge.pos{background:var(--pos-soft);color:var(--pos)}
+.fx-badge.warn{background:var(--warn-soft);color:var(--warn)}
+.fx-badge.neg{background:var(--neg-soft);color:var(--neg)}
+
+/* barra de progresso */
+.fx-bar{height:6px;border-radius:var(--radius-pill);background:var(--sunken);overflow:hidden;position:relative}
+.fx-bar>i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:var(--tinta)}
+.fx-bar.warn>i{background:var(--warn)}.fx-bar.neg>i{background:var(--neg)}
+
+/* medidor: a assinatura. Régua de 30 traços, como um instrumento */
+.fx-gauge{display:block;width:100%;height:auto}
+.fx-gauge line{stroke-width:3;stroke-linecap:butt}
+.fx-gauge .on{stroke:var(--on-leitura)}.fx-gauge .off{stroke:var(--on-leitura);opacity:.22}
+.fx-gauge .major{stroke-width:3}
+
+/* barra de abas */
+.fx-tabs{display:flex;align-items:center;gap:var(--space-3)}
+.fx-tabbar{flex:1;display:flex;padding:4px;height:60px;border-radius:var(--radius-pill);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-float)}
+.fx-tabbar button{flex:1;border:0;background:transparent;border-radius:var(--radius-pill);color:var(--mute);font:600 12px/1 var(--font-sans);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.fx-tabbar button[aria-current=page]{background:var(--sunken);color:var(--ink)}
+.fx-plus{width:60px;height:60px;border-radius:50%;border:0;background:var(--tinta);color:var(--on-tinta);display:grid;place-items:center;box-shadow:var(--shadow-float);cursor:pointer;flex:none}
