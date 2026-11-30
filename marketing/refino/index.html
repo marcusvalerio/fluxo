@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Refino da banca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: relatório de entrega, direto
+   IDEA: prova de gráfica: antes e depois lado a lado, tela por tela
+   PICTURE: as telas reais do app, pareadas, com seletor de tela e de modo
+   COLOUR and TYPE: a paleta do próprio app (Navy, Steel, Atmospheric, Terrain); Syne nos títulos, Inter no texto
+   LAYOUT: veredito, comparador grande, depois o que cada profissional mudou */
+:root{color-scheme:light dark;--bg:light-dark(#F2F6F9,#00182B);--ink:light-dark(#00182B,#EAF3F9);--mute:light-dark(#4E6478,#8FA9BC);--card:light-dark(#fff,#03243A);--edge:light-dark(rgb(0 24 43/.08),rgb(255 255 255/.08));--acc:light-dark(#003E64,#76B7DA);--on:light-dark(#fff,#00182B);--sand:light-dark(#E6EEF3,#0A2A40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+h1,h2{font-family:Syne,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:17px;margin:0 0 8px}
+p{max-width:70ch;margin:0 0 12px}.lead{font-size:17px;color:var(--mute)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 20px;align-items:center}
+.seg{display:flex;gap:4px;background:var(--sand);border-radius:999px;padding:4px;overflow-x:auto}
+.seg button{height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.08)}
+.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);max-width:880px}
+.par figure{margin:0}
+.par .tela{height:min(78vh,820px);overflow-y:auto;border-radius:24px;border:1px solid var(--edge);background:#000;scrollbar-width:thin}
+.par img{width:100%;display:block}
+figcaption{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:8px}
+figcaption b{color:var(--ink)}
+.dica{font-size:13px;color:var(--mute);margin-top:10px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:24px;padding:20px}
+.card ul{margin:0;padding-left:18px}.card li{margin-bottom:6px}
+.tag{display:inline-flex;height:24px;align-items:center;border-radius:999px;padding:0 10px;font-size:12px;font-weight:600;background:var(--sand);color:var(--mute);margin-bottom:10px}
+.fix{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:18px 0}
+@media(max-width:520px){.par .tela{height:62vh}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>Refino da banca de design, tela por tela</h1>
+  <p class="lead">Desta vez os quatro trabalharam: cada um entregou uma lista exata de mudanças, e eu apliquei. Compare o antes e o depois de cada tela, no modo claro e no escuro.</p>
+
+  <div class="ctrl">
+    <div class="seg" role="group" aria-label="Tela" id="telas"></div>
+    <div class="seg" role="group" aria-label="Modo" id="modos"></div>
+  </div>
+  <div class="par">
+    <figure><figcaption><b>Antes</b><span>role dentro da tela</span></figcaption><div class="tela"><img id="antes" alt=""></div></figure>
+    <figure><figcaption><b>Depois</b><span>role dentro da tela</span></figcaption><div class="tela"><img id="depois" alt=""></div></figure>
+  </div>
+  <p class="dica">Prints de teste com dados de exemplo. A barra de baixo aparece no meio porque o print pega a página inteira; no celular ela fica fixa no rodapé.</p>
+
+  <div class="fix">
+    <h3>Um erro meu que a banca achou</h3>
+    <p style="margin:0">Quando a nota chegava em Ótima, o app trocava sozinho pro tema Carbono. Corrigido: a medalha aparece, mas o tema só muda se a pessoa escolher. O azul é sempre o padrão.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>O que cada um mudou</h2>
+  <div class="grid4">
+    <div class="card"><span class="tag">Diretor de arte</span><ul>
+      <li>Medidor do cartão grande com 24 gomos finos e retos, como instrumento, no lugar de 17 pílulas grossas.</li>
+      <li>Syne só em títulos. Números e valores voltaram pra Inter.</li>
+      <li>Gráfico "Para onde foi" com barras sólidas, sem listras nem pílulas.</li>
+      <li>Um traço só pra todos os ícones de linha (1,75).</li>
+      <li>Tema Carbono nunca liga sozinho.</li>
+    </ul></div>
+    <div class="card"><span class="tag">Designer de produto</span><ul>
+      <li>Um controle segmentado só, em pílula, nas abas de Fluxo, Carteira e Lançar.</li>
+      <li>32 px entre as seções em todas as telas.</li>
+      <li>Um botão principal só: 56 px, pílula, cor principal.</li>
+      <li>Teclado de valor em 56 px, na grade de 4.</li>
+      <li>A barra de baixo não cobre mais o fim das telas.</li>
+    </ul></div>
+    <div class="card"><span class="tag">Designer de UX</span><ul>
+      <li>Botões pequenos (28 a 36 px) passaram pra 44 px.</li>
+      <li>"Dá uns R$ X por dia sem apertar" virou "Você pode gastar até R$ X por dia".</li>
+      <li>"Mês no azul" virou "Mês fechando positivo"; "Segura firme" virou "Mês acima do teto".</li>
+      <li>"1 dias" virou "Falta 1 dia"; textos de lista vazia e de Ajustes mais claros.</li>
+      <li>Avisos no celular sem "segura", "tá" ou "pra eu parar de lembrar".</li>
+      <li>"Posso comprar?" não fala mais em parcelar.</li>
+      <li>Selo "No ritmo" legível no escuro.</li>
+    </ul></div>
+    <div class="card"><span class="tag">Motion designer</span><ul>
+      <li>Um padrão de movimento só (lib/motion.ts): 3 curvas, 3 durações, molas sem quique.</li>
+      <li>Tirei o desfoque das transições de tela e de números.</li>
+      <li>Entradas das telas mais curtas: no máximo 160 ms de escalonamento.</li>
+      <li>Fim dos loops eternos no fundo do login e nas cenas de Natal.</li>
+    </ul></div>
+  </div>
+  <div class="card" style="margin-top:20px"><h3>Ainda não apliquei</h3><ul>
+    <li>Reordenar o Início (tirar os cartões que repetem o Fluxo) e o Lançar com o valor em primeiro lugar: mudam o fluxo, quero sua opinião antes.</li>
+    <li>Apagar lançamento sem precisar arrastar, e os pontos do calendário com forma diferente por tipo.</li>
+    <li>Wrapper único pros ícones lucide e troca de ícones como a coroa da Assinatura.</li>
+    <li>Animar gráficos só quando aparecem na tela.</li>
+  </ul></div>
+</div></section>
+
+<script>
+{
+const telas=[["01-inicio","Início"],["02-fluxo","Fluxo"],["03-agenda","Agenda"],["04-carteira","Carteira"],["05-lancar","Lançar"]]
+const modos=[["light","Claro"],["dark","Escuro"]]
+let t="01-inicio",m="light"
+const elT=document.getElementById("telas"),elM=document.getElementById("modos")
+const a=document.getElementById("antes"),d=document.getElementById("depois")
+const nome=()=>telas.find(x=>x[0]===t)[1]+", modo "+modos.find(x=>x[0]===m)[1].toLowerCase()
+const pinta=()=>{
+  a.src=`antes-${m}-${t}.jpg`;d.src=`depois-${m}-${t}.jpg`
+  a.alt="Antes: "+nome();d.alt="Depois: "+nome()
+  for(const b of elT.children)b.setAttribute("aria-pressed",b.dataset.k===t)
+  for(const b of elM.children)b.setAttribute("aria-pressed",b.dataset.k===m)
+  document.querySelectorAll(".tela").forEach(x=>x.scrollTop=0)
+}
+const btn=(k,l,on)=>{const b=document.createElement("button");b.dataset.k=k;b.textContent=l;b.onclick=()=>{on(k);pinta()};return b}
+telas.forEach(([k,l])=>elT.append(btn(k,l,v=>t=v)))
+modos.forEach(([k,l])=>elM.append(btn(k,l,v=>m=v)))
+pinta()
+}
+</script>
+</body>
+</html>

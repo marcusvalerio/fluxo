@@ -1,5 +1,7 @@
 "use client"
 
+import { M } from "@/lib/motion"
+
 import { AnimatePresence, motion } from "framer-motion"
 import { useEffect, useState, useTransition } from "react"
 import { Check, ChevronRight, Crown, Gamepad2, PanelBottom, TreePine, Gauge, MessageCircle, PiggyBank, Smile, Zap, Send, Bell, KeyRound, Shield, Smartphone, LayoutGrid, LogOut, TrendingUp, Plus, RotateCcw, Sparkles } from "lucide-react"
@@ -34,8 +36,8 @@ function saudacao(snap: Snapshot, a: Analysis, nome: string) {
   const dia = Number(snap.today.slice(8, 10))
   const salario = snap.txs.some((t) => t.kind === "income" && t.date === snap.today && /sal[aá]rio|pagamento|holerite/i.test(t.description))
   if (salario) return `Dia de salário, ${nome}`
-  if (a.free < 0) return `Segura firme, ${nome}`
-  if (a.daysLeft <= 1 && a.free > 0) return `Mês no azul, ${nome}`
+  if (a.free < 0) return `Mês acima do teto, ${nome}`
+  if (a.daysLeft <= 1 && a.free > 0) return `Mês fechando positivo, ${nome}`
   if (a.budget > 0 && a.free / a.budget < 0.2) return `Faltam ${a.daysLeft} dias, ${nome}`
   if (dia === 1) return `Mês novo, ${nome}`
   const h = new Date().getHours()
@@ -66,7 +68,7 @@ export function InicioScreen({ snap, a, go, goAgenda }: { snap: Snapshot; a: Ana
       <motion.header {...rise} transition={spring} className="flex items-center justify-between gap-3 px-1 pb-6">
         <div>
           <p className="text-sm text-mute first-letter:uppercase">{today}</p>
-          <h1 suppressHydrationWarning className="ttl text-h1 leading-tight">{saudacao(snap, a, first)}</h1>
+          <h1 suppressHydrationWarning className="ttl mt-1 text-h2 leading-tight text-balance">{saudacao(snap, a, first)}</h1>
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <Medalha score={hs.score} />
@@ -77,36 +79,36 @@ export function InicioScreen({ snap, a, go, goAgenda }: { snap: Snapshot; a: Ana
       </motion.header>
 
       {/* acessos rápidos */}
-      <motion.nav {...rise} transition={{ ...spring, delay: 0.03 }} aria-label="Acessos rápidos" className="no-scrollbar -mx-4 -mt-1 mb-5 flex gap-2 overflow-x-auto px-4">
+      <motion.nav {...rise} transition={M.riseT(1)} aria-label="Acessos rápidos" className="no-scrollbar -mx-4 -mt-1 mb-5 flex gap-2 overflow-x-auto px-4">
         {([["Hoje", () => goAgenda("dia")], ["Contas a pagar", () => go("agenda")], ["Posso comprar?", () => window.dispatchEvent(new Event("fluxo:comprar"))], ["Metas", () => { try { sessionStorage.setItem("fluxo-seg", "metas") } catch {} go("carteira") }]] as const).map(([t, fn], i) => (
           <button key={t} onClick={fn} className={`shrink-0 rounded-full px-[18px] py-[11px] text-body ${i === 0 ? "bg-ink font-semibold text-cotton" : "bg-card font-medium text-ink"}`}>{t}</button>
         ))}
       </motion.nav>
 
-      <div className="flex flex-col gap-7">
+      <div className="flex flex-col gap-8">
         {/* Livre até o fim do mês */}
         <CaiuCard snap={snap} />
 
-        <motion.div {...rise} transition={{ ...spring, delay: 0.05 }}><HeroCard snap={snap} a={a} score={hs.score} /></motion.div>
+        <motion.div {...rise} transition={M.riseT(1)}><HeroCard snap={snap} a={a} score={hs.score} /></motion.div>
 
         <RetroCard snap={snap} />
 
         {natalOn && (
-          <motion.div {...rise} transition={{ ...spring, delay: 0.06 }} className="flex flex-col gap-3">
+          <motion.div {...rise} transition={M.riseT(2)} className="flex flex-col gap-3">
             <NatalCena className="aspect-[1.5] w-full rounded-lg" />
             <ComprasNatal />
           </motion.div>
         )}
 
         {/* cartão de recados: o aviso do momento e os atalhos */}
-        <motion.div {...rise} transition={{ ...spring, delay: 0.07 }}>
+        <motion.div {...rise} transition={M.riseT(2)}>
           <FluximetroCard tip={tips[0]} />
         </motion.div>
 
         <ProximasEntradas snap={snap} onOpen={() => { try { sessionStorage.setItem("fluxo-seg", "entradas") } catch {} ; go("carteira") }} />
 
         {/* atalhos pros gráficos da Agenda */}
-        <motion.div {...rise} transition={{ ...spring, delay: 0.08 }} className="-mt-2 grid grid-cols-2 gap-3">
+        <motion.div {...rise} transition={M.riseT(2)} className="-mt-2 grid grid-cols-2 gap-3">
           {([["ritmo", "Ritmo do mês", r.hitDay !== null && a.budget > 0 ? `teto no dia ${r.hitDay}` : "dentro do teto", TrendingUp], ["dia", "Gastos por dia", `${brl(r.last7, false)} na semana`, LayoutGrid]] as const).map(([k, t, sub, Icon]) => (
             <motion.button key={k} whileTap={{ scale: 0.97 }} onClick={() => goAgenda(k)} className="flex items-center gap-2.5 rounded-full bg-card py-2 pl-2 pr-4 text-left">
               <span className="grid size-9 shrink-0 place-items-center rounded-full bg-otan/12 text-otan"><Icon size={17} /></span>
@@ -116,7 +118,7 @@ export function InicioScreen({ snap, a, go, goAgenda }: { snap: Snapshot; a: Ana
         </motion.div>
 
         {/* Entrou / saiu */}
-        <motion.div {...rise} transition={{ ...spring, delay: 0.09 }} className="grid grid-cols-2 gap-3">
+        <motion.div {...rise} transition={M.riseT(2)} className="grid grid-cols-2 gap-3">
           <div className="flex flex-col gap-3.5 rounded-lg bg-card p-5">
             <span className="flex items-start justify-between gap-2 text-sm text-mute">Entrou
 <span className="text-cap">neste mês</span></span>
@@ -130,7 +132,7 @@ export function InicioScreen({ snap, a, go, goAgenda }: { snap: Snapshot; a: Ana
         </motion.div>
 
         {/* Para onde foi: colunas por categoria */}
-        <motion.div {...rise} transition={{ ...spring, delay: 0.12 }}>
+        <motion.div {...rise} transition={M.riseT(3)}>
           <section className="rounded-lg bg-card p-5">
             <div className="flex items-baseline justify-between text-body text-mute"><span>Para onde foi</span><button onClick={() => go("fluxo")} className="font-semibold">Ver fluxo</button></div>
             <p className="num mt-2.5 text-h1 leading-none">{brl(a.expense, false)}</p>
@@ -141,10 +143,10 @@ export function InicioScreen({ snap, a, go, goAgenda }: { snap: Snapshot; a: Ana
         </motion.div>
 
         {/* Contas */}
-        <motion.div {...rise} transition={{ ...spring, delay: 0.18 }}>
+        <motion.div {...rise} transition={M.riseT(4)}>
           <div className="mb-3 flex items-center justify-between px-1">
             <p className="ttl text-lg">Contas do mês <span className="num ml-1 text-body text-mute">{brl(a.upcomingBills, false)}</span></p>
-            <button onClick={() => setBillSheet(true)} className="flex h-8 items-center gap-1 text-sm font-semibold text-mute" aria-label="Adicionar conta fixa"><Plus size={14} /> Conta fixa</button>
+            <button onClick={() => setBillSheet(true)} className="flex h-11 items-center gap-1 text-sm font-semibold text-mute" aria-label="Adicionar conta fixa"><Plus size={14} /> Conta fixa</button>
           </div>
           <section className="rounded-lg bg-card px-5 py-1">
           {upcoming.length === 0 ? <p className="py-4 text-body text-mute">Nenhuma conta pendente este mês.</p> :
@@ -160,7 +162,7 @@ export function InicioScreen({ snap, a, go, goAgenda }: { snap: Snapshot; a: Ana
 
         {/* Recentes */}
         {snap.txs.length > 0 && (
-          <motion.div {...rise} transition={{ ...spring, delay: 0.24 }}>
+          <motion.div {...rise} transition={M.riseT(4)}>
             <div className="mb-3 flex items-center justify-between px-1">
               <p className="ttl text-lg">Recentes</p>
               <button onClick={() => go("fluxo")} className="text-sm font-semibold text-mute">Ver tudo</button>
@@ -196,10 +198,10 @@ export function BillRow({ b, day, ym }: { b: Bill; day: number; ym: string }) {
       </div>
       <span className="num text-body">{brl(b.amount)}</span>
       <button disabled={pending} onClick={() => start(() => toggleBill(b.id))} aria-label={`Marcar ${b.name} como paga`}
-        className="grid size-9 place-items-center rounded-full border border-sand text-mute transition hover:border-ink hover:bg-ink hover:text-cotton">
+        className="grid size-11 place-items-center rounded-full border border-sand text-mute transition hover:border-ink hover:bg-ink hover:text-cotton">
         <Check size={15} />
       </button>
-      <button onClick={() => start(() => deleteBill(b.id))} className="grid size-7 place-items-center text-lg text-faint hover:text-gravy" aria-label={`Remover ${b.name}`}>×</button>
+      <button onClick={() => start(() => deleteBill(b.id))} className="grid size-11 place-items-center text-lg text-faint hover:text-gravy" aria-label={`Remover ${b.name}`}>×</button>
     </div>
   )
 }
@@ -208,7 +210,7 @@ export function PaidChip({ b }: { b: Bill }) {
   const [pending, start] = useTransition()
   return (
     <button disabled={pending} onClick={() => start(() => toggleBill(b.id))} title="Desfazer pagamento" aria-label={`Desfazer pagamento de ${b.name}`}
-      className={`flex h-8 items-center gap-1.5 rounded-full bg-cotton px-3 text-cap text-smoke ${pending ? "opacity-40" : ""}`}>
+      className={`flex h-11 items-center gap-1.5 rounded-full bg-cotton px-3 text-cap text-smoke ${pending ? "opacity-40" : ""}`}>
       <Check size={12} className="text-gravy" /> {b.name} <RotateCcw size={11} className="text-faint" />
     </button>
   )
@@ -281,10 +283,10 @@ function SettingsSheet({ open, onClose, limit, email, admin, name, onPlan, onPla
 
             <NotifRow row={row} />
             <button className={row} onClick={() => setSub("atalho")}>
-              <Zap size={18} className="text-smoke" /><span className="flex-1">Atalho do Apple Pay</span><span className="text-sm text-mute">lança sozinho</span><ChevronRight size={16} className="text-faint" />
+              <Zap size={18} className="text-smoke" /><span className="flex-1">Atalho do Apple Pay</span><span className="text-sm text-mute">lançamento automático</span><ChevronRight size={16} className="text-faint" />
             </button>
             <button className={row} onClick={() => setSub("convite")}>
-              <Send size={18} className="text-smoke" /><span className="flex-1">Chamar amigos</span><ChevronRight size={16} className="text-faint" />
+              <Send size={18} className="text-smoke" /><span className="flex-1">Convidar pessoas</span><ChevronRight size={16} className="text-faint" />
             </button>
             <button className={row} onClick={() => { onClose(); window.dispatchEvent(new Event("fluxo:install")) }}>
               <Smartphone size={18} className="text-smoke" /><span className="flex-1">Instalar no iPhone</span><ChevronRight size={16} className="text-faint" />
@@ -383,7 +385,7 @@ function FluximetroCard({ tip }: { tip?: { tone?: string; title: string; text: s
   const tight = tip?.tone === "warn"
   return (
     <div className="flex items-center gap-3 rounded-lg border border-[var(--glass-edge)] bg-card py-2.5 pl-2.5 pr-3.5">
-      <button onClick={() => window.dispatchEvent(new Event("fluxo:conversa"))} aria-label="Lançar conversando"
+      <button onClick={() => window.dispatchEvent(new Event("fluxo:conversa"))} aria-label="Lançar por texto"
         className="block size-12 shrink-0">
         <Cofrinho state={tight ? "apertado" : "ideia"} label="" />
       </button>

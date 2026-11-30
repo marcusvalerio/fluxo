@@ -1,5 +1,7 @@
 "use client"
 
+import { M } from "@/lib/motion"
+
 import { animate, motion, useMotionValue, useTransform } from "framer-motion"
 import { useEffect } from "react"
 import { spring } from "./ui"
@@ -86,12 +88,10 @@ export function StripeBars({ items }: { items: { name: string; value: number; de
         const on = i === big
         return (
           <div key={c.name} className="flex h-full min-w-0 flex-col justify-end gap-1.5">
-            <span className={`num text-center text-cap ${on ? "font-semibold text-ink" : "text-faint"}`}>{Math.round((c.value / total) * 100)}%{c.delta != null && Math.abs(c.delta) >= 0.1 ? (c.delta > 0 ? " ↗" : " ↘") : ""}</span>
-            <motion.i initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ ...spring, delay: 0.1 + i * 0.06 }} style={{ originY: 1, height: `${Math.max(14, (c.value / max) * 100)}%` }}
-              className={`relative block rounded-sm ${on ? "bg-[linear-gradient(180deg,var(--c-sky),var(--c-accent))]" : "bg-[repeating-linear-gradient(-45deg,rgb(var(--c-accent-rgb)/0.3)_0_1.5px,transparent_1.5px_6px)] bg-sand"}`}>
-              <b className={`num absolute left-1/2 top-1.5 -translate-x-1/2 whitespace-nowrap rounded-full px-1.5 py-px text-cap font-semibold shadow-sm ${on ? "bg-ink text-cotton" : "bg-card text-ink"}`}>{Math.round(c.value)}</b>
-            </motion.i>
-            <small className={`truncate text-center text-cap ${on ? "font-semibold text-ink" : "text-faint"}`}>{c.name}</small>
+            <span className={`num text-center text-sm font-semibold ${on ? "text-ink" : "text-smoke"}`}>{Math.round(c.value).toLocaleString("pt-BR")}</span>
+            <motion.i initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={M.chartStagger(i)} style={{ originY: 1, height: `${Math.max(10, (c.value / max) * 100)}%` }}
+              className={`block rounded-xs ${on ? "bg-otan" : "bg-sand-2"}`} />
+            <small className={`truncate text-center text-cap ${on ? "font-semibold text-ink" : "text-mute"}`}>{c.name} · {Math.round((c.value / total) * 100)}%</small>
           </div>
         )
       })}

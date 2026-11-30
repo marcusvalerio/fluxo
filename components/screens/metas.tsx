@@ -1,5 +1,7 @@
 "use client"
 
+import { M } from "@/lib/motion"
+
 import { motion } from "framer-motion"
 import { useState, useTransition } from "react"
 import { Plus, Trash2 } from "lucide-react"
@@ -37,7 +39,7 @@ export function MetasScreen({ snap, embedded }: { snap: Snapshot; embedded?: boo
   return (
     <div className={embedded ? "" : "px-4 pt-[max(52px,env(safe-area-inset-top))]"}>
       {embedded ? (
-        <div className="mb-3 flex justify-end"><button onClick={() => setCreating(true)} className="flex h-8 items-center gap-1 text-sm font-semibold text-mute"><Plus size={14} /> Nova meta</button></div>
+        <div className="mb-3 flex justify-end"><button onClick={() => setCreating(true)} className="flex h-11 items-center gap-1 text-sm font-semibold text-mute"><Plus size={14} /> Nova meta</button></div>
       ) : <motion.header {...rise} transition={spring} className="flex items-end justify-between px-1 pb-6">
         <div>
           <p className="text-sm text-mute">O que você está construindo</p>
@@ -46,8 +48,8 @@ export function MetasScreen({ snap, embedded }: { snap: Snapshot; embedded?: boo
         <button onClick={() => setCreating(true)} className="grid size-[46px] place-items-center rounded-full bg-card" aria-label="Nova meta"><Plus size={19} /></button>
       </motion.header>}
 
-      <div className="flex flex-col gap-6">
-        <motion.section {...rise} transition={{ ...spring, delay: 0.05 }} className="flex items-end justify-between rounded-lg bg-ink p-5 text-cotton">
+      <div className="flex flex-col gap-8">
+        <motion.section {...rise} transition={M.riseT(1)} className="flex items-end justify-between rounded-lg bg-ink p-5 text-cotton">
           <div>
             <p className="text-sm text-[var(--c-on-ink-2)]">Guardado no total</p>
             <p className="num mt-1 text-h1 leading-none">{brl(total, false)}</p>

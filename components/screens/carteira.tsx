@@ -1,5 +1,7 @@
 "use client"
 
+import { M } from "@/lib/motion"
+
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion"
 import { useState, useTransition } from "react"
 import { Check, CreditCard, Plus, Receipt, RotateCcw, Trash2 } from "lucide-react"
@@ -29,11 +31,11 @@ export function CarteiraScreen({ snap, a }: { snap: Snapshot; a: Analysis }) {
         <p className="text-sm text-mute">O que está planejado</p>
         <h1 className="ttl text-h1 leading-tight">Carteira</h1>
       </motion.header>
-      <div className="no-scrollbar mb-6 flex gap-0.5 overflow-x-auto rounded-lg bg-sand p-1">
+      <div className="no-scrollbar mb-8 flex gap-1 overflow-x-auto rounded-full bg-sand p-1">
         <LayoutGroup id="carteira">
           {SEGS.map((s) => (
-            <button key={s.id} onClick={() => setSeg(s.id)} className={`relative flex-1 whitespace-nowrap rounded-md px-3 py-2.5 text-sm ${seg === s.id ? "font-semibold" : "text-smoke"}`}>
-              {seg === s.id && <motion.span layoutId="cseg" className="absolute bg-card shadow-sm inset-0 rounded-md" transition={spring} />}
+            <button key={s.id} onClick={() => setSeg(s.id)} className={`relative h-10 flex-1 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${seg === s.id ? "text-ink" : "text-mute"}`}>
+              {seg === s.id && <motion.span layoutId="cseg" className="absolute inset-0 rounded-full bg-card shadow-sm" transition={spring} />}
               <span className="relative">{s.label}</span>
             </button>
           ))}
@@ -59,7 +61,7 @@ function Cartoes({ snap }: { snap: Snapshot }) {
   const [adding, setAdding] = useState(false)
   const [sel, setSel] = useState(0)
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       {snap.cards.length === 0 && (
         <Empty icon={<CreditCard size={22} />} title="Nenhum cartão" text="Cadastre seus cartões para ver a fatura de cada um, já com as parcelas dos próximos meses." action="Adicionar cartão" onClick={() => setAdding(true)} />
       )}
@@ -88,7 +90,7 @@ function CardBlock({ snap, card, index }: { snap: Snapshot; card: Card; index: n
             <p className="text-sm font-semibold text-mute">Detalhes do {card.name}</p>
           </div>
           <button disabled={pending} onClick={() => confirm(`Remover o cartão ${card.name}? Os lançamentos continuam, só deixam de estar no cartão.`) && start(() => deleteCard(card.id))}
-            className="grid size-9 place-items-center rounded-full bg-sand" aria-label={`Remover ${card.name}`}><Trash2 size={15} /></button>
+            className="grid size-11 place-items-center rounded-full bg-sand" aria-label={`Remover ${card.name}`}><Trash2 size={15} /></button>
         </div>
         {sum.closed && (
           <div className="relative mt-5 flex items-center justify-between rounded-md bg-sand px-3.5 py-2.5">
@@ -146,7 +148,7 @@ function Assinaturas({ snap }: { snap: Snapshot }) {
   const sorted = [...snap.subs].sort((x, y) => subMonthly(y) - subMonthly(x))
   const day = Number(snap.today.slice(8))
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <motion.div {...rise} transition={spring} className="grid grid-cols-2 gap-3">
         <div className="rounded-lg bg-ink p-4 text-cotton">
           <p className="text-cap opacity-70">Por mês</p>
@@ -161,7 +163,7 @@ function Assinaturas({ snap }: { snap: Snapshot }) {
       </motion.div>
 
       {sorted.length > 0 && (
-        <motion.div {...rise} transition={{ ...spring, delay: 0.05 }}>
+        <motion.div {...rise} transition={M.riseT(1)}>
           <div className={H}><p className="ttl text-lg">Quanto cada uma pesa</p></div>
           <div className="flex h-3 gap-[3px] overflow-hidden rounded-full">
             {sorted.map((x, i) => (
@@ -172,10 +174,10 @@ function Assinaturas({ snap }: { snap: Snapshot }) {
         </motion.div>
       )}
 
-      <motion.div {...rise} transition={{ ...spring, delay: 0.1 }}>
+      <motion.div {...rise} transition={M.riseT(2)}>
         <div className={H}>
           <p className="ttl text-lg">Assinaturas</p>
-          <button onClick={() => setAdding(true)} className="flex h-8 items-center gap-1 text-sm font-semibold text-mute"><Plus size={14} /> Nova</button>
+          <button onClick={() => setAdding(true)} className="flex h-11 items-center gap-1 text-sm font-semibold text-mute"><Plus size={14} /> Nova</button>
         </div>
         {sorted.length === 0 ? (
           <Empty icon={<RotateCcw size={22} />} title="Nenhuma assinatura" text="Netflix, Spotify, academia… Cadastre e veja quanto elas custam por ano." action="Adicionar assinatura" onClick={() => setAdding(true)} />
@@ -207,7 +209,7 @@ function SubRow({ x, day, card }: { x: Subscription; day: number; card?: string 
       </div>
       {x.dueThisMonth && (
         <button disabled={pending} onClick={() => start(() => toggleSubscription(x.id))} aria-label={x.paid ? `Desfazer cobrança de ${x.name}` : `Marcar ${x.name} como cobrada`}
-          className={`grid size-9 shrink-0 place-items-center rounded-full border transition ${x.paid ? "border-ink bg-ink text-cotton" : "border-sand text-mute"}`}>
+          className={`grid size-11 shrink-0 place-items-center rounded-full border transition ${x.paid ? "border-ink bg-ink text-cotton" : "border-sand text-mute"}`}>
           {x.paid ? <Check size={15} /> : <Check size={15} />}
         </button>
       )}
@@ -264,7 +266,7 @@ function Limites({ snap, a }: { snap: Snapshot; a: Analysis }) {
   const free = CATEGORIES.expense.filter((c) => !(c in snap.limits))
   const expected = a.dayOfMonth / a.dim
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       {used.length > 0 && (
         <motion.div {...rise} transition={spring}>
           <div className={H}><p className="ttl text-lg">Neste mês</p><span className="text-cap text-mute">linha = onde deveria estar hoje</span></div>
@@ -280,7 +282,7 @@ function Limites({ snap, a }: { snap: Snapshot; a: Analysis }) {
                       <span>{l.cat}</span>
                       <span><span className="num">{brl(l.spent, false)}</span><span className="text-cap text-mute"> de {brl(l.lim, false)}</span></span>
                     </div>
-                    <div className="hatch relative mt-2 h-2 overflow-visible rounded">
+                    <div className="relative mt-2 h-2 overflow-visible rounded-full bg-sand">
                       <motion.div className="h-full origin-left rounded" style={{ width: `${Math.min(100, pct * 100)}%`, background: tone }} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, ease: [0.2, 0.9, 0.2, 1] }} />
                       <span className="absolute -top-1 h-4 w-0.5 rounded bg-ink/40" style={{ left: `${expected * 100}%` }} />
                     </div>
@@ -294,7 +296,7 @@ function Limites({ snap, a }: { snap: Snapshot; a: Analysis }) {
           </div>
         </motion.div>
       )}
-      <motion.div {...rise} transition={{ ...spring, delay: 0.05 }}>
+      <motion.div {...rise} transition={M.riseT(1)}>
         <div className={H}><p className="ttl text-lg">{used.length ? "Adicionar limite" : "Limites por categoria"}</p></div>
         {!used.length && <p className="mb-3 px-1 text-body text-smoke">Escolha uma categoria e quanto quer gastar nela por mês. O app avisa quando chegar perto.</p>}
         <div className="flex flex-wrap gap-2">

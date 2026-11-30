@@ -1,5 +1,7 @@
 "use client"
 
+import { M } from "@/lib/motion"
+
 import { AnimatePresence, motion } from "framer-motion"
 import { useMemo, useState } from "react"
 import { Icon as Ic, type IconName } from "../icons"
@@ -39,8 +41,8 @@ export function AgendaScreen({ snap, a, view, setView }: { snap: Snapshot; a: An
         <h1 className="ttl text-h1 leading-tight first-letter:uppercase">{labelMonth(snap.today)}</h1>
       </motion.header>
 
-      <div className="flex flex-col gap-6">
-        <motion.div {...rise} transition={{ ...spring, delay: 0.03 }} className="flex flex-col gap-3">
+      <div className="flex flex-col gap-8">
+        <motion.div {...rise} transition={M.riseT(1)} className="flex flex-col gap-3">
           <div role="tablist" aria-label="Gráficos do mês" className="flex gap-1 rounded-full bg-sand p-1">
             {([["ritmo", "Ritmo do mês"], ["dia", "Gastos por dia"]] as const).map(([k, l]) => (
               <button key={k} role="tab" aria-selected={view === k} onClick={() => setView(k)}
@@ -52,7 +54,7 @@ export function AgendaScreen({ snap, a, view, setView }: { snap: Snapshot; a: An
           </div>
           {view === "ritmo" ? <RitmoCard snap={snap} a={a} /> : <GastosDiaCard snap={snap} a={a} />}
         </motion.div>
-        <motion.section {...rise} transition={{ ...spring, delay: 0.05 }} className="rounded-lg bg-card p-4">
+        <motion.section {...rise} transition={M.riseT(1)} className="rounded-lg bg-card p-4">
           <div className="grid grid-cols-7 gap-1 pb-2">
             {WD.map((w, i) => <span key={i} className="text-center text-cap font-semibold text-faint">{w}</span>)}
           </div>
@@ -86,7 +88,7 @@ export function AgendaScreen({ snap, a, view, setView }: { snap: Snapshot; a: An
           </div>
         </motion.section>
 
-        <motion.div {...rise} transition={{ ...spring, delay: 0.1 }}>
+        <motion.div {...rise} transition={M.riseT(2)}>
           <div className="mb-3 flex items-center justify-between px-1">
             <p className="ttl text-lg">{sel === a.dayOfMonth ? "Hoje" : `Dia ${sel}`}</p>
             {selSpent > 0 && <span className="text-cap text-mute">gastou {brl(selSpent, false)}</span>}
@@ -94,18 +96,18 @@ export function AgendaScreen({ snap, a, view, setView }: { snap: Snapshot; a: An
           <AnimatePresence mode="wait">
             <motion.section key={sel} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}
               className="rounded-lg bg-card px-5 py-1">
-              {selEvents.length === 0 ? <p className="py-4 text-body text-mute">Nada marcado para este dia.</p> : selEvents.map((e, i) => <EventRow key={i} e={e} />)}
+              {selEvents.length === 0 ? <p className="py-4 text-body text-mute">Nenhuma conta ou entrada neste dia.</p> : selEvents.map((e, i) => <EventRow key={i} e={e} />)}
             </motion.section>
           </AnimatePresence>
         </motion.div>
 
-        <motion.div {...rise} transition={{ ...spring, delay: 0.15 }}>
+        <motion.div {...rise} transition={M.riseT(4)}>
           <div className="mb-3 flex items-center justify-between px-1">
             <p className="ttl text-lg">Até o fim do mês</p>
             <span className="num text-body text-mute">{brl(aheadTotal, false)}</span>
           </div>
           <section className="rounded-lg bg-card px-5 py-1">
-            {ahead.length === 0 ? <p className="py-4 text-body text-mute">Nada mais para pagar este mês.</p> :
+            {ahead.length === 0 ? <p className="py-4 text-body text-mute">Todas as contas do mês estão pagas.</p> :
               ahead.map(({ d, e }, i) => (
                 <div key={i} className="flex items-center gap-3 border-t border-cotton py-3 first:border-0">
                   <span className="num w-8 text-center text-lg">{String(d).padStart(2, "0")}</span>

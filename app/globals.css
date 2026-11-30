@@ -43,6 +43,7 @@
   --c-accent: #003E64; --c-accent-rgb: 0 62 100; --c-sky: #76B7DA; --c-pos: #3E7A2A; --c-pos-bg: #E6F7DA; --c-lime: #D1FFB4; --c-bg-end: #E6EEF3;
   --glass-a: rgb(255 255 255 / 0.92); --glass-b: rgb(255 255 255 / 0.8); --glass-edge: rgb(0 24 43 / 0.08); --glass-hi: rgb(255 255 255 / 0.95); --glass-pill: rgb(0 62 100 / 0.07);
   --face-0: linear-gradient(150deg,#1F5F8B,#003E64 45%,#00182B); --face-1: linear-gradient(150deg,#B6D7EA,#76B7DA); --face-2: linear-gradient(150deg,#0A3350,#00121F); --face-3: linear-gradient(150deg,#D6E6F0,#B6D7EA);
+  --hero-on: #FFFFFF;
   --hero-ok: #003E64; --hero-mid: #003352; --hero-low: #002A45; --hero-over: #00182B;
   --c-mascote: #003E64; --c-mascote-dark: #00182B; --c-mascote-legs: #002F4D; --c-mascote-eye: #F8FAFB;
 }
@@ -54,6 +55,7 @@
     --c-accent: #76B7DA; --c-accent-rgb: 118 183 218; --c-sky: #76B7DA; --c-pos: #D1FFB4; --c-pos-bg: rgb(209 255 180 / 0.12); --c-lime: #D1FFB4; --c-bg-end: #00182B;
     --glass-a: rgb(3 36 58 / 0.94); --glass-b: rgb(6 44 68 / 0.8); --glass-edge: rgb(255 255 255 / 0.08); --glass-hi: rgb(255 255 255 / 0.06); --glass-pill: rgb(118 183 218 / 0.12);
     /* no escuro o mascote clareia pra não sumir no fundo */
+    --hero-on: #76B7DA;
     --c-mascote: #76B7DA; --c-mascote-dark: #003E64; --c-mascote-legs: #4F9BC4; --c-mascote-eye: #00182B;
   }
 }
@@ -69,6 +71,7 @@
   --glass-a: rgb(26 26 27 / 0.94); --glass-b: rgb(30 30 31 / 0.85); --glass-edge: rgb(237 233 225 / 0.09); --glass-hi: rgb(237 233 225 / 0.05); --glass-pill: rgb(237 233 225 / 0.08);
   --c-mascote: #EDE9E1; --c-mascote-dark: #121212; --c-mascote-legs: #A3A09A; --c-mascote-eye: #121212;
   --face-0: repeating-linear-gradient(45deg,rgb(255 255 255/.03) 0 2px,transparent 2px 4px),linear-gradient(150deg,#2A2A2B,#151515 55%,#0C0C0C); --face-1: linear-gradient(150deg,#F4F1EA,#DCD7CC); --face-2: linear-gradient(150deg,#3A3936,#1A1A1B); --face-3: linear-gradient(150deg,#D2CEC5,#A9A59C);
+  --hero-on: #EDE9E1;
   --hero-ok: #1A1A1B; --hero-mid: #161616; --hero-low: #121212; --hero-over: #0C0C0C;
 }
 /* trama de fibra de carbono, bem sutil, só nas superfícies grandes */
@@ -149,7 +152,7 @@ button:active:not(:disabled), a:active { scale: .97 }
 .ghost { background: repeating-linear-gradient(-45deg, var(--color-sand-2) 0 1.5px, transparent 1.5px 5px) }
 
 @keyframes blob { 0%,100% { transform: translate(0,0) scale(1) } 50% { transform: translate(30px,-20px) scale(1.15) } }
-.blob { animation: blob 9s ease-in-out infinite }
+.blob { animation: none }
 
 .no-scrollbar::-webkit-scrollbar { display: none }
 .no-scrollbar { scrollbar-width: none }
@@ -184,7 +187,7 @@ input[type="date"] { -webkit-appearance: none; appearance: none; display: block;
 input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 1.5em }
 
 /* pisca-pisca do modo Natal */
-.xm-bulb { animation: xm-blink 1.6s ease-in-out infinite }
+.xm-bulb { animation: none }
 .xm-glow { filter: blur(1.5px) }
 @keyframes xm-blink { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
 @media (prefers-reduced-motion: reduce) { .xm-bulb { animation: none } }
@@ -260,32 +263,29 @@ svg *{transform-box:fill-box}
 /* aura: manchas da paleta, bem desfocadas, passando devagar (login e landing) */
 .aura { filter: blur(56px) }
 .aura i { position: absolute; border-radius: 50% }
-.aura .a1 { width: 70%; height: 55%; left: -10%; top: 0; background: #003E64; animation: au1 16s ease-in-out infinite }
-.aura .a2 { width: 60%; height: 50%; right: -10%; top: 15%; background: #B6D7EA; opacity: .55; animation: au2 19s ease-in-out infinite }
-.aura .a3 { width: 65%; height: 45%; left: 10%; top: 45%; background: #D6E6F0; opacity: .3; animation: au3 22s ease-in-out infinite }
-.aura .a4 { width: 80%; height: 50%; left: 0; bottom: -10%; background: #00182B; animation: au2 18s ease-in-out infinite reverse }
+.aura .a1 { width: 70%; height: 55%; left: -10%; top: 0; background: #003E64; animation: none }
+.aura .a2 { width: 60%; height: 50%; right: -10%; top: 15%; background: #B6D7EA; opacity: .55; animation: none }
+.aura .a3 { width: 65%; height: 45%; left: 10%; top: 45%; background: #D6E6F0; opacity: .3; animation: none }
+.aura .a4 { width: 80%; height: 50%; left: 0; bottom: -10%; background: #00182B; animation: none }
 @keyframes au1 { 50% { transform: translate(40%, 25%) scale(1.15) } }
 @keyframes au2 { 50% { transform: translate(-35%, 20%) scale(.9) } }
 @keyframes au3 { 50% { transform: translate(25%, -30%) scale(1.2) } }
 .grain-bg { opacity: .22; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") }
 @media (prefers-reduced-motion: reduce) { .aura i { animation: none } }
 
-/* Fluximetro do cartão do Início: pula, pisca e recebe moeda */
-.fx-body { transform-box: fill-box; transform-origin: 50% 100%; animation: fx-hop 3.2s ease-in-out infinite }
-@keyframes fx-hop { 0%,62%,100% { transform: translateY(0) } 70% { transform: translateY(-7px) rotate(-4deg) } 78% { transform: translateY(0) scale(1.06,.94) } 84% { transform: scale(.98,1.02) } }
-.fx-eyes { transform-box: fill-box; transform-origin: center; animation: fx-blink 4s infinite }
-@keyframes fx-blink { 0%,44%,50%,100% { transform: scaleY(1) } 47% { transform: scaleY(.1) } }
-.fx-coin { animation: fx-coin 3.2s cubic-bezier(.5,0,.8,.5) infinite }
-@keyframes fx-coin { 0% { transform: translateY(-14px); opacity: 0 } 20% { opacity: 1 } 50% { transform: translateY(16px); opacity: 1 } 56%,100% { transform: translateY(16px); opacity: 0 } }
-@media (prefers-reduced-motion: reduce) { .fx-body, .fx-eyes, .fx-coin { animation: none } .fx-coin { opacity: 0 } }
-
 /* cenas de Natal do Fluximetro */
 .nt .legL,.nt .legR{transform-box:fill-box;transform-origin:50% 0}
-.nt .legL{animation:nt-kick 1s ease-in-out infinite}.nt .legR{animation:nt-kick 1s ease-in-out infinite reverse}
+.nt .legL{animation:nt-kick 1s ease-in-out 1}.nt .legR{animation:nt-kick 1s ease-in-out 1 reverse}
 @keyframes nt-kick{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
-.nt .blink{transform-box:fill-box;transform-origin:center;animation:nt-bl 3.6s infinite}
+.nt .blink{transform-box:fill-box;transform-origin:center;animation:nt-bl 3.6s 1}
 @keyframes nt-bl{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
-.nt .hang{animation:nt-sw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.nt .hang{animation:nt-sw 2.6s ease-in-out 1;transform-box:fill-box;transform-origin:50% 0}
 @keyframes nt-sw{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @media (prefers-reduced-motion:reduce){.nt *{animation:none!important}}
 @keyframes nt-wob{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-8deg)}90%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}
+
+/* texto sobre a cor principal: branco no claro; no escuro a principal é Atmospheric (clara), então o texto vira Navy */
+@media (prefers-color-scheme: dark) { .bg-otan.text-white, .bg-otan .text-white { color: #00182B } }
+:root[data-tema="carbono"] .bg-otan.text-white { color: #121212 }
+/* um traço só pra todos os ícones de linha */
+svg.lucide { stroke-width: 1.75 }

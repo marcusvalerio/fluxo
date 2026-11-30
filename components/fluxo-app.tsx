@@ -18,6 +18,7 @@ import { useManterNotificacoes } from "./notificacoes"
 
 import { Splash } from "./splash"
 import { MASCOTE } from "@/lib/mascote"
+import { M, SPRING } from "@/lib/motion"
 import { aplicar as aplicarTema } from "@/lib/carbono"
 import { ChuvaMoedas } from "./festa"
 import { isNatal } from "@/lib/natal"
@@ -111,11 +112,10 @@ export function FluxoApp({ snap }: { snap: Snapshot }) {
   // "reduzir movimento" do sistema vale pra todas as animações do framer-motion do app
   return (
     <MotionConfig reducedMotion="user">
-    <div className="relative mx-auto min-h-dvh max-w-[480px] overflow-x-clip pb-32">
+    <div className="relative mx-auto min-h-dvh max-w-[480px] overflow-x-clip pb-[calc(112px+env(safe-area-inset-bottom))]">
       <AnimatePresence mode="wait">
         <motion.main key={tab} className="relative"
-          initial={{ opacity: 0, y: 10, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          exit={{ opacity: 0, y: -6, filter: "blur(6px)" }} transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}>
+          initial={M.screen.initial} animate={M.screen.animate} exit={M.screen.exit} transition={M.screen.transition}>
           {tab === "inicio" && <InicioScreen snap={snap} a={a} go={setTab} goAgenda={goAgenda} />}
           {tab === "fluxo" && <FluxoScreen snap={snap} a={a} />}
           {tab === "agenda" && <AgendaScreen snap={snap} a={a} view={agendaView} setView={setAgendaView} />}
@@ -134,8 +134,8 @@ export function FluxoApp({ snap }: { snap: Snapshot }) {
                 return (
                   <button key={t.id} onClick={() => setTab(t.id)} aria-current={on ? "page" : undefined} aria-label={t.label}
                     className={`relative flex h-full flex-1 flex-col items-center justify-center gap-0.5 rounded-full text-cap font-semibold ${on ? "text-ink" : "text-faint"}`}>
-                    {on && <motion.span layoutId="pill" className="lg-pill absolute inset-0 rounded-full" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-                    <motion.span className="relative" animate={{ y: on ? -1 : 0, scale: on ? 1.08 : 1 }} transition={{ type: "spring", stiffness: 500, damping: 18 }}><Icon name={t.icon} size={mini ? 22 : 23} active={on} /></motion.span>
+                    {on && <motion.span layoutId="pill" className="lg-pill absolute inset-0 rounded-full" transition={M.pill} />}
+                    <motion.span className="relative" animate={{ y: on ? -1 : 0 }} transition={M.pill}><Icon name={t.icon} size={mini ? 22 : 23} active={on} /></motion.span>
                     <AnimatePresence initial={false}>
                       {!mini && (
                         <motion.span initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
@@ -150,7 +150,7 @@ export function FluxoApp({ snap }: { snap: Snapshot }) {
           <div className="relative shrink-0">
           {MASCOTE && <FluximetroBuddy ready={splash === false} hello={hello} snap={snap} a={a} natal={natal} />}
           {!MASCOTE && <ChatSolto snap={snap} a={a} />}
-          <motion.button layout initial={{ y: 80 }} animate={{ y: 0 }} transition={{ type: "spring", stiffness: 420, damping: 36, delay: 0.05 }} whileTap={{ scale: 0.9 }} onClick={() => setLancar(true)} aria-label="Lançar gasto"
+          <motion.button layout initial={{ y: 80 }} animate={{ y: 0 }} transition={{ type: "spring", stiffness: 420, damping: 36, delay: 0.05 }} whileTap={M.tapStrong} onClick={() => setLancar(true)} aria-label="Lançar gasto"
             className={`lg-plus grid shrink-0 place-items-center rounded-full ${mini ? "size-[52px]" : "size-[64px]"}`}>
             <Plus size={28} strokeWidth={3.4} />
           </motion.button>

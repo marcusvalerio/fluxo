@@ -1,5 +1,7 @@
 "use client"
 
+import { M } from "@/lib/motion"
+
 import { AnimatePresence, motion } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
 import { Eye, EyeOff } from "lucide-react"
@@ -50,13 +52,13 @@ export function HeroCard({ snap, a, score }: { snap: Snapshot; a: Analysis; scor
     setScrub(d)
   }
   const sd = scrub ? a.days[scrub - 1] : null
-  const SEG = 17
+  const SEG = 24
   const fill = a.budget > 0 ? Math.max(0, Math.min(1, a.free / a.budget)) : 0
   const hidden = privacy.on
   const dots = <span className="text-h1 tracking-[0.04em]">•••••</span>
 
   return (
-    <section className="carbon-edge relative isolate overflow-hidden rounded-lg px-5 pb-4 pt-4 text-white shadow-[0_16px_40px_-20px_rgb(0_24_43/0.5)]" style={{ background: `radial-gradient(120% 90% at 85% 0%, rgb(var(--c-accent-rgb) / 0.16), transparent 60%), ${bg}`, transition: "background 600ms" }}>
+    <section className="carbon-edge relative isolate overflow-hidden rounded-lg px-5 pb-4 pt-4 text-white shadow-[0_20px_48px_-24px_rgb(0_24_43/0.55),inset_0_1px_0_rgb(255_255_255/0.08)]" style={{ background: `radial-gradient(120% 90% at 85% 0%, rgb(var(--c-accent-rgb) / 0.16), transparent 60%), ${bg}`, transition: "background 600ms" }}>
       <span aria-hidden className="carbon-weave pointer-events-none absolute inset-0 -z-10" />
       {/* revelação líquida: uma lente de vidro nasce do olho e atravessa o card */}
       <AnimatePresence>
@@ -76,10 +78,10 @@ export function HeroCard({ snap, a, score }: { snap: Snapshot; a: Analysis; scor
       <div className="relative flex items-center justify-between">
         <p className="text-body font-medium text-white/85">{tight ? "Passou do teto" : `Livre até dia ${a.dim}`}</p>
         <div className="flex items-center gap-2">
-          <span className="ttl text-sm text-white/75">{a.daysLeft} {a.daysLeft === 1 ? "dia" : "dias"}</span>
+          <span className="num text-sm text-white/75">{a.daysLeft === 1 ? "Falta 1 dia" : `Faltam ${a.daysLeft} dias`}</span>
           <motion.button whileTap={{ scale: 0.85 }} onClick={() => { privacy.toggle(); setWave(Date.now()) }}
             aria-label={hidden ? "Mostrar valores" : "Esconder valores"} aria-pressed={hidden}
-            className="grid size-9 place-items-center rounded-full bg-white/18 shadow-[inset_0_1px_1px_rgb(255_255_255/0.3)] backdrop-blur">
+            className="grid size-11 place-items-center rounded-full bg-white/15">
             {hidden ? <EyeOff size={16} /> : <Eye size={16} />}
           </motion.button>
         </div>
@@ -93,17 +95,17 @@ export function HeroCard({ snap, a, score }: { snap: Snapshot; a: Analysis; scor
             const ang = Math.PI - ((i + 0.5) / SEG) * Math.PI, on = (i + 0.5) / SEG < fill
             const c = Math.cos(ang), sn = Math.sin(ang)
             return (
-              <motion.line key={i} x1={r2(150 + 120 * c)} y1={r2(162 - 120 * sn)} x2={r2(150 + 146 * c)} y2={r2(162 - 146 * sn)}
-                strokeWidth="17" strokeLinecap="round" initial={{ stroke: "rgba(255,255,255,0.22)", pathLength: 0 }}
-                animate={{ stroke: on ? "#ffffff" : "rgba(255,255,255,0.22)", pathLength: 1 }}
-                transition={{ delay: 0.15 + i * 0.03, duration: 0.4 }} />
+              <motion.line key={i} x1={r2(150 + 124 * c)} y1={r2(162 - 124 * sn)} x2={r2(150 + 146 * c)} y2={r2(162 - 146 * sn)}
+                strokeWidth="10" strokeLinecap="butt" initial={{ stroke: "rgba(255,255,255,0.14)", pathLength: 0 }}
+                animate={{ stroke: on ? "var(--hero-on)" : "rgba(255,255,255,0.14)", pathLength: 1 }}
+                transition={M.chartStagger(i)} />
             )
           })}
         </svg>
       <AnimatePresence mode="wait" initial={false}>
           <motion.div key={hidden ? "h" : sd ? `d${sd.day}` : "v"}
-            initial={{ opacity: 0, y: 6, filter: "blur(10px)", scale: 0.98 }} animate={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
-            exit={{ opacity: 0, filter: "blur(10px)" }} transition={{ duration: 0.35, ease: [0.2, 0.9, 0.2, 1] }} className="absolute inset-x-0 bottom-0 text-center">
+            initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }} transition={M.textSwap} className="absolute inset-x-0 bottom-0 text-center">
             <p className="num text-display leading-none" style={{ fontFeatureSettings: '"tnum" 1' }}>
               <span className="mr-1 text-h3 text-white/70">{!sd && a.free < 0 ? "−R$" : "R$"}</span>
               {hidden ? dots : sd ? int(sd.total) : <Ticker value={Math.abs(Math.floor(a.free))} format={(n) => Math.round(n).toLocaleString("pt-BR")} />}
@@ -114,12 +116,12 @@ export function HeroCard({ snap, a, score }: { snap: Snapshot; a: Analysis; scor
   
         </div>
       <p className="relative mx-auto mt-3 max-w-[30ch] text-balance text-center text-sm leading-snug text-white/85">
-        {sd ? (sd.future ? <>Dia {sd.day} · ainda não chegou</> : <>Gasto no dia {sd.day}{a.dailyCap > 0 && <> · teto <span className="ttl">R$ {hidden ? "•••" : int(a.dailyCap)}</span></>}</>) :
-          a.budget <= 0 ? "Toque na sua inicial e monte seu plano pra ver quanto cabe." :
-          tight ? <>Você está <span className="ttl">{hidden ? "R$ •••" : brl(-a.free, false)}</span> acima do teto.</> :
-          <>Dá uns <span className="ttl">R$ {hidden ? "•••" : int(a.perDay)}</span> por dia sem apertar.</>}
+        {sd ? (sd.future ? <>Dia {sd.day} · ainda não chegou</> : <>Gasto no dia {sd.day}{a.dailyCap > 0 && <> · teto <span className="num font-semibold">R$ {hidden ? "•••" : int(a.dailyCap)}</span></>}</>) :
+          a.budget <= 0 ? "Toque na sua inicial e monte seu plano para ver quanto cabe." :
+          tight ? <>Você está <span className="num font-semibold">{hidden ? "R$ •••" : brl(-a.free, false)}</span> acima do teto.</> :
+          <>Você pode gastar até <span className="num font-semibold">R$ {hidden ? "•••" : int(a.perDay)}</span> por dia.</>}
       </p>
-      <div className="ttl relative mt-2.5 flex justify-between text-cap text-white/65">
+      <div className="num relative mt-3 flex justify-between text-cap text-white/70">
         <span>R$ 0</span><span>{a.budget > 0 ? `teto ${brl(a.budget, false)}` : "sem teto"}</span>
       </div>
     </section>

@@ -1,20 +1,22 @@
 "use client"
 
+import { M, SPRING } from "@/lib/motion"
+
 import { animate, AnimatePresence, motion, useDragControls, useMotionValue, useTransform } from "framer-motion"
 import { useEffect, useState, type ReactNode } from "react"
 import { createPortal } from "react-dom"
 
-export const spring = { type: "spring", stiffness: 380, damping: 32 } as const
+export const spring = SPRING.ui
 export const rise = {
-  initial: { opacity: 0, y: 18, scale: 0.98, filter: "blur(6px)" },
-  animate: { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" },
+  initial: M.rise.initial,
+  animate: M.rise.animate,
 }
 
 export function Ticker({ value, format, className }: { value: number; format: (n: number) => string; className?: string }) {
   const mv = useMotionValue(value)
   const text = useTransform(mv, (v) => format(v))
   useEffect(() => {
-    const c = animate(mv, value, { type: "spring", stiffness: 70, damping: 20 })
+    const c = animate(mv, value, SPRING.number)
     return () => c.stop()
   }, [value, mv])
   return <motion.span className={className}>{text}</motion.span>
@@ -57,7 +59,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
         <motion.div
           role="dialog" aria-modal aria-label={title}
           className="fixed inset-0 z-50 mx-auto max-w-[480px] overflow-y-auto overscroll-contain bg-cotton px-4 pb-[max(28px,env(safe-area-inset-bottom))] shadow-[-20px_0_60px_-20px_rgb(0_24_43/0.35)]"
-          initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", stiffness: 380, damping: 38 }}
+          initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%", transition: M.sheetExit }} transition={M.sheetEnter}
           drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={{ left: 0, right: 0.5 }} dragDirectionLock
           onDragEnd={(_, i) => (i.offset.x > 120 || i.velocity.x > 700) && onClose()}
         >
