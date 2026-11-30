@@ -47,7 +47,7 @@ export function MetasScreen({ snap, embedded }: { snap: Snapshot; embedded?: boo
       </motion.header>}
 
       <div className="flex flex-col gap-6">
-        <motion.section {...rise} transition={{ ...spring, delay: 0.05 }} className="flex items-end justify-between rounded-[23px] bg-ink p-5 text-cotton">
+        <motion.section {...rise} transition={{ ...spring, delay: 0.05 }} className="flex items-end justify-between rounded-[24px] bg-ink p-5 text-cotton">
           <div>
             <p className="text-[13px] text-[var(--c-on-ink-2)]">Guardado no total</p>
             <p className="num mt-1 text-[34px] leading-none">{brl(total, false)}</p>
@@ -61,7 +61,7 @@ export function MetasScreen({ snap, embedded }: { snap: Snapshot; embedded?: boo
           const filled = Math.round(pct * 40)
           return (
             <motion.button key={g.id} {...rise} transition={{ ...spring, delay: 0.1 + i * 0.06 }} whileTap={{ scale: 0.98 }}
-              onClick={() => setActive(g)} className="block w-full rounded-[23px] bg-card p-[18px] text-left">
+              onClick={() => setActive(g)} className="block w-full rounded-[24px] bg-card p-[18px] text-left">
               <span className="flex items-center gap-3">
                 <Piggy pct={pct} size={52} />
                 <span className="flex-1 text-[15px] font-semibold">{g.name}</span>
@@ -84,7 +84,7 @@ export function MetasScreen({ snap, embedded }: { snap: Snapshot; embedded?: boo
         })}
 
         {snap.goals.length === 0 && (
-          <button onClick={() => setCreating(true)} className="h-28 rounded-[23px] border-2 border-dashed border-sand-2 text-[15px] font-semibold text-smoke">Criar sua primeira meta</button>
+          <button onClick={() => setCreating(true)} className="h-28 rounded-[24px] border-2 border-dashed border-sand-2 text-[15px] font-semibold text-smoke">Criar sua primeira meta</button>
         )}
       </div>
 

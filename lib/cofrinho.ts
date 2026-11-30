@@ -38,7 +38,7 @@ export const SHAPES: Record<CofrinhoState, ShapeSpec> = {
   apertado: { body: [SQUASH], eyes: "tight", eyeY: 58, legs: true },
 }
 
-// azul Tinta da marca; o escuro é o Marinho noite
-export const COFRINHO_COLOR = "#3B5285"
-export const COFRINHO_DARK = "#1B2440"
-export const COFRINHO_LEGS = "#2D4170"
+// cores vêm dos tokens (globals.css): Core Steel no claro, Atmospheric no escuro
+export const COFRINHO_COLOR = "var(--c-mascote)"
+export const COFRINHO_DARK = "var(--c-mascote-dark)"
+export const COFRINHO_LEGS = "var(--c-mascote-legs)"

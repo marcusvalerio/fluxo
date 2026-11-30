@@ -102,7 +102,7 @@ export function FluxoScreen({ snap, a }: { snap: Snapshot; a: Analysis }) {
                   : <span>Você gastou <b className="text-otan">{Math.round(a.vsPrev * 100)}% mais</b> que nessa altura do mês passado.</span>}
               </motion.div>
               {a.budget > 0 && (
-                <motion.section {...rise} transition={{ ...spring, delay: 0.05 }} className="flex flex-col gap-3 rounded-[23px] bg-card p-4">
+                <motion.section {...rise} transition={{ ...spring, delay: 0.05 }} className="flex flex-col gap-3 rounded-[24px] bg-card p-4">
                   <div className="flex items-center justify-between"><b className="text-[14px] font-semibold">Teto do mês</b><span className="rounded-full bg-sand px-2.5 py-1 text-[11.5px] text-smoke">{a.daysLeft} dias</span></div>
                   <div className="relative">
                     <Gomos fill={used} className="block w-full" />
@@ -122,26 +122,26 @@ export function FluxoScreen({ snap, a }: { snap: Snapshot; a: Analysis }) {
               <motion.div {...rise} transition={{ ...spring, delay: 0.07 }} className="grid grid-cols-[150px_1fr] items-center gap-3">
                 <RingStat pct={saved} label="guardado" />
                 {sub ? (
-                  <div className="flex flex-col gap-2 rounded-[22px] bg-[linear-gradient(160deg,#5A72A8,#3B5285)] p-3.5 text-[#F7F7F7]">
+                  <div className="flex flex-col gap-2 rounded-[22px] bg-[linear-gradient(160deg,#1F5F8B,#003E64)] p-3.5 text-[#F8FAFB]">
                     <b className="text-[13.5px] font-semibold leading-tight">{sub.name} vem aí</b>
-                    <small className="text-[11px] text-[#D3DCEA]">assinatura · dia {sub.billingDay}</small>
+                    <small className="text-[11px] text-[#D6E6F0]">assinatura · dia {sub.billingDay}</small>
                     <p className="num mt-auto text-[20px] leading-none">{brl(sub.amount)}</p>
                   </div>
                 ) : (
-                  <div className="flex flex-col gap-2 rounded-[22px] bg-[linear-gradient(160deg,#5A72A8,#3B5285)] p-3.5 text-[#F7F7F7]">
+                  <div className="flex flex-col gap-2 rounded-[22px] bg-[linear-gradient(160deg,#1F5F8B,#003E64)] p-3.5 text-[#F8FAFB]">
                     <b className="text-[13.5px] font-semibold leading-tight">Por dia</b>
-                    <small className="text-[11px] text-[#D3DCEA]">{a.dailyCap > 0 ? `cabe ${brl(a.dailyCap, false)}` : "média do mês"}</small>
+                    <small className="text-[11px] text-[#D6E6F0]">{a.dailyCap > 0 ? `cabe ${brl(a.dailyCap, false)}` : "média do mês"}</small>
                     <p className="num mt-auto text-[22px] leading-none">{brl(a.expense / Math.max(1, a.dayOfMonth), false)}</p>
                   </div>
                 )}
               </motion.div>
-              <motion.section {...rise} transition={{ ...spring, delay: 0.09 }} className="flex flex-col gap-3 rounded-[23px] bg-card p-4">
+              <motion.section {...rise} transition={{ ...spring, delay: 0.09 }} className="flex flex-col gap-3 rounded-[24px] bg-card p-4">
                 <div className="flex items-center justify-between"><b className="text-[14px] font-semibold">Gasto por dia</b><p className="num text-[20px]">{brl(a.expense / Math.max(1, a.dayOfMonth), false)}<small className="ml-0.5 text-[11px] text-faint">/dia</small></p></div>
                 <HeatMap days={a.days} />
                 <div className="flex items-center justify-end gap-1 text-[10.5px] text-faint">menos{[0, 1, 2, 3, 4].map((l) => <i key={l} className="block size-[9px] rounded-[2px]" style={{ background: `color-mix(in oklab, var(--c-accent) ${l * 24}%, var(--c-sand))` }} />)}mais</div>
               </motion.section>
               {catRows.length > 0 && (
-                <motion.section {...rise} transition={{ ...spring, delay: 0.11 }} className="flex flex-col gap-3 rounded-[23px] bg-card p-4">
+                <motion.section {...rise} transition={{ ...spring, delay: 0.11 }} className="flex flex-col gap-3 rounded-[24px] bg-card p-4">
                   <div className="flex items-baseline justify-between"><b className="text-[14px] font-semibold">Para onde foi</b><p className="num text-[18px]">{brl(a.expense, false)}</p></div>
                   <StripeBars items={catRows.map((c) => ({ name: c.name, value: c.value, delta: c.delta }))} />
                 </motion.section>
@@ -149,7 +149,7 @@ export function FluxoScreen({ snap, a }: { snap: Snapshot; a: Analysis }) {
             </>
           )
         })()}
-        <motion.section {...rise} transition={{ ...spring, delay: 0.05 }} className="rounded-[23px] bg-card px-[18px] pb-4 pt-5">
+        <motion.section {...rise} transition={{ ...spring, delay: 0.05 }} className="rounded-[24px] bg-card px-[18px] pb-4 pt-5">
           <div className="flex items-baseline gap-2.5">
             <p className="num text-[36px] leading-none">{brl(view === "mes" ? a.expense : months.reduce((s, m) => s + m.total, 0), false)}</p>
             {view === "mes" && a.vsPrev !== null && (
@@ -239,7 +239,7 @@ export function FluxoScreen({ snap, a }: { snap: Snapshot; a: Analysis }) {
               ["Por dia", `R$ ${int(a.expense / Math.max(1, a.dayOfMonth))}`, a.dailyCap > 0 ? `teto R$ ${int(a.dailyCap)}` : "média"],
               ["Lançamentos", String(monthTx.length), `${monthTx.filter((t) => t.kind === "income").length} entradas`],
             ].map(([t, v, sub]) => (
-              <div key={t} className="rounded-[23px] bg-card p-4">
+              <div key={t} className="rounded-[24px] bg-card p-4">
                 <p className="text-[11px] text-mute">{t}</p>
                 <p className="num mt-1 text-[19px] leading-none">{v}</p>
                 <p className="mt-1 text-[11px] text-faint">{sub}</p>
@@ -251,7 +251,7 @@ export function FluxoScreen({ snap, a }: { snap: Snapshot; a: Analysis }) {
         {view === "mes" && a.categories.length > 0 && (
           <motion.div {...rise} transition={{ ...spring, delay: 0.1 }}>
             <div className="mb-3 flex items-center justify-between px-1"><p className="ttl text-[17px]">Por categoria</p><span className="text-[12px] text-mute">vs mês passado</span></div>
-            <section className="rounded-[23px] bg-card px-5 py-1">
+            <section className="rounded-[24px] bg-card px-5 py-1">
             {catRows.map((c) => (
               <div key={c.name} className="flex items-center gap-3 border-t border-cotton py-3 first-of-type:border-0">
                 <CatIcon category={c.name} size={36} />
@@ -271,7 +271,7 @@ export function FluxoScreen({ snap, a }: { snap: Snapshot; a: Analysis }) {
 
         <motion.div {...rise} transition={{ ...spring, delay: 0.12 }}>
         <div className="mb-3 flex items-center justify-between px-1"><p className="ttl text-[17px]">Lançamentos</p><span className="text-[12px] text-mute">{monthTx.length} no mês</span></div>
-        <section className="rounded-[23px] bg-card px-5 py-2">
+        <section className="rounded-[24px] bg-card px-5 py-2">
           {groups.length === 0 && <p className="py-4 text-[14px] text-mute">Nenhum lançamento este mês.</p>}
           {groups.map(([iso, list]) => (
             <div key={iso} className="pt-3">

@@ -141,7 +141,7 @@ export function InicioScreen({ snap, a, go, goAgenda }: { snap: Snapshot; a: Ana
             <p className="ttl text-[17px]">Contas do mês <span className="num ml-1 text-[15px] text-mute">{brl(a.upcomingBills, false)}</span></p>
             <button onClick={() => setBillSheet(true)} className="flex h-8 items-center gap-1 text-[13px] font-semibold text-mute" aria-label="Adicionar conta fixa"><Plus size={14} /> Conta fixa</button>
           </div>
-          <section className="rounded-[23px] bg-card px-5 py-1">
+          <section className="rounded-[24px] bg-card px-5 py-1">
           {upcoming.length === 0 ? <p className="py-4 text-[14px] text-mute">Nenhuma conta pendente este mês.</p> :
             upcoming.map((b) => <BillRow key={b.id} b={b} day={a.dayOfMonth} ym={a.ym} />)}
           {paid.length > 0 && (
@@ -160,7 +160,7 @@ export function InicioScreen({ snap, a, go, goAgenda }: { snap: Snapshot; a: Ana
               <p className="ttl text-[17px]">Recentes</p>
               <button onClick={() => go("fluxo")} className="text-[13px] font-semibold text-mute">Ver tudo</button>
             </div>
-            <section className="rounded-[23px] bg-card px-5 py-1">
+            <section className="rounded-[24px] bg-card px-5 py-1">
               <TxList items={snap.txs.filter((t) => t.date <= snap.today).slice(0, 4)} meta={(t) => `${relativeDay(t.date, snap.today)} · ${t.category}`} />
             </section>
           </motion.div>
@@ -232,7 +232,7 @@ function SettingsSheet({ open, onClose, limit, email, admin, name, onPlan, onPla
   const row = "flex min-h-[52px] py-2.5 w-full items-center gap-3 px-4 text-left text-[15px]"
   return (
     <Sheet open={open} onClose={onClose} title="Ajustes">
-          <div className="overflow-hidden rounded-[23px] bg-card">
+          <div className="overflow-hidden rounded-[24px] bg-card">
             <div className="flex items-center gap-3 border-b border-cotton px-4 py-4">
               <span className="ttl grid size-11 place-items-center rounded-full bg-ink text-[16px] text-cotton">{name[0]?.toUpperCase()}</span>
               <div className="min-w-0"><p className="ttl truncate text-[16px]">{name}</p><p className="truncate text-[12px] text-mute">{email}</p></div>
@@ -377,20 +377,20 @@ function FluximetroCard({ tip }: { tip?: { tone?: string; title: string; text: s
   return (
     <div className="flex items-center gap-3 rounded-[22px] border border-[var(--glass-edge)] bg-card py-2.5 pl-2.5 pr-3.5">
       <button onClick={() => window.dispatchEvent(new Event("fluxo:conversa"))} aria-label="Conversar com o Fluximetro"
-        className="grid size-[64px] shrink-0 place-items-center overflow-hidden rounded-[16px] bg-[linear-gradient(180deg,#F7F7F7,#D3DCEA)]">
+        className="grid size-[64px] shrink-0 place-items-center overflow-hidden rounded-[16px] bg-[linear-gradient(180deg,#F8FAFB,#D6E6F0)]">
         <svg viewBox="0 0 100 84" className="fx-pig w-[52px] overflow-visible" aria-hidden>
-          <circle className="fx-coin" cx="50" cy="6" r="5.5" fill="#F7F7F7" stroke="#8FA4D0" strokeWidth="2" />
+          <circle className="fx-coin" cx="50" cy="6" r="5.5" fill="#F8FAFB" stroke="#76B7DA" strokeWidth="2" />
           <g className="fx-body">
-            <ellipse cx="50" cy="48" rx="32" ry="25" fill="#3B5285" />
-            <ellipse cx="82" cy="47" rx="6" ry="7" fill="#3B5285" />
+            <ellipse cx="50" cy="48" rx="32" ry="25" fill="#003E64" />
+            <ellipse cx="82" cy="47" rx="6" ry="7" fill="#003E64" />
             <ellipse cx="38" cy="37" rx="10" ry="5" fill="rgb(255 255 255/.2)" />
-            <rect x="41" y="20" width="18" height="4.5" rx="2.2" fill="#1B2440" />
+            <rect x="41" y="20" width="18" height="4.5" rx="2.2" fill="#00182B" />
             <g className="fx-eyes">
-              <ellipse cx="42" cy={tight ? 49 : 46} rx="3.6" ry={tight ? 2.4 : 4.8} fill="#F7F7F7" />
-              <ellipse cx="58" cy={tight ? 49 : 46} rx="3.6" ry={tight ? 2.4 : 4.8} fill="#F7F7F7" />
+              <ellipse cx="42" cy={tight ? 49 : 46} rx="3.6" ry={tight ? 2.4 : 4.8} fill="#F8FAFB" />
+              <ellipse cx="58" cy={tight ? 49 : 46} rx="3.6" ry={tight ? 2.4 : 4.8} fill="#F8FAFB" />
             </g>
-            <rect x="27" y="68" width="8" height="11" rx="4" fill="#2D4170" />
-            <rect x="63" y="68" width="8" height="11" rx="4" fill="#2D4170" />
+            <rect x="27" y="68" width="8" height="11" rx="4" fill="#002F4D" />
+            <rect x="63" y="68" width="8" height="11" rx="4" fill="#002F4D" />
           </g>
         </svg>
       </button>

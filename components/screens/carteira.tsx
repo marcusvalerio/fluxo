@@ -66,7 +66,7 @@ function Cartoes({ snap }: { snap: Snapshot }) {
       {snap.cards.length > 0 && <Deck snap={snap} sel={sel} setSel={setSel} />}
       {snap.cards[sel] && <CardBlock key={snap.cards[sel].id} snap={snap} card={snap.cards[sel]} index={0} />}
       {snap.cards.length > 0 && (
-        <button onClick={() => setAdding(true)} className="flex h-14 items-center justify-center gap-2 rounded-[23px] border-2 border-dashed border-sand-2 text-[14px] font-semibold text-smoke"><Plus size={16} /> Adicionar cartão</button>
+        <button onClick={() => setAdding(true)} className="flex h-14 items-center justify-center gap-2 rounded-[24px] border-2 border-dashed border-sand-2 text-[14px] font-semibold text-smoke"><Plus size={16} /> Adicionar cartão</button>
       )}
       <NewCardSheet open={adding} onClose={() => setAdding(false)} />
     </div>
@@ -81,7 +81,7 @@ function CardBlock({ snap, card, index }: { snap: Snapshot; card: Card; index: n
   const dark = index % 2 === 0
   return (
     <motion.div {...rise} transition={{ ...spring, delay: index * 0.05 }}>
-      <div className={`relative overflow-hidden rounded-[23px] p-5 ${dark ? "bg-card text-ink" : "bg-card text-ink"}`}>
+      <div className={`relative overflow-hidden rounded-[24px] p-5 ${dark ? "bg-card text-ink" : "bg-card text-ink"}`}>
         
         <div className="relative flex items-start justify-between">
           <div>
@@ -106,7 +106,7 @@ function CardBlock({ snap, card, index }: { snap: Snapshot; card: Card; index: n
           </div>
         )}
       </div>
-      <div className="mt-3 rounded-[23px] bg-card px-5 py-1">
+      <div className="mt-3 rounded-[24px] bg-card px-5 py-1">
         <Row label={`Próxima fatura · ${fmtDay(sum.next.due)}`} value={brl(sum.next.total)} />
         {sum.future.slice(1, 4).map((f) => <Row key={f.key} label={`Fatura de ${MES[Number(f.key.slice(5)) - 1]}`} value={brl(f.total)} muted />)}
         {items.slice(0, 4).map((t) => (
@@ -148,12 +148,12 @@ function Assinaturas({ snap }: { snap: Snapshot }) {
   return (
     <div className="flex flex-col gap-6">
       <motion.div {...rise} transition={spring} className="grid grid-cols-2 gap-3">
-        <div className="rounded-[23px] bg-ink p-4 text-cotton">
+        <div className="rounded-[24px] bg-ink p-4 text-cotton">
           <p className="text-[12px] opacity-70">Por mês</p>
           <p className="num mt-1 text-[24px] leading-none">{brl(sum.monthly, false)}</p>
           <p className="mt-1 text-[11px] opacity-60">{sum.count} {sum.count === 1 ? "assinatura" : "assinaturas"}</p>
         </div>
-        <div className="rounded-[23px] bg-card p-4">
+        <div className="rounded-[24px] bg-card p-4">
           <p className="text-[12px] text-mute">Por ano</p>
           <p className="num mt-1 text-[24px] leading-none text-gravy">{brl(sum.yearly, false)}</p>
           <p className="mt-1 text-[11px] text-mute">o custo real delas</p>
@@ -180,7 +180,7 @@ function Assinaturas({ snap }: { snap: Snapshot }) {
         {sorted.length === 0 ? (
           <Empty icon={<RotateCcw size={22} />} title="Nenhuma assinatura" text="Netflix, Spotify, academia… Cadastre e veja quanto elas custam por ano." action="Adicionar assinatura" onClick={() => setAdding(true)} />
         ) : (
-          <div className="rounded-[23px] bg-card px-5 py-1">
+          <div className="rounded-[24px] bg-card px-5 py-1">
             {sorted.map((x) => <SubRow key={x.id} x={x} day={day} card={snap.cards.find((c) => c.id === x.cardId)?.name} />)}
           </div>
         )}
@@ -268,7 +268,7 @@ function Limites({ snap, a }: { snap: Snapshot; a: Analysis }) {
       {used.length > 0 && (
         <motion.div {...rise} transition={spring}>
           <div className={H}><p className="ttl text-[17px]">Neste mês</p><span className="text-[12px] text-mute">linha = onde deveria estar hoje</span></div>
-          <div className="rounded-[23px] bg-card px-5 py-1">
+          <div className="rounded-[24px] bg-card px-5 py-1">
             {used.map((l) => {
               const pct = l.spent / l.lim
               const tone = pct >= 1 ? "var(--c-accent)" : pct > expected + 0.1 ? "var(--c-gravy)" : "var(--c-ink)"
@@ -341,7 +341,7 @@ function Row({ label, value, muted }: { label: string; value: string; muted?: bo
 
 function Empty({ icon, title, text, action, onClick }: { icon: React.ReactNode; title: string; text: string; action: string; onClick: () => void }) {
   return (
-    <div className="flex flex-col items-center rounded-[23px] bg-card px-6 py-8 text-center">
+    <div className="flex flex-col items-center rounded-[24px] bg-card px-6 py-8 text-center">
       <span className="grid size-12 place-items-center rounded-full bg-cotton text-smoke">{icon}</span>
       <p className="ttl mt-3 text-[18px]">{title}</p>
       <p className="mt-1 text-[14px] text-smoke">{text}</p>
@@ -354,10 +354,10 @@ function Empty({ icon, title, text, action, onClick }: { icon: React.ReactNode; 
 /* ---------------- Cartões empilhados ---------------- */
 
 const FACES = [
-  "linear-gradient(150deg,#5A72A8,#3B5285 45%,#1B2440)",
-  "linear-gradient(150deg,#B9C8DD,#8FA4D0)",
-  "linear-gradient(150deg,#24345A,#111829)",
-  "linear-gradient(150deg,#D3DCEA,#B9C8DD)",
+  "linear-gradient(150deg,#1F5F8B,#003E64 45%,#00182B)",
+  "linear-gradient(150deg,#B6D7EA,#76B7DA)",
+  "linear-gradient(150deg,#0A3350,#111829)",
+  "linear-gradient(150deg,#D6E6F0,#B6D7EA)",
 ]
 
 /** Os cartões um atrás do outro: toque num de trás e ele vem pra frente. */
@@ -372,7 +372,7 @@ function Deck({ snap, sel, setSel }: { snap: Snapshot; sel: number; setSel: (i: 
         const light = i % 4 === 1 || i % 4 === 3
         return (
           <motion.button key={c.id} onClick={() => setSel(i)} aria-label={`Ver cartão ${c.name}`}
-            className={`absolute inset-x-0 flex h-[196px] flex-col justify-between rounded-[24px] p-5 text-left shadow-[0_22px_40px_-22px_rgb(27_36_64/0.7)] ${light ? "text-[#1B2440]" : "text-[#F7F7F7]"}`}
+            className={`absolute inset-x-0 flex h-[196px] flex-col justify-between rounded-[24px] p-5 text-left shadow-[0_22px_40px_-22px_rgb(0_24_43/0.7)] ${light ? "text-[#00182B]" : "text-[#F8FAFB]"}`}
             style={{ background: FACES[i % 4], zIndex: 10 - back }}
             initial={false} animate={{ top: Math.min(3, back) === back ? (Math.min(3, n - 1) - back) * 26 : 0, scale: 1 - back * 0.045, opacity: back > 3 ? 0 : 1 }}
             transition={{ type: "spring", stiffness: 380, damping: 32 }}>
@@ -412,11 +412,11 @@ function ContasFixas({ snap, a }: { snap: Snapshot; a: Analysis }) {
         <Empty icon={<Receipt size={22} />} title="Nenhuma conta fixa" text="Luz, água, internet, aluguel. Cadastre uma vez e o Fluxo lembra todo mês, de manhã e de noite no dia." action="Adicionar conta fixa" onClick={() => setAdding(true)} />
       ) : (
         <>
-          <div className="flex items-end justify-between rounded-[23px] bg-card p-4">
+          <div className="flex items-end justify-between rounded-[24px] bg-card p-4">
             <div><p className="text-[12px] text-mute">Contas fixas por mês</p><p className="num text-[30px] leading-none">{brl(total, false)}</p></div>
             <span className="rounded-full bg-sand px-2.5 py-1 text-[11.5px] text-smoke">{paid.length} de {snap.bills.length} pagas</span>
           </div>
-          <section className="rounded-[23px] bg-card px-5 py-1">
+          <section className="rounded-[24px] bg-card px-5 py-1">
             {upcoming.length === 0 ? <p className="py-4 text-[14px] text-mute">Tudo pago este mês.</p> : upcoming.map((b) => <BillRow key={b.id} b={b} day={a.dayOfMonth} ym={a.ym} />)}
             {paid.length > 0 && (
               <div className="flex flex-wrap gap-1.5 border-t border-cotton pb-3 pt-3">

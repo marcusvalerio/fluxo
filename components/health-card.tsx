@@ -11,7 +11,7 @@ export function HealthCard({ h }: { h: Health }) {
   const [open, setOpen] = useState(false)
   if (h.score < 0) {
     return (
-      <section className="flex items-center gap-4 rounded-[23px] bg-card p-5">
+      <section className="flex items-center gap-4 rounded-[24px] bg-card p-5">
         <div className="relative size-[84px] shrink-0">
           <svg viewBox="0 0 84 84" className="size-full" aria-hidden><circle cx="42" cy="42" r="34" fill="none" stroke="var(--c-cotton)" strokeWidth="8" strokeDasharray="4 6" /></svg>
           <span className="ttl absolute inset-0 grid place-items-center text-[20px] text-faint">—</span>
@@ -28,7 +28,7 @@ export function HealthCard({ h }: { h: Health }) {
   const color = h.score >= 60 ? "var(--c-ink)" : h.score >= 40 ? "var(--c-accent)" : "var(--c-gravy)"
   const worst = [...h.factors].filter((f) => f.points >= 0).sort((a, b) => a.points / a.max - b.points / b.max)[0]
   return (
-    <section className="rounded-[23px] bg-card p-5">
+    <section className="rounded-[24px] bg-card p-5">
       <button onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-4 text-left" aria-expanded={open}>
         <div className="relative size-[84px] shrink-0">
           <svg viewBox="0 0 84 84" className="size-full -rotate-90" aria-hidden>

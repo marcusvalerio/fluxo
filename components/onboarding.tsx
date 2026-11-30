@@ -162,7 +162,7 @@ function Welcome() {
   return (
     <div className="flex flex-1 flex-col justify-center gap-10">
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, ...spring }}
-        className="rounded-[30px] bg-paper p-1.5 shadow-[inset_0_1px_0_#fff,0_20px_40px_-24px_rgb(27_36_64/0.5)]">
+        className="rounded-[30px] bg-paper p-1.5 shadow-[inset_0_1px_0_#fff,0_20px_40px_-24px_rgb(0_24_43/0.5)]">
         <div className="flex justify-between px-3 pb-3 pt-2.5 text-sm text-smoke"><span>Livre até dia 30</span><span className="num text-mute">23 dias</span></div>
         <div className="rounded-[24px] bg-card p-5">
           <p className="num text-[44px] leading-none"><span className="mr-1 text-[20px] text-faint">R$</span>3.272<span className="text-[20px] text-faint">,40</span></p>
@@ -196,7 +196,7 @@ function Ask({ title, sub, children }: { title: string; sub: string; children: R
 function Choice({ title, text, onClick, disabled, primary }: { title: string; text: string; onClick: () => void; disabled: boolean; primary?: boolean }) {
   return (
     <motion.button whileTap={{ scale: 0.98 }} disabled={disabled} onClick={onClick}
-      className={`flex w-full items-center justify-between rounded-[23px] p-5 text-left transition disabled:opacity-40 ${primary ? "bg-ink text-cotton" : "bg-card"}`}>
+      className={`flex w-full items-center justify-between rounded-[24px] p-5 text-left transition disabled:opacity-40 ${primary ? "bg-ink text-cotton" : "bg-card"}`}>
       <span>
         <span className="ttl block text-[18px]">{title}</span>
         <span className={`mt-0.5 block text-sm ${primary ? "opacity-70" : "text-mute"}`}>{text}</span>
@@ -232,7 +232,7 @@ function DemoLancar() {
 
 function DemoNumero() {
   return (
-    <div className="rounded-[26px] bg-gradient-to-br from-[#3B5285] to-[#2D4170] p-5 text-center text-white">
+    <div className="rounded-[26px] bg-gradient-to-br from-[#003E64] to-[#002F4D] p-5 text-center text-white">
       <p className="text-[13px] opacity-85">Livre até dia 30</p>
       <motion.p className="num mt-2 text-[48px] leading-none" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}>R$ 2.158</motion.p>
       <p className="mt-2 text-[13px] opacity-90">Dá uns <b>R$ 113</b> por dia sem apertar.</p>

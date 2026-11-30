@@ -40,18 +40,18 @@ export function Gomos({ fill, on = "var(--c-accent)", edge = "var(--c-sky)", off
 export function RingStat({ pct, label }: { pct: number; label: string }) {
   const p = Math.max(0, Math.min(1, pct))
   return (
-    <div className="relative grid aspect-square place-items-center rounded-full bg-[radial-gradient(circle_at_30%_25%,#24345A,#1B2440_60%,#111829)] text-[#F7F7F7] shadow-[0_18px_36px_-22px_rgb(27_36_64/0.6)]">
+    <div className="relative grid aspect-square place-items-center rounded-full bg-[radial-gradient(circle_at_30%_25%,#0A3350,#00182B_60%,#111829)] text-[#F8FAFB] shadow-[0_18px_36px_-22px_rgb(0_24_43/0.6)]">
       <svg viewBox="0 0 100 100" className="absolute inset-0 size-full -rotate-90" aria-hidden>
-        <motion.circle cx="50" cy="50" r="38" fill="none" stroke="#8FA4D0" strokeWidth="6" strokeLinecap="round"
+        <motion.circle cx="50" cy="50" r="38" fill="none" stroke="#76B7DA" strokeWidth="6" strokeLinecap="round"
           initial={{ pathLength: 0 }} animate={{ pathLength: Math.max(0.02, p) }} transition={{ duration: 1.3, ease: [0.2, 0.9, 0.25, 1] }} />
         {Array.from({ length: 9 }, (_, i) => {
           const a = Math.PI * 2 * (p + 0.06 + i * ((1 - p - 0.1) / 9))
-          return <motion.circle key={i} cx={50 + 38 * Math.cos(a)} cy={50 + 38 * Math.sin(a)} r="3" fill="#F7F7F7" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...spring, delay: 0.4 + i * 0.07 }} style={{ transformBox: "fill-box", transformOrigin: "center" }} />
+          return <motion.circle key={i} cx={50 + 38 * Math.cos(a)} cy={50 + 38 * Math.sin(a)} r="3" fill="#F8FAFB" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...spring, delay: 0.4 + i * 0.07 }} style={{ transformBox: "fill-box", transformOrigin: "center" }} />
         })}
       </svg>
       <div className="relative flex flex-col text-center">
         <b className="text-[24px] font-medium tracking-[-0.03em]"><CountUp value={Math.round(p * 100)} suffix="%" /></b>
-        <small className="text-[11px] text-[#B9C8DD]">{label}</small>
+        <small className="text-[11px] text-[#B6D7EA]">{label}</small>
       </div>
     </div>
   )

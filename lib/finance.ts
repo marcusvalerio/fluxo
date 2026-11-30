@@ -14,7 +14,7 @@ export const CATEGORIES = {
 
 /** Tons da paleta, do mais forte ao mais fraco. A maior categoria ganha o grafite. */
 export const TONES = ["var(--c-ink)", "var(--c-smoke)", "var(--c-faint)", "var(--c-sand-3)"] as const
-export const ACCENT = "#3B5285"
+export const ACCENT = "#003E64"
 export const GRAVY = "var(--c-gravy)"
 
 const inMonth = (t: Tx, ym: string) => t.date.startsWith(ym)

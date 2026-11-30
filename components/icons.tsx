@@ -2,9 +2,10 @@
 
 /**
  * Ícones do Fluxo: só traço, na espessura dos palitos da logo, com pontas redondas.
- * Cada um tem um gesto pequeno (ver .fx-ic em globals.css). Parado por padrão;
- * mexe quando está ativo (aba aberta) ou com o dedo/mouse em cima.
+ * Cada um tem um gesto pequeno (ver .fx-ic em globals.css). Parado sempre;
+ * o gesto roda uma vez só quando você toca no botão que contém o ícone.
  */
+import { useEffect } from "react"
 const PATHS = {
   home: "<g class=\"roof\"><path class=\"s\" d=\"M3.5 11 12 4l8.5 7\"/></g><path class=\"s\" d=\"M5.8 9.6V17.5a3.2 3.2 0 0 0 3.2 3.2h6a3.2 3.2 0 0 0 3.2-3.2V9.6\"/><path class=\"s door\" d=\"M12 20.7v-4.4\"/>",
   flux: "<path class=\"s bar\" d=\"M6 20v-8\"/><path class=\"s bar\" d=\"M12 20V5\"/><path class=\"s bar\" d=\"M18 20v-6\"/>",
@@ -26,10 +27,30 @@ const PATHS = {
 
 export type IconName = keyof typeof PATHS
 
-export function Icon({ name, size = 22, active = false, className = "" }: { name: IconName; size?: number; active?: boolean; className?: string }) {
+// um ouvinte só pro app inteiro: toque num botão → os ícones dele fazem o gesto uma vez
+let armed = false
+function armTap() {
+  if (armed || typeof document === "undefined") return
+  armed = true
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  document.addEventListener("pointerdown", (e) => {
+    const host = (e.target as Element | null)?.closest?.("button, a, [role=button], label, .tile")
+    host?.querySelectorAll<SVGSVGElement>(".fx-ic").forEach((ic) => {
+      ic.classList.remove("play")
+      void ic.getBoundingClientRect() // reinicia a animação se tocar de novo
+      ic.classList.add("play")
+      clearTimeout(Number(ic.dataset.t))
+      ic.dataset.t = String(window.setTimeout(() => ic.classList.remove("play"), 950))
+    })
+  }, { passive: true, capture: true })
+}
+
+/** `active` fica só por compatibilidade: o ícone não anima mais sozinho. */
+export function Icon({ name, size = 22, className = "" }: { name: IconName; size?: number; active?: boolean; className?: string }) {
+  useEffect(armTap, [])
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden
-      className={`fx-ic i-${name} ${active ? "on" : ""} ${className}`}
+      className={`fx-ic i-${name} ${className}`}
       dangerouslySetInnerHTML={{ __html: PATHS[name] }} />
   )
 }

@@ -16,29 +16,59 @@
   --color-otan: var(--c-accent);
   --color-gravy: var(--c-gravy);
   --color-peach: var(--c-peach);
+  --color-steel: #003E64;
+  --color-atmos: #76B7DA;
+  --color-lime: var(--c-lime);
+  --color-pos: var(--c-pos);
+
+  --text-cap: 12px;   --text-cap--line-height: 16px;
+  --text-sm: 13px;    --text-sm--line-height: 18px;
+  --text-body: 15px;  --text-body--line-height: 22px;
+  --text-lg: 17px;    --text-lg--line-height: 24px;
+  --text-h3: 20px;    --text-h3--line-height: 26px;
+  --text-h2: 24px;    --text-h2--line-height: 30px;
+  --text-h1: 32px;    --text-h1--line-height: 36px;
+  --text-hero: 40px;  --text-hero--line-height: 44px;
+
+  --radius-xs: 8px; --radius-sm: 12px; --radius-md: 16px; --radius-lg: 24px;
 }
 
 :root {
   color-scheme: light;
-  /* paleta Fluxo: Branco gelo, Névoa, Azul pó, Céu nublado, Azul Tinta, Marinho noite */
-  --c-cotton: #F3F5F9; --c-sand: #E4E8EF; --c-sand-2: #D3DCEA; --c-sand-3: #B9C8DD; --c-paper: #F7F7F7; --c-card: rgb(255 255 255 / 0.72); --c-peach: #D3DCEA;
-  --c-ink: #1B2440; --c-smoke: #4E5B78; --c-mute: #5E6A86; --c-faint: #8590A8; --c-gravy: #3B5285; --c-on-ink-2: #B9C8DD;
-  --c-accent: #3B5285; --c-accent-rgb: 59 82 133; --c-sky: #8FA4D0; --c-pos: #3E8A6A; --c-bg-end: #B9C8DD;
-  --glass-a: rgb(246 248 252 / 0.9); --glass-b: rgb(255 255 255 / 0.7); --glass-edge: rgb(27 37 71 / 0.07); --glass-hi: rgb(255 255 255 / 0.95); --glass-pill: rgb(255 255 255 / 0.85);
+  /* paleta Fluxo 2: Structural Navy #00182B, Core Steel #003E64, Atmospheric #76B7DA, Soft Terrain #D1FFB4.
+     Neutros derivados do Navy. Todo texto passa AA (4,5:1) sobre --c-cotton e sobre branco. */
+  --c-cotton: #F2F6F9; --c-sand: #E6EEF3; --c-sand-2: #D6E6F0; --c-sand-3: #B6D7EA; --c-paper: #FFFFFF; --c-card: #FFFFFF; --c-peach: #D6E6F0;
+  --c-ink: #00182B; --c-smoke: #324B60; --c-mute: #4E6478; --c-faint: #5C7184; --c-gravy: #003E64; --c-on-ink-2: #B6D7EA;
+  --c-accent: #003E64; --c-accent-rgb: 0 62 100; --c-sky: #76B7DA; --c-pos: #3E7A2A; --c-pos-bg: #E6F7DA; --c-lime: #D1FFB4; --c-bg-end: #E6EEF3;
+  --glass-a: rgb(255 255 255 / 0.92); --glass-b: rgb(255 255 255 / 0.8); --glass-edge: rgb(0 24 43 / 0.08); --glass-hi: rgb(255 255 255 / 0.95); --glass-pill: rgb(0 62 100 / 0.07);
+  --c-mascote: #003E64; --c-mascote-dark: #00182B; --c-mascote-legs: #002F4D; --c-mascote-eye: #F8FAFB;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --c-cotton: #0F1524; --c-sand: #222C45; --c-sand-2: #2B3756; --c-sand-3: #3F4D70; --c-paper: #161E33; --c-card: rgb(255 255 255 / 0.06); --c-peach: #24345A;
-    --c-ink: #EDF1F7; --c-smoke: #B7C1D6; --c-mute: #95A0B8; --c-faint: #7E8AA4; --c-gravy: #8FA4D0; --c-on-ink-2: #4E5B78;
-    --c-accent: #8FA4D0; --c-accent-rgb: 143 164 208; --c-sky: #8FA4D0; --c-pos: #7CC4A2; --c-bg-end: #1C2A4A;
-    --glass-a: rgb(30 39 66 / 0.92); --glass-b: rgb(36 46 76 / 0.62); --glass-edge: rgb(255 255 255 / 0.1); --glass-hi: rgb(255 255 255 / 0.2); --glass-pill: rgb(255 255 255 / 0.12);
+    --c-cotton: #00182B; --c-sand: #0A2A40; --c-sand-2: #0E3550; --c-sand-3: #16456A; --c-paper: #03243A; --c-card: #03243A; --c-peach: #0A3350;
+    --c-ink: #EAF3F9; --c-smoke: #B4CAD9; --c-mute: #8FA9BC; --c-faint: #7F99AD; --c-gravy: #76B7DA; --c-on-ink-2: #324B60;
+    --c-accent: #76B7DA; --c-accent-rgb: 118 183 218; --c-sky: #76B7DA; --c-pos: #D1FFB4; --c-pos-bg: rgb(209 255 180 / 0.12); --c-lime: #D1FFB4; --c-bg-end: #00182B;
+    --glass-a: rgb(3 36 58 / 0.94); --glass-b: rgb(6 44 68 / 0.8); --glass-edge: rgb(255 255 255 / 0.08); --glass-hi: rgb(255 255 255 / 0.06); --glass-pill: rgb(118 183 218 / 0.12);
+    /* no escuro o mascote clareia pra não sumir no fundo */
+    --c-mascote: #76B7DA; --c-mascote-dark: #003E64; --c-mascote-legs: #4F9BC4; --c-mascote-eye: #00182B;
   }
+}
+
+/* ===== medidas: tudo sai daqui =====
+   grade de 4 px · tipo 12/13/15/17/20/24/32/40 · raios 8/12/16/24/pílula
+   movimento: 3 curvas e 3 durações */
+:root {
+  --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 24px; --r-pill: 999px;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+  --dur-1: 160ms; --dur-2: 280ms; --dur-3: 480ms;
 }
 
 html { background: var(--c-cotton) }
 body {
-  background: linear-gradient(180deg, var(--c-cotton) 0%, var(--c-cotton) 35%, var(--c-bg-end) 100%) fixed;
+  background: var(--c-cotton);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -60,18 +90,18 @@ body {
 
 /* grão sutil no fundo, pra não ficar papel em branco */
 body::after {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .05; mix-blend-mode: multiply;
+  content: none; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark) { body::after { mix-blend-mode: screen; opacity: .035 } }
 
 /* toque com resposta: tudo que é botão afunda um pouco */
-button, a { transition: scale .15s ease }
+button, a { transition: scale var(--dur-1) var(--ease-out) }
 button:active:not(:disabled), a:active { scale: .97 }
 
 /* chuva de moedas */
 @keyframes moeda-cai { 0% { transform: translateY(-40px) scaleX(1) } 25% { transform: translateY(25vh) scaleX(.3) } 50% { transform: translateY(50vh) scaleX(1) } 75% { transform: translateY(75vh) scaleX(.3) } 100% { transform: translateY(110vh) scaleX(1); opacity: 0 } }
-.moeda { position: fixed; top: 0; width: 20px; height: 20px; border-radius: 99px; background: #F7F7F7; border: 2px solid #8FA4D0; animation: moeda-cai 1.9s cubic-bezier(.4,0,.8,.6) forwards; z-index: 90; pointer-events: none }
+.moeda { position: fixed; top: 0; width: 20px; height: 20px; border-radius: 99px; background: #F8FAFB; border: 2px solid #76B7DA; animation: moeda-cai 1.9s cubic-bezier(.4,0,.8,.6) forwards; z-index: 90; pointer-events: none }
 @media (prefers-reduced-motion: reduce) { .moeda { display: none } button:active, a:active { scale: 1 } }
 
 /* Liquid Glass (iOS 27): só na camada de navegação. Menos transparente, contorno definido, sombra leve */
@@ -79,11 +109,11 @@ button:active:not(:disabled), a:active { scale: .97 }
 .lg {
   background: var(--glass-a);
   border: 1px solid var(--glass-edge);
-  box-shadow: 0 12px 32px -12px rgb(27 37 71 / 0.28), inset 0 1px 0 var(--glass-hi);
+  box-shadow: 0 8px 24px -12px rgb(0 24 43 / 0.18);
 }
 :root[data-bar="solid"] .lg { background: var(--c-card) }
-.lg-plus { background: linear-gradient(165deg, #5A72A8, #3B5285 45%, #1B2440); color: #fff; box-shadow: 0 12px 26px -10px rgb(27 36 64 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.2) }
-@media (prefers-color-scheme: dark) { .lg-plus { background: linear-gradient(165deg, #B9C8DD, #8FA4D0 45%, #3B5285); color: #0F1524 } }
+.lg-plus { background: var(--c-accent); color: #fff; box-shadow: 0 8px 20px -8px rgb(0 24 43 / 0.45) }
+@media (prefers-color-scheme: dark) { .lg-plus { color: #00182B } }
 :root[data-bar="solid"] .lg-plus { background: var(--c-accent) }
 .lg-pill {
   background: var(--glass-pill);
@@ -134,81 +164,80 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 
 @media (prefers-reduced-motion: reduce) { .xm-bulb { animation: none } }
 
 /* cartões de vidro fosco (estilo azul-gelo) */
-.bg-card { border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-hi); }
+.bg-card { border: 1px solid var(--glass-edge); }
 .bg-card .bg-card { border-color: transparent; box-shadow: none }
 
 /* ícones de traço animados */
 .fx-ic { overflow: visible; flex: none }
 .fx-ic .s { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 .fx-ic .f { fill: currentColor }
-.fx-ic * { animation-play-state: paused }
-.fx-ic.on *, :hover > .fx-ic *, .fx-ic:hover * { animation-play-state: running }
+/* parados por padrão; quando você toca, o gesto roda uma vez (classe .play, posta por lib/icon-tap) */
+.fx-ic.play * { animation-iteration-count: 1 !important; animation-duration: .9s !important; animation-delay: 0s !important; animation-timing-function: var(--ease-out) !important }
 svg *{transform-box:fill-box}
 @keyframes door{0%,60%,100%{transform:scaleY(1)}70%{transform:scaleY(.35)}85%{transform:scaleY(1.08)}}
-.i-home .door{transform-origin:50% 100%;animation:door 3s ease-in-out infinite}
+.play.i-home .door{transform-origin:50% 100%;animation:door 3s ease-in-out infinite}
 @keyframes roof{0%,60%,100%{transform:translateY(0)}72%{transform:translateY(-2px)}}
-.i-home .roof{animation:roof 3s ease-in-out infinite}
+.play.i-home .roof{animation:roof 3s ease-in-out infinite}
 @keyframes bar{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
-.i-flux .bar{transform-origin:50% 100%;animation:bar 2.4s cubic-bezier(.5,0,.3,1) infinite}
-.i-flux .bar:nth-child(2){animation-delay:-.8s}.i-flux .bar:nth-child(3){animation-delay:-1.6s}
+.play.i-flux .bar{transform-origin:50% 100%;animation:bar 2.4s cubic-bezier(.5,0,.3,1) infinite}
+.play.i-flux .bar:nth-child(2){animation-delay:-.8s}.i-flux .bar:nth-child(3){animation-delay:-1.6s}
 @keyframes flip{0%,55%,100%{transform:rotateX(0)}70%{transform:rotateX(85deg)}80%{transform:rotateX(0)}}
-.i-agenda .page{transform-origin:50% 0;animation:flip 3.2s ease-in-out infinite}
+.play.i-agenda .page{transform-origin:50% 0;animation:flip 3.2s ease-in-out infinite}
 @keyframes dot{0%,60%,100%{opacity:1}75%{opacity:.2}}
-.i-agenda .dt{animation:dot 3.2s infinite}
+.play.i-agenda .dt{animation:dot 3.2s infinite}
 @keyframes card{0%,50%,100%{transform:translateY(0)}65%{transform:translateY(-7px) rotate(-6deg)}80%{transform:translateY(0)}}
-.i-wallet .card{transform-origin:50% 100%;animation:card 3s cubic-bezier(.4,0,.2,1) infinite}
+.play.i-wallet .card{transform-origin:50% 100%;animation:card 3s cubic-bezier(.4,0,.2,1) infinite}
 @keyframes spin{0%,50%{transform:rotate(0)}80%,100%{transform:rotate(180deg)}}
-.i-plus .pl{transform-origin:50% 50%;animation:spin 2.8s cubic-bezier(.6,0,.2,1.3) infinite}
+.play.i-plus .pl{transform-origin:50% 50%;animation:spin 2.8s cubic-bezier(.6,0,.2,1.3) infinite}
 @keyframes pulse{0%,50%,100%{transform:scale(1)}65%{transform:scale(1.1)}}
-.i-plus .ring{transform-origin:50% 50%;animation:pulse 2.8s ease-in-out infinite}
+.play.i-plus .ring{transform-origin:50% 50%;animation:pulse 2.8s ease-in-out infinite}
 @keyframes flag{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-10deg) scaleX(.85)}}
-.i-goal .flag{transform-origin:0 50%;animation:flag 1.4s ease-in-out infinite}
+.play.i-goal .flag{transform-origin:0 50%;animation:flag 1.4s ease-in-out infinite}
 @keyframes coin{0%{transform:translateY(-14px);opacity:0}20%{opacity:1}55%{transform:translateY(5px);opacity:1}65%,100%{transform:translateY(5px);opacity:0}}
-.i-pig .coin{animation:coin 2.4s cubic-bezier(.5,0,.8,.5) infinite}
+.play.i-pig .coin{animation:coin 2.4s cubic-bezier(.5,0,.8,.5) infinite}
 @keyframes squash{0%,52%,100%{transform:scale(1)}60%{transform:scale(1.06,.94)}70%{transform:scale(.98,1.03)}}
-.i-pig .body{transform-origin:50% 100%;animation:squash 2.4s ease-out infinite}
+.play.i-pig .body{transform-origin:50% 100%;animation:squash 2.4s ease-out infinite}
 @keyframes wheel{to{transform:rotate(360deg)}}
 @keyframes ride{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
-.i-cart .cartbody{animation:ride 1.6s ease-in-out infinite}
-.i-car .carb{animation:ride 1.2s ease-in-out infinite}
+.play.i-cart .cartbody{animation:ride 1.6s ease-in-out infinite}
+.play.i-car .carb{animation:ride 1.2s ease-in-out infinite}
 @keyframes road{to{stroke-dashoffset:-16}}
-.i-car .road{stroke-dasharray:5 3;animation:road .6s linear infinite}
+.play.i-car .road{stroke-dasharray:5 3;animation:road .6s linear infinite}
 @keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}60%{transform:translateY(0) scale(1.04,.96)}}
-.i-bag .bag{transform-origin:50% 100%;animation:bounce 1.6s cubic-bezier(.3,0,.3,1) infinite}
+.play.i-bag .bag{transform-origin:50% 100%;animation:bounce 1.6s cubic-bezier(.3,0,.3,1) infinite}
 @keyframes beat{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.14)}20%{transform:scale(.96)}28%{transform:scale(1.08)}}
-.i-health .heart{transform-origin:50% 50%;animation:beat 1.6s ease-out infinite}
+.play.i-health .heart{transform-origin:50% 50%;animation:beat 1.6s ease-out infinite}
 @keyframes ecg{0%{stroke-dashoffset:40}60%,100%{stroke-dashoffset:0}}
-.i-health .ecg{stroke-dasharray:40;animation:ecg 1.6s linear infinite}
+.play.i-health .ecg{stroke-dasharray:40;animation:ecg 1.6s linear infinite}
 @keyframes zap{0%,62%,70%,78%,100%{opacity:1}66%,74%{opacity:.25}}
-.i-bolt .bolt{animation:zap 2.6s infinite}
+.play.i-bolt .bolt{animation:zap 2.6s infinite}
 @keyframes tw{0%,100%{transform:scale(.6) rotate(0);opacity:.6}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
-.tw{transform-origin:50% 50%;animation:tw 2.2s ease-in-out infinite}
-.tw.d{animation-delay:-1.1s}
+.play .tw{transform-origin:50% 50%;animation:tw 2.2s ease-in-out infinite}
+.play .tw.d{animation-delay:-1.1s}
 @keyframes ring{0%,50%,100%{transform:rotate(0)}55%{transform:rotate(14deg)}62%{transform:rotate(-12deg)}69%{transform:rotate(8deg)}76%{transform:rotate(-4deg)}}
-.i-bell .bell{transform-origin:50% 0;animation:ring 2.6s ease-in-out infinite}
+.play.i-bell .bell{transform-origin:50% 0;animation:ring 2.6s ease-in-out infinite}
 @keyframes clap{0%,50%,100%{transform:translateX(0)}58%{transform:translateX(-2px)}66%{transform:translateX(2px)}}
-.i-bell .clap{animation:clap 2.6s infinite}
+.play.i-bell .clap{animation:clap 2.6s infinite}
 @keyframes blink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
-.i-eye .lid{transform-origin:50% 50%;animation:blink 3.4s infinite}
+.play.i-eye .lid{transform-origin:50% 50%;animation:blink 3.4s infinite}
 @keyframes look{0%,20%,100%{transform:translateX(0)}30%,40%{transform:translateX(-3px)}55%,65%{transform:translateX(3px)}}
-.i-eye .pupil{animation:look 3.4s ease-in-out infinite}
+.play.i-eye .pupil{animation:look 3.4s ease-in-out infinite}
 @keyframes chat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.i-fluxi .bub{animation:chat 2.2s ease-in-out infinite}
+.play.i-fluxi .bub{animation:chat 2.2s ease-in-out infinite}
 @keyframes typing{0%,100%{opacity:.3}50%{opacity:1}}
-.i-fluxi .ty{animation:typing 1.2s infinite}.i-fluxi .ty:nth-of-type(2){animation-delay:.2s}.i-fluxi .ty:nth-of-type(3){animation-delay:.4s}
+.play.i-fluxi .ty{animation:typing 1.2s infinite}.play.i-fluxi .ty:nth-of-type(2){animation-delay:.2s}.play.i-fluxi .ty:nth-of-type(3){animation-delay:.4s}
 @keyframes leaf{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
-.i-salary .note{transform-origin:50% 100%;animation:leaf 2s ease-in-out infinite}
-.tile:hover svg *,.tile.go svg *{animation-duration:.9s!important}
+.play.i-salary .note{transform-origin:50% 100%;animation:leaf 2s ease-in-out infinite}
 
 @media (prefers-reduced-motion: reduce) { .fx-ic * { animation: none !important } }
 
 /* aura: manchas da paleta, bem desfocadas, passando devagar (login e landing) */
 .aura { filter: blur(56px) }
 .aura i { position: absolute; border-radius: 50% }
-.aura .a1 { width: 70%; height: 55%; left: -10%; top: 0; background: #3B5285; animation: au1 16s ease-in-out infinite }
-.aura .a2 { width: 60%; height: 50%; right: -10%; top: 15%; background: #B9C8DD; opacity: .55; animation: au2 19s ease-in-out infinite }
-.aura .a3 { width: 65%; height: 45%; left: 10%; top: 45%; background: #D3DCEA; opacity: .3; animation: au3 22s ease-in-out infinite }
-.aura .a4 { width: 80%; height: 50%; left: 0; bottom: -10%; background: #1B2440; animation: au2 18s ease-in-out infinite reverse }
+.aura .a1 { width: 70%; height: 55%; left: -10%; top: 0; background: #003E64; animation: au1 16s ease-in-out infinite }
+.aura .a2 { width: 60%; height: 50%; right: -10%; top: 15%; background: #B6D7EA; opacity: .55; animation: au2 19s ease-in-out infinite }
+.aura .a3 { width: 65%; height: 45%; left: 10%; top: 45%; background: #D6E6F0; opacity: .3; animation: au3 22s ease-in-out infinite }
+.aura .a4 { width: 80%; height: 50%; left: 0; bottom: -10%; background: #00182B; animation: au2 18s ease-in-out infinite reverse }
 @keyframes au1 { 50% { transform: translate(40%, 25%) scale(1.15) } }
 @keyframes au2 { 50% { transform: translate(-35%, 20%) scale(.9) } }
 @keyframes au3 { 50% { transform: translate(25%, -30%) scale(1.2) } }

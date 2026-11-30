@@ -89,7 +89,7 @@ export function SaveEditor({ plan, onChange }: { plan: Plan; onChange: (p: Plan)
         <SplitBar parts={parts} onChange={([fixed, variable, save]) => onChange({ ...plan, fixed, variable, save })} />
         <p className="mt-3 text-center text-[13px] text-mute">Arraste as divisórias para ajustar</p>
       </div>
-      <div className="rounded-[23px] bg-card px-5">
+      <div className="rounded-[24px] bg-card px-5">
         {[parts[2], parts[0], parts[1]].map((p) => (
           <div key={p.key} className="flex items-center gap-3 border-b border-cotton py-3.5 text-[15px] last:border-0">
             <span className="size-3 rounded-[4px]" style={{ background: p.color }} />
@@ -106,7 +106,7 @@ export function SaveEditor({ plan, onChange }: { plan: Plan; onChange: (p: Plan)
   )
 }
 
-const GOAL_COLORS = ["#3E8A6A", "var(--c-accent)", "var(--c-ink)", "var(--c-faint)", "#24345A", "var(--c-smoke)"]
+const GOAL_COLORS = ["#3E7A2A", "var(--c-accent)", "var(--c-ink)", "var(--c-faint)", "#0A3350", "var(--c-smoke)"]
 const goalIcon = (g: Goal) => (/reserva|emerg/i.test(g.name) ? Shield : /viag|trip|férias|ferias/i.test(g.name) ? Plane : Target)
 
 /** Divisão sugerida: quem está mais longe da meta recebe mais. */
@@ -136,7 +136,7 @@ export function GoalSplitEditor({ goals, values, saveAmount, onChange }: { goals
     <div className="flex flex-col gap-4">
       {goals.length > 1 && <SplitBar parts={parts} onChange={onChange} />}
       {goals.length > 1 && <button onClick={() => onChange(recommendedGoalSplit(goals))} className="self-start text-[14px] font-semibold text-otan underline underline-offset-4">Usar divisão recomendada</button>}
-      <div className="rounded-[23px] bg-card px-4">
+      <div className="rounded-[24px] bg-card px-4">
         {goals.map((g, i) => {
           const Icon = goalIcon(g)
           const per = (saveAmount * values[i]) / 100

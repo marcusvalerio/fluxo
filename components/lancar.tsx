@@ -188,12 +188,12 @@ export function Lancar({ open, onClose, snap, a, onDone, seed }: { open: boolean
         </>}
         {typed ? (
           <motion.button whileTap={{ scale: 0.97 }} disabled={!kept.length || missingCard || pending} onClick={submitText}
-            className="mt-4 h-[58px] rounded-[29px] bg-otan text-[16px] font-semibold text-white shadow-[inset_0_1px_1px_rgb(255_255_255/0.4),0_10px_24px_-10px_rgb(59_82_133/0.8)] disabled:opacity-35">
+            className="mt-4 h-[58px] rounded-[29px] bg-otan text-[16px] font-semibold text-white shadow-[inset_0_1px_1px_rgb(255_255_255/0.4),0_10px_24px_-10px_rgb(0_62_100/0.8)] disabled:opacity-35">
             {pending ? "Lançando…" : kept.length > 1 ? `Lançar ${kept.length}` : "Lançar"}
           </motion.button>
         ) : (
         <motion.button whileTap={{ scale: 0.97 }} disabled={!amount || pending} onClick={submit}
-          className="mt-2.5 h-[58px] rounded-[29px] bg-otan text-[16px] font-semibold text-white shadow-[inset_0_1px_1px_rgb(255_255_255/0.4),0_10px_24px_-10px_rgb(59_82_133/0.8)] disabled:opacity-35">
+          className="mt-2.5 h-[58px] rounded-[29px] bg-otan text-[16px] font-semibold text-white shadow-[inset_0_1px_1px_rgb(255_255_255/0.4),0_10px_24px_-10px_rgb(0_62_100/0.8)] disabled:opacity-35">
           {pending ? "Lançando…" : amount ? `Lançar ${brl(amount)}` : "Digite o valor"}
         </motion.button>
         )}
@@ -238,12 +238,12 @@ function TextResults({ today, drafts, kept, purchase, cards, missingCard, onRemo
       <AnimatePresence initial={false}>
         {kept.map(({ d, i }) => (
           <motion.div key={i} layout initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -20 }} className="flex items-center gap-3 rounded-[20px] bg-card py-3 pl-3.5 pr-1.5">
-            <span className={`ttl grid size-9 shrink-0 place-items-center rounded-full text-[13px] text-white ${d.kind === "income" ? "bg-[#3E8A6A]" : "bg-ink"}`}>{d.category[0]}</span>
+            <span className={`ttl grid size-9 shrink-0 place-items-center rounded-full text-[13px] text-white ${d.kind === "income" ? "bg-[#3E7A2A]" : "bg-ink"}`}>{d.category[0]}</span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[15px] font-medium">{d.description}</span>
               <span className="block truncate text-[12px] text-mute">{d.category} · {WHEN(d.date, today)}{d.installments > 1 ? ` · ${d.installments}x de ${brl(d.amount / d.installments)}` : ""}{d.card ? ` · ${d.card}` : ""}</span>
             </span>
-            <span className={`num text-[16px] ${d.kind === "income" ? "text-[#3E8A6A]" : ""}`}>{d.kind === "income" ? "+" : "−"}{brl(d.amount)}</span>
+            <span className={`num text-[16px] ${d.kind === "income" ? "text-[#3E7A2A]" : ""}`}>{d.kind === "income" ? "+" : "−"}{brl(d.amount)}</span>
             <button onClick={() => onRemove(i)} aria-label={`Remover ${d.description}`} className="grid size-9 place-items-center rounded-full text-faint"><X size={16} /></button>
           </motion.div>
         ))}
@@ -278,7 +278,7 @@ function Simular({ snap, a, plan, onBack, onDone, onClose }: { snap: Snapshot; a
   const rule = { name: card.name, closingDay: card.closingDay, dueDay: card.dueDay }
   const sim = simulate(total, n, rule, snap.today, room)
   const max = Math.max(1, ...sim.months.map((m) => m.freeBefore))
-  const tag = { tranquilo: ["Tranquilo", "bg-[#3E8A6A]/12 text-[#3E8A6A]"], aperta: ["Aperta", "bg-[#C98A00]/14 text-[#A87300]"], "nao-cabe": ["Não cabe", "bg-otan/12 text-gravy"] }[sim.verdict]
+  const tag = { tranquilo: ["Tranquilo", "bg-[#3E7A2A]/12 text-[#3E7A2A]"], aperta: ["Aperta", "bg-[#C98A00]/14 text-[#A87300]"], "nao-cabe": ["Não cabe", "bg-otan/12 text-gravy"] }[sim.verdict]
   const launch = () => start(async () => {
     await addTransaction({ kind: "expense", amount: total, description: plan.description, category: "Compras", date: snap.today, cardId: card.id, installments: n })
     if (navigator.vibrate) navigator.vibrate([8, 40, 12])
@@ -331,7 +331,7 @@ function Simular({ snap, a, plan, onBack, onDone, onClose }: { snap: Snapshot; a
         <p className="mt-3 text-[11.5px] leading-snug text-faint">Estimativa: o que entra no mês menos contas, assinaturas, parcelas já agendadas e o gasto do dia a dia do mês passado.</p>
       </div>
       <motion.button whileTap={{ scale: 0.97 }} disabled={pending || !total} onClick={launch}
-        className="mt-4 h-[58px] rounded-[29px] bg-otan text-[16px] font-semibold text-white shadow-[inset_0_1px_1px_rgb(255_255_255/0.4),0_10px_24px_-10px_rgb(59_82_133/0.8)] disabled:opacity-35">
+        className="mt-4 h-[58px] rounded-[29px] bg-otan text-[16px] font-semibold text-white shadow-[inset_0_1px_1px_rgb(255_255_255/0.4),0_10px_24px_-10px_rgb(0_62_100/0.8)] disabled:opacity-35">
         {pending ? "Lançando…" : `Fechei · lançar ${n}x`}
       </motion.button>
       <button onClick={onBack} className="mt-1 h-11 text-[14px] font-semibold text-mute">Ainda não</button>

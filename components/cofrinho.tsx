@@ -203,18 +203,18 @@ export function Cofrinho({ state = "normal", swing = false, follow = false, clas
       {fantasia && <g style={{ ...fade, opacity: vestido ? 1 : 0 }} dangerouslySetInnerHTML={{ __html: fantasiaMarkup(fantasia) }} />}
       <g ref={eyes} style={{ transition: "transform .68s cubic-bezier(.65,0,.35,1), opacity .3s ease" }}>
         <g ref={open} style={{ transition: "opacity .3s ease" }}>
-          <ellipse cx="42" cy="47" rx="3.8" ry="5" fill="#F7F7F7" />
-          <ellipse cx="58" cy="47" rx="3.8" ry="5" fill="#F7F7F7" />
+          <ellipse cx="42" cy="47" rx="3.8" ry="5" fill="var(--c-mascote-eye)" />
+          <ellipse cx="58" cy="47" rx="3.8" ry="5" fill="var(--c-mascote-eye)" />
 
         </g>
         <g ref={happy} style={{ opacity: 0, transition: "opacity .3s ease" }}>
-          <path d="M34 48q6-8 12 0M54 48q6-8 12 0" stroke="#fff" strokeWidth="3.6" fill="none" strokeLinecap="round" />
+          <path d="M34 48q6-8 12 0M54 48q6-8 12 0" stroke="var(--c-mascote-eye)" strokeWidth="3.6" fill="none" strokeLinecap="round" />
         </g>
       </g>
       {fantasia && <g style={{ ...fade, opacity: vestido && state === "normal" ? 1 : 0 }} dangerouslySetInnerHTML={{ __html: fantasiaRosto() }} />}
       {lights && <g dangerouslySetInnerHTML={{ __html: lightsFront(50, 47, 34) }} />}
       <g ref={coin} style={{ opacity: 0 }}>
-        <circle cx="50" cy="0" r="7" fill="#F7F7F7" stroke="#8FA4D0" strokeWidth="2" /><path d="M47.5 -2.5h5" stroke="#8FA4D0" strokeWidth="1.6" strokeLinecap="round" />
+        <circle cx="50" cy="0" r="7" fill="var(--c-mascote-eye)" stroke="#76B7DA" strokeWidth="2" /><path d="M47.5 -2.5h5" stroke="#76B7DA" strokeWidth="1.6" strokeLinecap="round" />
       </g>
     </svg>
   )

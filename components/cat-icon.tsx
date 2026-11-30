@@ -15,7 +15,7 @@ export function CatIcon({ category, income, size = 40 }: { category: string; inc
   const s = Math.round(size * 0.5)
   return (
     <span aria-hidden className="grid shrink-0 place-items-center rounded-[34%]"
-      style={{ width: size, height: size, background: income ? "rgb(62 138 106 / 0.13)" : "var(--c-sand)", color: income ? "var(--c-pos)" : "var(--c-ink)" }}>
+      style={{ width: size, height: size, background: income ? "rgb(62 122 42 / 0.13)" : "var(--c-sand)", color: income ? "var(--c-pos)" : "var(--c-ink)" }}>
       {n ? <Icon name={n} size={s} /> : <L size={s} strokeWidth={2} />}
     </span>
   )

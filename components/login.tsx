@@ -26,7 +26,7 @@ export function Login() {
   }
 
   return (
-    <main className="relative isolate flex min-h-dvh flex-col overflow-hidden bg-[#1B2440] text-[#F7F7F7]" style={{ colorScheme: "dark" }}>
+    <main className="relative isolate flex min-h-dvh flex-col overflow-hidden bg-[#00182B] text-[#F8FAFB]" style={{ colorScheme: "dark" }}>
       {/* aura com as cores da paleta, passando devagar */}
       <div aria-hidden className="aura pointer-events-none absolute inset-[-20%] -z-10 opacity-60"><i className="a1" /><i className="a4" /></div>
       {/* campo de palitos: o mês inteiro em movimento, atrás do nome */}
@@ -35,13 +35,13 @@ export function Login() {
 
       <div className="mx-auto flex w-full max-w-[480px] flex-1 flex-col px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-[max(24px,env(safe-area-inset-top))]">
         <motion.a href="/" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="self-start" aria-label="Fluxo, página inicial">
-          <Wordmark size={22} color="#F7F7F7" />
+          <Wordmark size={22} color="#F8FAFB" />
         </motion.a>
 
         <motion.div initial={{ opacity: 0, y: 20, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ ...spring, delay: 0.08 }}
           className="mt-auto pb-6">
-          <h1 className="ttl text-[clamp(30px,8.2vw,42px)] leading-[1.02]">Quanto ainda cabe<br />no seu mês,<br /><span className="text-[#D3DCEA]">todo dia.</span></h1>
-          <p className="mt-3 text-[15px] text-[#F7F7F7]/70">Bom te ver de novo. Entre com o e-mail e a senha que você recebeu.</p>
+          <h1 className="ttl text-[clamp(30px,8.2vw,42px)] leading-[1.02]">Quanto ainda cabe<br />no seu mês,<br /><span className="text-[#D6E6F0]">todo dia.</span></h1>
+          <p className="mt-3 text-[15px] text-[#F8FAFB]/70">Bom te ver de novo. Entre com o e-mail e a senha que você recebeu.</p>
         </motion.div>
 
         <motion.form onSubmit={submit} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.16 }}
@@ -49,14 +49,14 @@ export function Login() {
           <label className="block">
             <span className="sr-only">E-mail</span>
             <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="seu@email.com"
-              className="h-13 w-full rounded-[16px] border border-white/12 bg-white/[0.06] px-4 py-3.5 text-[16px] text-[#F7F7F7] outline-none transition placeholder:text-[#F7F7F7]/45 focus:border-[#8FA4D0]" />
+              className="h-13 w-full rounded-[16px] border border-white/12 bg-white/[0.06] px-4 py-3.5 text-[16px] text-[#F8FAFB] outline-none transition placeholder:text-[#F8FAFB]/45 focus:border-[#76B7DA]" />
           </label>
           <label className="relative block">
             <span className="sr-only">Senha</span>
             <input type={show ? "text" : "password"} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Senha"
-              className="w-full rounded-[16px] border border-white/12 bg-white/[0.06] py-3.5 pl-4 pr-14 text-[16px] text-[#F7F7F7] outline-none transition placeholder:text-[#F7F7F7]/45 focus:border-[#8FA4D0]" />
+              className="w-full rounded-[16px] border border-white/12 bg-white/[0.06] py-3.5 pl-4 pr-14 text-[16px] text-[#F8FAFB] outline-none transition placeholder:text-[#F8FAFB]/45 focus:border-[#76B7DA]" />
             <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? "Esconder senha" : "Mostrar senha"}
-              className="absolute right-1.5 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-[#B9C8DD]">
+              className="absolute right-1.5 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-[#B6D7EA]">
               {show ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </label>
@@ -66,11 +66,11 @@ export function Login() {
             )}
           </AnimatePresence>
           <motion.button whileTap={{ scale: 0.97 }} disabled={pending}
-            className="flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#F7F7F7] font-semibold text-[#1B2440] disabled:opacity-50">
+            className="flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#F8FAFB] font-semibold text-[#00182B] disabled:opacity-50">
             {pending ? "Entrando…" : <>Entrar <ArrowRight size={18} /></>}
           </motion.button>
         </motion.form>
-        <p className="pt-4 text-center text-[12.5px] text-[#F7F7F7]/55">Esqueceu a senha? Peça uma nova para quem te deu acesso.</p>
+        <p className="pt-4 text-center text-[12.5px] text-[#F8FAFB]/55">Esqueceu a senha? Peça uma nova para quem te deu acesso.</p>
       </div>
     </main>
   )

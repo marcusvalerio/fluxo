@@ -3,14 +3,14 @@
 export function mountNatal(root: HTMLElement, which: "arvore" | "coral") {
 let alive=true;const raf=(f)=>alive&&requestAnimationFrame(f);
 const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const pig=(x,y,s,o={})=>{const c=o.c||"#3B5285",d=o.d||"#1B2440";return `<g transform="translate(${x} ${y}) scale(${s})">
+const pig=(x,y,s,o={})=>{const c=o.c||"#003E64",d=o.d||"#00182B";return `<g transform="translate(${x} ${y}) scale(${s})">
  ${o.legs===false?"":`<rect class="legL" x="-18" y="18" width="8" height="12" rx="4" fill="${d}"/><rect class="legR" x="10" y="18" width="8" height="12" rx="4" fill="${d}"/>`}
- ${o.skates?`<rect x="-24" y="30" width="18" height="3" rx="1.5" fill="#B9C8DD"/><rect x="6" y="30" width="18" height="3" rx="1.5" fill="#B9C8DD"/>`:""}
+ ${o.skates?`<rect x="-24" y="30" width="18" height="3" rx="1.5" fill="#B6D7EA"/><rect x="6" y="30" width="18" height="3" rx="1.5" fill="#B6D7EA"/>`:""}
  <ellipse cx="0" cy="0" rx="32" ry="25" fill="${c}"/><ellipse cx="32" cy="-1" rx="6" ry="7" fill="${c}"/><ellipse cx="-12" cy="-11" rx="10" ry="5" fill="#fff" opacity=".2"/>
  <rect x="-9" y="-28" width="18" height="4.5" rx="2.2" fill="${d}"/>
  ${o.scarf?`<path d="M-26 8 Q0 18 26 8 L26 14 Q0 24 -26 14Z" fill="${o.scarf}"/><rect x="14" y="12" width="7" height="16" rx="3" fill="${o.scarf}"/>`:""}
- ${o.hat?`<path d="M-14 -24 Q2 -60 26 -40 L14 -22Z" fill="#C24B3C"/><circle cx="27" cy="-41" r="5" fill="#F7F7F7"/><rect x="-18" y="-27" width="34" height="7" rx="3.5" fill="#F7F7F7"/>`:""}
- <g class="blink"><ellipse cx="-8" cy="-2" rx="3.6" ry="${o.scared?6:4.8}" fill="#F7F7F7"/><ellipse cx="8" cy="-2" rx="3.6" ry="${o.scared?6:4.8}" fill="#F7F7F7"/></g>
+ ${o.hat?`<path d="M-14 -24 Q2 -60 26 -40 L14 -22Z" fill="#C24B3C"/><circle cx="27" cy="-41" r="5" fill="#F8FAFB"/><rect x="-18" y="-27" width="34" height="7" rx="3.5" fill="#F8FAFB"/>`:""}
+ <g class="blink"><ellipse cx="-8" cy="-2" rx="3.6" ry="${o.scared?6:4.8}" fill="#F8FAFB"/><ellipse cx="8" cy="-2" rx="3.6" ry="${o.scared?6:4.8}" fill="#F8FAFB"/></g>
  ${o.scared?`<ellipse cx="0" cy="10" rx="4" ry="5" fill="${d}"/>`:""}
 </g>`};
 const TX=700, BASE=525;
@@ -18,31 +18,31 @@ function treeSvg(){let t="";
  const L=[[TX,520,200,120],[TX,430,170,115],[TX,345,140,105],[TX,265,110,95],[TX,192,78,85]];
  t+=`<rect x="${TX-20}" y="505" width="40" height="40" rx="6" fill="#4A3426"/>`;
  L.forEach(([x,y,w,h],i)=>{t+=`<path d="M${x-w} ${y} Q${x} ${y-14} ${x+w} ${y} L${x} ${y-h-40}Z" fill="${i%2?"#2E6B5A":"#24584A"}"/>`});
- [[640,300],[770,330],[610,420],[720,405],[800,440],[660,490],[760,500]].forEach(([x,y],i)=>{t+=`<g class="hang" style="animation-delay:${i*.3}s"><line x1="${x}" y1="${y-16}" x2="${x}" y2="${y-4}" stroke="#B9C8DD" stroke-width="1.5"/><circle cx="${x}" cy="${y+6}" r="11" fill="#F7F7F7" stroke="#8FA4D0" stroke-width="3"/><text x="${x}" y="${y+10}" font-size="10" text-anchor="middle" fill="#3B5285" font-family="Syne,sans-serif" font-weight="700">R$</text></g>`});
+ [[640,300],[770,330],[610,420],[720,405],[800,440],[660,490],[760,500]].forEach(([x,y],i)=>{t+=`<g class="hang" style="animation-delay:${i*.3}s"><line x1="${x}" y1="${y-16}" x2="${x}" y2="${y-4}" stroke="#B6D7EA" stroke-width="1.5"/><circle cx="${x}" cy="${y+6}" r="11" fill="#F8FAFB" stroke="#76B7DA" stroke-width="3"/><text x="${x}" y="${y+10}" font-size="10" text-anchor="middle" fill="#003E64" font-family="Syne,sans-serif" font-weight="700">R$</text></g>`});
  return t}
-function presents(){return [[600,540,52,"#3B5285","#F2C25E"],[805,545,46,"#C24B3C","#F7F7F7"],[860,552,32,"#8FA4D0","#1B2440"]].map(([x,y,s,c,r])=>`<rect x="${x-s/2}" y="${y-s+20}" width="${s}" height="${s}" rx="6" fill="${c}"/><rect x="${x-4}" y="${y-s+20}" width="8" height="${s}" fill="${r}"/><path d="M${x} ${y-s+20} q-14 -16 -18 0 q14 4 18 0 q14 -16 18 0 q-14 4 -18 0" fill="${r}"/>`).join("")}
+function presents(){return [[600,540,52,"#003E64","#F2C25E"],[805,545,46,"#C24B3C","#F8FAFB"],[860,552,32,"#76B7DA","#00182B"]].map(([x,y,s,c,r])=>`<rect x="${x-s/2}" y="${y-s+20}" width="${s}" height="${s}" rx="6" fill="${c}"/><rect x="${x-4}" y="${y-s+20}" width="8" height="${s}" fill="${r}"/><path d="M${x} ${y-s+20} q-14 -16 -18 0 q14 4 18 0 q14 -16 18 0 q-14 4 -18 0" fill="${r}"/>`).join("")}
 const ladder=`<g><line x1="452" y1="545" x2="560" y2="140" stroke="#B98A5A" stroke-width="8" stroke-linecap="round"/><line x1="502" y1="548" x2="606" y2="150" stroke="#B98A5A" stroke-width="8" stroke-linecap="round"/>${Array.from({length:11},(_,i)=>{const k=(i+.5)/11;return `<line x1="${452+108*k}" y1="${545-405*k}" x2="${502+104*k}" y2="${548-398*k}" stroke="#D6A876" stroke-width="6" stroke-linecap="round"/>`}).join("")}</g>`;
 function scene(id){return `
- <defs><radialGradient id="moon${id}"><stop offset="0" stop-color="#F7F7F7"/><stop offset="1" stop-color="#F7F7F7" stop-opacity="0"/></radialGradient></defs>
- <circle cx="150" cy="110" r="90" fill="url(#moon${id})" opacity=".35"/><circle cx="150" cy="110" r="34" fill="#F7F7F7" opacity=".9"/>
- <path d="M0 470 Q180 420 360 455 T720 440 T1000 450 V625 H0Z" fill="#2B3756"/>
- <path d="M0 500 Q200 470 420 495 T1000 490 V625 H0Z" fill="#EDF1F7" opacity=".92"/>
+ <defs><radialGradient id="moon${id}"><stop offset="0" stop-color="#F8FAFB"/><stop offset="1" stop-color="#F8FAFB" stop-opacity="0"/></radialGradient></defs>
+ <circle cx="150" cy="110" r="90" fill="url(#moon${id})" opacity=".35"/><circle cx="150" cy="110" r="34" fill="#F8FAFB" opacity=".9"/>
+ <path d="M0 470 Q180 420 360 455 T720 440 T1000 450 V625 H0Z" fill="#0E3550"/>
+ <path d="M0 500 Q200 470 420 495 T1000 490 V625 H0Z" fill="#EAF3F9" opacity=".92"/>
  <g class="behind"></g>
  ${treeSvg()}
- <path class="lights-top" fill="none" stroke="#1B2440" stroke-width="2.5"/><g class="bulbs-top"></g>
+ <path class="lights-top" fill="none" stroke="#00182B" stroke-width="2.5"/><g class="bulbs-top"></g>
  ${ladder}
- <path class="garland" fill="none" stroke="#1B2440" stroke-width="3" stroke-linecap="round"/><g class="bulbs"></g>
+ <path class="garland" fill="none" stroke="#00182B" stroke-width="3" stroke-linecap="round"/><g class="bulbs"></g>
  <g class="glow" opacity="0">${Array.from({length:12},(_,i)=>`<rect x="-2" y="-90" width="4" height="40" rx="2" fill="#F2C25E" transform="rotate(${i*30})"/>`).join("")}<circle r="40" fill="#FFE9A8" opacity=".35"/></g>
- <g class="party" opacity="0">${Array.from({length:8},(_,i)=>`<path d="M0 -6 l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1Z" fill="${["#F2C25E","#F7F7F7","#C24B3C","#7CC4A2"][i%4]}"/>`).join("")}</g>
+ <g class="party" opacity="0">${Array.from({length:8},(_,i)=>`<path d="M0 -6 l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1Z" fill="${["#F2C25E","#F8FAFB","#C24B3C","#D1FFB4"][i%4]}"/>`).join("")}</g>
  <g class="tstar"><path d="M0 -30 l12 26 28 3 -21 19 6 28 -25 -14 -25 14 6 -28 -21 -19 28 -3Z" fill="#F2C25E"/></g>
  <g class="hero"></g>
  ${presents()}
  <g class="front"></g>`}
-const COLS=["#F2C25E","#C24B3C","#8FA4D0","#7CC4A2"];
+const COLS=["#F2C25E","#C24B3C","#76B7DA","#D1FFB4"];
 function q(P0,P1,P2,t){return [(1-t)*(1-t)*P0[0]+2*(1-t)*t*P1[0]+t*t*P2[0],(1-t)*(1-t)*P0[1]+2*(1-t)*t*P1[1]+t*t*P2[1]]}
 function setup(svg,id){svg.innerHTML=scene(id);
  // pisca-pisca de cima: espiral que ondula de leve
- const fam=[{c:"#3B5285",s:1,o:{scarf:"#C24B3C"},ph:0},{c:"#3B5285",s:.95,o:{scarf:"#F2C25E",hat:true},ph:.35},{c:"#5A72A8",s:.6,o:{scarf:"#7CC4A2"},ph:.62},{c:"#5A72A8",s:.5,o:{scarf:"#8FA4D0"},ph:.8}];
+ const fam=[{c:"#003E64",s:1,o:{scarf:"#C24B3C"},ph:0},{c:"#003E64",s:.95,o:{scarf:"#F2C25E",hat:true},ph:.35},{c:"#1F5F8B",s:.6,o:{scarf:"#D1FFB4"},ph:.62},{c:"#1F5F8B",s:.5,o:{scarf:"#76B7DA"},ph:.8}];
  fam.forEach(f=>{const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.innerHTML=`<g class="wob">${pig(0,0,1,{...f.o,c:f.c})}</g>`;f.el=g});
  return {svg,fam,hero:svg.querySelector(".hero"),star:svg.querySelector(".tstar"),glow:svg.querySelector(".glow"),party:svg.querySelector(".party"),gar:svg.querySelector(".garland"),bul:svg.querySelector(".bulbs"),lt:svg.querySelector(".lights-top"),bt:svg.querySelector(".bulbs-top"),beh:svg.querySelector(".behind"),fr:svg.querySelector(".front")}}
 const S=which==="arvore"?[setup(root.querySelector("#big"),"a")]:[];
@@ -92,33 +92,33 @@ rs();addEventListener("resize",rs);
 // ---- coral ----
 if(which==="coral")(function(){const svg=root.querySelector("#coral");
  const P=[ // x, y, escala, cor, cachecol; os 2 primeiros da fila da frente são o Fluximetro (líder) e quem briga
-  [500,505,1.2,"#3B5285","#F2C25E"],[340,500,.95,"#5A72A8","#7CC4A2"],[420,505,.9,"#5A72A8","#8FA4D0"],[600,500,.95,"#3B5285","#C24B3C"],[690,505,.85,"#5A72A8","#F2C25E"],[250,505,.85,"#3B5285","#8FA4D0"],
-  [300,445,.7,"#3B5285","#C24B3C"],[385,440,.72,"#5A72A8","#F2C25E"],[470,445,.7,"#3B5285","#7CC4A2"],[555,440,.72,"#5A72A8","#C24B3C"],[640,445,.7,"#3B5285","#8FA4D0"],[725,442,.68,"#5A72A8","#7CC4A2"]];
+  [500,505,1.2,"#003E64","#F2C25E"],[340,500,.95,"#1F5F8B","#D1FFB4"],[420,505,.9,"#1F5F8B","#76B7DA"],[600,500,.95,"#003E64","#C24B3C"],[690,505,.85,"#1F5F8B","#F2C25E"],[250,505,.85,"#003E64","#76B7DA"],
+  [300,445,.7,"#003E64","#C24B3C"],[385,440,.72,"#1F5F8B","#F2C25E"],[470,445,.7,"#003E64","#D1FFB4"],[555,440,.72,"#1F5F8B","#C24B3C"],[640,445,.7,"#003E64","#76B7DA"],[725,442,.68,"#1F5F8B","#D1FFB4"]];
  const LEAD=0,FIGHT=[1,2];
  const singer=(i)=>{const [,,,c,sc]=P[i];return `<g class="sg"><g>
-  <rect x="-18" y="18" width="8" height="12" rx="4" fill="#1B2440"/><rect x="10" y="18" width="8" height="12" rx="4" fill="#1B2440"/>
+  <rect x="-18" y="18" width="8" height="12" rx="4" fill="#00182B"/><rect x="10" y="18" width="8" height="12" rx="4" fill="#00182B"/>
   <ellipse cx="0" cy="0" rx="32" ry="25" fill="${c}"/><ellipse cx="32" cy="-1" rx="6" ry="7" fill="${c}"/><ellipse cx="-12" cy="-11" rx="10" ry="5" fill="#fff" opacity=".2"/>
   <path d="M-26 8 Q0 18 26 8 L26 14 Q0 24 -26 14Z" fill="${sc}"/>
-  <path d="M-14 -24 Q2 -60 26 -40 L14 -22Z" fill="#C24B3C"/><circle cx="27" cy="-41" r="5" fill="#F7F7F7"/><rect x="-18" y="-27" width="34" height="7" rx="3.5" fill="#F7F7F7"/>
-  <g class="eyes"><ellipse cx="-8" cy="-4" rx="3.6" ry="4.8" fill="#F7F7F7"/><ellipse cx="8" cy="-4" rx="3.6" ry="4.8" fill="#F7F7F7"/></g>
-  <path class="brow" d="" stroke="#1B2440" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-  <path class="smile" d="" stroke="#1B2440" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-  <ellipse class="mouth" cx="0" cy="7" rx="4" ry="3" fill="#1B2440"/>
+  <path d="M-14 -24 Q2 -60 26 -40 L14 -22Z" fill="#C24B3C"/><circle cx="27" cy="-41" r="5" fill="#F8FAFB"/><rect x="-18" y="-27" width="34" height="7" rx="3.5" fill="#F8FAFB"/>
+  <g class="eyes"><ellipse cx="-8" cy="-4" rx="3.6" ry="4.8" fill="#F8FAFB"/><ellipse cx="8" cy="-4" rx="3.6" ry="4.8" fill="#F8FAFB"/></g>
+  <path class="brow" d="" stroke="#00182B" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <path class="smile" d="" stroke="#00182B" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <ellipse class="mouth" cx="0" cy="7" rx="4" ry="3" fill="#00182B"/>
   <g class="blush" opacity="0"><ellipse cx="-18" cy="5" rx="5.5" ry="3" fill="#E06A5B"/><ellipse cx="18" cy="5" rx="5.5" ry="3" fill="#E06A5B"/></g>
-  <path class="sweat" d="M24 -22 q4 7 0 10 q-4 -3 0 -10Z" fill="#B9C8DD" opacity="0"/>
-  <rect class="book" x="-14" y="17" width="28" height="15" rx="3" fill="#C24B3C" stroke="#F7F7F7" stroke-width="1.5"/></g></g>`};
- const house=(x,w,h,roof,body)=>`<g transform="translate(${x} ${470-h})"><rect width="${w}" height="${h}" fill="${body}"/><path d="M-10 2 L${w/2} ${-h*.45} L${w+10} 2Z" fill="${roof}"/><path d="M-10 2 L${w/2} ${-h*.45} L${w+10} 2" stroke="#F7F7F7" stroke-width="7" fill="none" stroke-linejoin="round"/>
+  <path class="sweat" d="M24 -22 q4 7 0 10 q-4 -3 0 -10Z" fill="#B6D7EA" opacity="0"/>
+  <rect class="book" x="-14" y="17" width="28" height="15" rx="3" fill="#C24B3C" stroke="#F8FAFB" stroke-width="1.5"/></g></g>`};
+ const house=(x,w,h,roof,body)=>`<g transform="translate(${x} ${470-h})"><rect width="${w}" height="${h}" fill="${body}"/><path d="M-10 2 L${w/2} ${-h*.45} L${w+10} 2Z" fill="${roof}"/><path d="M-10 2 L${w/2} ${-h*.45} L${w+10} 2" stroke="#F8FAFB" stroke-width="7" fill="none" stroke-linejoin="round"/>
   ${[[.2,.35],[.6,.35]].map(([a,b])=>`<rect class="win" x="${w*a}" y="${h*b}" width="${w*.2}" height="${h*.22}" rx="2" fill="#F2C25E"/>`).join("")}<rect x="${w*.4}" y="${h*.68}" width="${w*.2}" height="${h*.32}" rx="2" fill="#4A3426"/><rect x="${w*.66}" y="${-h*.3}" width="${w*.12}" height="${h*.3}" fill="${body}"/></g>`;
- const HS=[[30,90,110,"#24345A","#5A2F2A"],[140,80,140,"#2B3756","#3B5285"],[250,100,100,"#24345A","#4A3426"],[380,85,150,"#1F2A48","#5A2F2A"],[600,95,120,"#2B3756","#3B5285"],[720,80,95,"#24345A","#4A3426"],[820,110,135,"#1F2A48","#5A2F2A"]];
+ const HS=[[30,90,110,"#0A3350","#5A2F2A"],[140,80,140,"#0E3550","#003E64"],[250,100,100,"#0A3350","#4A3426"],[380,85,150,"#1F2A48","#5A2F2A"],[600,95,120,"#0E3550","#003E64"],[720,80,95,"#0A3350","#4A3426"],[820,110,135,"#1F2A48","#5A2F2A"]];
  svg.innerHTML=`<defs><radialGradient id="spot"><stop offset="0" stop-color="#F2C25E" stop-opacity=".3"/><stop offset="1" stop-color="#F2C25E" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="860" cy="100" r="30" fill="#F7F7F7" opacity=".85"/>
+  <circle cx="860" cy="100" r="30" fill="#F8FAFB" opacity=".85"/>
   ${HS.map(h=>house(h[0],h[1],h[2],h[4],h[3])).join("")}
-  <path d="M0 462 Q250 448 500 460 T1000 458 V625 H0Z" fill="#EDF1F7"/>
+  <path d="M0 462 Q250 448 500 460 T1000 458 V625 H0Z" fill="#EAF3F9"/>
   <g transform="translate(520 300) scale(.55)"><rect x="-12" y="260" width="24" height="30" rx="4" fill="#4A3426"/><path d="M-110 270 L0 40 L110 270Z" fill="#24584A"/><path d="M-85 190 L0 0 L85 190Z" fill="#2E6B5A"/><path d="M0 -36 l9 20 22 2 -16 15 5 22 -20 -11 -20 11 5 -22 -16 -15 22 -2Z" fill="#F2C25E"/></g>
-  <path class="wire" d="" stroke="#1B2440" stroke-width="2" fill="none"/><g class="wb"></g>
+  <path class="wire" d="" stroke="#00182B" stroke-width="2" fill="none"/><g class="wb"></g>
   <ellipse cx="490" cy="500" rx="360" ry="110" fill="url(#spot)"/>
   <g class="notes"></g>${[...P.keys()].sort((a,b)=>P[a][1]-P[b][1]).map(i=>`<g data-i="${i}">${singer(i)}</g>`).join("")}
-  <g class="bubble" opacity="0"><rect x="-130" y="-66" width="260" height="56" rx="20" fill="#F7F7F7"/><path d="M-10 -12 L0 4 L10 -12Z" fill="#F7F7F7"/><text x="0" y="-42" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="15" fill="#1B2440">Gente… psiu… parou, vai</text><text x="0" y="-22" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#4E5B78">tá todo mundo olhando 😅</text></g>`;
+  <g class="bubble" opacity="0"><rect x="-130" y="-66" width="260" height="56" rx="20" fill="#F8FAFB"/><path d="M-10 -12 L0 4 L10 -12Z" fill="#F8FAFB"/><text x="0" y="-42" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="15" fill="#00182B">Gente… psiu… parou, vai</text><text x="0" y="-22" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#324B60">tá todo mundo olhando 😅</text></g>`;
  const gs=[...svg.querySelectorAll("g[data-i]")],notes=svg.querySelector(".notes"),bub=svg.querySelector(".bubble"),wire=svg.querySelector(".wire"),wb=svg.querySelector(".wb");
  const N=Array.from({length:16},(_,i)=>({x:200+Math.random()*560,ph:Math.random(),s:.6+Math.random()*.7}));
  function f(ms){const t=ms/1000,L=12,c=rm?2:t%L;

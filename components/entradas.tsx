@@ -31,18 +31,18 @@ export function Entradas({ snap }: { snap: Snapshot }) {
   return (
     <div className="flex flex-col gap-4">
       {snap.entradas.length === 0 ? (
-        <div className="flex flex-col items-center rounded-[23px] bg-card px-6 py-8 text-center">
-          <span className="grid size-12 place-items-center rounded-full bg-cotton text-[#3E8A6A]"><Icon name="salary" size={24} active /></span>
+        <div className="flex flex-col items-center rounded-[24px] bg-card px-6 py-8 text-center">
+          <span className="grid size-12 place-items-center rounded-full bg-cotton text-[#3E7A2A]"><Icon name="salary" size={24} active /></span>
           <p className="ttl mt-3 text-[18px]">Programe o que entra</p>
           <p className="mt-1 text-[14px] text-smoke">Salário, adiantamento, freela. O Fluxo já conta com esse dinheiro e, no dia, pergunta se caiu.</p>
           <button onClick={() => setEdit("nova")} className="mt-4 h-11 rounded-full bg-ink px-5 text-[14px] font-semibold text-cotton">Programar entrada</button>
         </div>
       ) : (
         <>
-          <div className="rounded-[23px] bg-card p-4">
+          <div className="rounded-[24px] bg-card p-4">
             <div className="flex items-end justify-between">
               <div><p className="text-[12px] text-mute">Esperado neste mês</p><p className="num text-[30px] leading-none">{brl(total, false)}</p></div>
-              <span className="rounded-full bg-[#3E8A6A]/12 px-2.5 py-1 text-[11.5px] font-semibold text-[#3E8A6A]">{prev.length} {prev.length === 1 ? "entrada" : "entradas"}</span>
+              <span className="rounded-full bg-[#3E7A2A]/12 px-2.5 py-1 text-[11.5px] font-semibold text-[#3E7A2A]">{prev.length} {prev.length === 1 ? "entrada" : "entradas"}</span>
             </div>
             {/* linha do tempo: um palito por dia; as entradas sobem do tamanho do valor */}
             <div className="mt-4 grid h-[44px] items-end gap-[2px]" style={{ gridTemplateColumns: `repeat(${dim},1fr)` }}>
@@ -51,30 +51,30 @@ export function Entradas({ snap }: { snap: Snapshot }) {
                 const v = e.reduce((a, p) => a + p.valor, 0)
                 return (
                   <motion.i key={d} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ ...spring, delay: i * 0.012 }} style={{ originY: 1, height: e.length ? `${30 + 70 * (v / max)}%` : d === hoje ? "100%" : "18%" }}
-                    className={`block rounded-[3px] ${e.length ? (e.every((p) => p.recebida) ? "bg-[#3E8A6A]" : e.some((p) => p.varia) ? "bg-[repeating-linear-gradient(-45deg,#3E8A6A_0_2px,transparent_2px_5px)] shadow-[inset_0_0_0_1.5px_#3E8A6A]" : "bg-[#3E8A6A]/55") : d === hoje ? "mx-auto w-[3px] bg-otan" : "bg-sand"}`} />
+                    className={`block rounded-[3px] ${e.length ? (e.every((p) => p.recebida) ? "bg-[#3E7A2A]" : e.some((p) => p.varia) ? "bg-[repeating-linear-gradient(-45deg,#3E7A2A_0_2px,transparent_2px_5px)] shadow-[inset_0_0_0_1.5px_#3E7A2A]" : "bg-[#3E7A2A]/55") : d === hoje ? "mx-auto w-[3px] bg-otan" : "bg-sand"}`} />
                 )
               })}
             </div>
             <div className="mt-1.5 flex justify-between text-[10.5px] text-faint"><span>1</span><span>hoje</span><span>{dim}</span></div>
           </div>
 
-          <div className="rounded-[23px] bg-card px-4 py-1">
+          <div className="rounded-[24px] bg-card px-4 py-1">
             {snap.entradas.map((e) => {
               const ps = prev.filter((p) => p.entradaId === e.id)
               const soma = e.partes.reduce((a, p) => a + p.valor, 0)
               return (
                 <button key={e.id} onClick={() => setEdit(e)} className="flex w-full items-center gap-3 border-b border-sand py-3 text-left last:border-0">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-[13px] bg-[#3E8A6A]/12 text-[#3E8A6A]"><Icon name="salary" size={20} /></span>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-[13px] bg-[#3E7A2A]/12 text-[#3E7A2A]"><Icon name="salary" size={20} /></span>
                   <span className="min-w-0 flex-1">
                     <b className="block truncate text-[14px] font-semibold">{e.nome}</b>
                     <span className="mt-0.5 flex flex-wrap gap-1">
                       {e.partes.map((p, i) => (
-                        <span key={i} className={`rounded-full px-2 py-0.5 text-[11px] ${ps[i]?.recebida ? "bg-[#3E8A6A]/12 text-[#3E8A6A]" : "bg-sand text-smoke"}`}>{quando(p)}{e.partes.length > 1 ? ` · ${brl(p.valor, false)}` : ""}{ps[i]?.recebida ? " ✓" : ""}</span>
+                        <span key={i} className={`rounded-full px-2 py-0.5 text-[11px] ${ps[i]?.recebida ? "bg-[#3E7A2A]/12 text-[#3E7A2A]" : "bg-sand text-smoke"}`}>{quando(p)}{e.partes.length > 1 ? ` · ${brl(p.valor, false)}` : ""}{ps[i]?.recebida ? " ✓" : ""}</span>
                       ))}
                       {e.tipo === "varia" && <span className="rounded-full bg-sand px-2 py-0.5 text-[11px] text-smoke">valor varia</span>}
                     </span>
                   </span>
-                  <span className="num shrink-0 text-[15px] text-[#3E8A6A]">{e.tipo === "varia" ? "~" : "+"}{brl(soma, false)}</span>
+                  <span className="num shrink-0 text-[15px] text-[#3E7A2A]">{e.tipo === "varia" ? "~" : "+"}{brl(soma, false)}</span>
                 </button>
               )
             })}
@@ -177,22 +177,22 @@ export function CaiuCard({ snap }: { snap: Snapshot }) {
   const v = Number(valor.replace(/\./g, "").replace(",", ".")) || p.valor
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={spring}
-      className="flex flex-col gap-3 rounded-[24px] bg-[linear-gradient(160deg,#5A72A8,#3B5285_55%,#24345A)] p-4 text-[#F7F7F7]">
+      className="flex flex-col gap-3 rounded-[24px] bg-[linear-gradient(160deg,#1F5F8B,#003E64_55%,#0A3350)] p-4 text-[#F8FAFB]">
       <div className="flex items-center gap-3">
         <span className="grid size-11 place-items-center rounded-[14px] bg-white/15"><Icon name="salary" size={22} active /></span>
         <div className="min-w-0"><b className="ttl block text-[18px] leading-tight">Caiu {/sal[aá]rio/i.test(p.nome) ? "o salário" : p.nome.toLowerCase()}?</b>
-          <span className="text-[12.5px] text-[#D3DCEA]">{p.rotulo ? `${p.rotulo} · ` : ""}{p.atrasada ? `era pro dia ${p.dia}` : "era pra hoje"}{p.varia ? " · valor varia" : ""}</span></div>
+          <span className="text-[12.5px] text-[#D6E6F0]">{p.rotulo ? `${p.rotulo} · ` : ""}{p.atrasada ? `era pro dia ${p.dia}` : "era pra hoje"}{p.varia ? " · valor varia" : ""}</span></div>
       </div>
       <div className="flex items-baseline justify-between rounded-[16px] bg-white/10 px-3.5 py-2.5">
         {mexer
           ? <input autoFocus inputMode="decimal" className="num w-full bg-transparent text-[26px] text-white outline-none" value={valor} onChange={(ev) => setValor(ev.target.value)} aria-label="Quanto caiu" />
           : <span className="num text-[26px]">{brl(v)}</span>}
-        {!mexer && <button onClick={() => setMexer(true)} className="shrink-0 text-[12.5px] font-semibold text-[#D3DCEA]">Mudar valor</button>}
+        {!mexer && <button onClick={() => setMexer(true)} className="shrink-0 text-[12.5px] font-semibold text-[#D6E6F0]">Mudar valor</button>}
       </div>
       <div className="grid grid-cols-[1fr_1.4fr] gap-2">
         <button onClick={() => setOculto(true)} className="h-11 rounded-full border border-white/25 text-[14px] font-semibold">Ainda não</button>
         <button disabled={pending} onClick={() => start(async () => { await confirmarEntrada(p.entradaId, p.parte, v); setOculto(true) })}
-          className="h-11 rounded-full bg-[#F7F7F7] text-[14px] font-semibold text-[#1B2440] disabled:opacity-60">{pending ? "Lançando…" : "Sim, caiu"}</button>
+          className="h-11 rounded-full bg-[#F8FAFB] text-[14px] font-semibold text-[#00182B] disabled:opacity-60">{pending ? "Lançando…" : "Sim, caiu"}</button>
       </div>
     </motion.div>
   )
@@ -204,13 +204,13 @@ export function ProximasEntradas({ snap, onOpen }: { snap: Snapshot; onOpen: () 
   if (!lista.length) return null
   const hoje = Number(snap.today.slice(8, 10))
   return (
-    <div className="rounded-[23px] bg-card px-4 py-1">
+    <div className="rounded-[24px] bg-card px-4 py-1">
       <div className="flex items-center justify-between pb-1 pt-3"><b className="text-[13px] font-semibold text-mute">Próximas entradas</b><button onClick={onOpen} className="text-[12.5px] font-semibold text-otan">Ver todas</button></div>
       {lista.map((p) => (
         <div key={`${p.entradaId}-${p.parte}`} className="flex items-center gap-3 border-b border-sand py-2.5 last:border-0">
-          <span className="grid size-9 shrink-0 place-items-center rounded-[12px] bg-[#3E8A6A]/12 text-[#3E8A6A]"><Icon name="salary" size={19} /></span>
+          <span className="grid size-9 shrink-0 place-items-center rounded-[12px] bg-[#3E7A2A]/12 text-[#3E7A2A]"><Icon name="salary" size={19} /></span>
           <span className="min-w-0 flex-1"><b className="block truncate text-[13.5px] font-medium">{p.nome}{p.rotulo ? ` · ${p.rotulo}` : ""}</b><span className="text-[12px] text-faint">dia {p.dia}{p.dia > hoje ? ` · em ${p.dia - hoje} ${p.dia - hoje === 1 ? "dia" : "dias"}` : p.dia === hoje ? " · hoje" : " · atrasada"}</span></span>
-          <span className="num text-[14px] text-[#3E8A6A]">{p.varia ? "~" : "+"}{brl(p.valor, false)}</span>
+          <span className="num text-[14px] text-[#3E7A2A]">{p.varia ? "~" : "+"}{brl(p.valor, false)}</span>
         </div>
       ))}
     </div>

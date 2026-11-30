@@ -13,5 +13,5 @@ export function NatalCena({ which, className = "" }: { which?: "arvore" | "coral
     el.innerHTML = NATAL_MARKUP[w]
     return mountNatal(el, w)
   }, [w])
-  return <div ref={ref} aria-hidden className={`nt relative overflow-hidden bg-[linear-gradient(180deg,#0E1630,#1B2440_45%,#24345A_70%,#2B3756)] ${className}`} />
+  return <div ref={ref} aria-hidden className={`nt relative overflow-hidden bg-[linear-gradient(180deg,#0E1630,#00182B_45%,#0A3350_70%,#0E3550)] ${className}`} />
 }
