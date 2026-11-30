@@ -23,6 +23,7 @@ import { NatalCena } from "../natal-cena"
 import { ComprasNatal } from "../compras-natal"
 import { fxPrefs, type Deboche } from "../fluximetro"
 import { MASCOTE } from "@/lib/mascote"
+import { Medalha } from "../medalha"
 import { PlanSheet } from "../plan-sheet"
 import { Atalho } from "../atalho"
 import { useNotificacoes } from "../notificacoes"
@@ -62,14 +63,17 @@ export function InicioScreen({ snap, a, go, goAgenda }: { snap: Snapshot; a: Ana
 
   return (
     <div className="px-4 pt-[max(52px,env(safe-area-inset-top))]">
-      <motion.header {...rise} transition={spring} className="flex items-center justify-between px-1 pb-6">
+      <motion.header {...rise} transition={spring} className="flex items-center justify-between gap-3 px-1 pb-6">
         <div>
           <p className="text-sm text-mute first-letter:uppercase">{today}</p>
           <h1 suppressHydrationWarning className="ttl text-h1 leading-tight">{saudacao(snap, a, first)}</h1>
         </div>
-        <button onClick={() => setSettings(true)} className="ttl grid size-[46px] place-items-center rounded-full bg-card text-lg" aria-label="Ajustes">
-          {first[0]?.toUpperCase()}
-        </button>
+        <div className="flex shrink-0 items-center gap-1">
+          <Medalha score={hs.score} />
+          <button onClick={() => setSettings(true)} className="ttl grid size-[46px] place-items-center rounded-full bg-card text-lg" aria-label="Ajustes">
+            {first[0]?.toUpperCase()}
+          </button>
+        </div>
       </motion.header>
 
       {/* acessos rápidos */}

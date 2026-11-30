@@ -37,7 +37,7 @@ export function HeroCard({ snap, a, score }: { snap: Snapshot; a: Analysis; scor
   const tight = a.free < 0
   // a cor acompanha o mês: Core Steel com folga, escurece pro Structural Navy conforme aperta
   const left = a.budget > 0 ? a.free / a.budget : 1
-  const bg = tight ? "#00182B" : left < 0.15 ? "#002A45" : left < 0.35 ? "#003352" : "#003E64"
+  const bg = tight ? "var(--hero-over)" : left < 0.15 ? "var(--hero-low)" : left < 0.35 ? "var(--hero-mid)" : "var(--hero-ok)"
   void score
 
   const peak = Math.max(a.dailyCap * 1.6, ...a.days.map((d) => d.total), 1)
@@ -56,7 +56,8 @@ export function HeroCard({ snap, a, score }: { snap: Snapshot; a: Analysis; scor
   const dots = <span className="text-h1 tracking-[0.04em]">•••••</span>
 
   return (
-    <section className="relative isolate overflow-hidden rounded-lg px-5 pb-4 pt-4 text-white shadow-[0_16px_40px_-20px_rgb(0_24_43/0.5)]" style={{ background: `radial-gradient(120% 90% at 85% 0%, rgb(118 183 218 / 0.22), transparent 60%), ${bg}`, transition: "background 600ms" }}>
+    <section className="carbon-edge relative isolate overflow-hidden rounded-lg px-5 pb-4 pt-4 text-white shadow-[0_16px_40px_-20px_rgb(0_24_43/0.5)]" style={{ background: `radial-gradient(120% 90% at 85% 0%, rgb(var(--c-accent-rgb) / 0.16), transparent 60%), ${bg}`, transition: "background 600ms" }}>
+      <span aria-hidden className="carbon-weave pointer-events-none absolute inset-0 -z-10" />
       {/* revelação líquida: uma lente de vidro nasce do olho e atravessa o card */}
       <AnimatePresence>
         {wave > 0 && (

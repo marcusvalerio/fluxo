@@ -18,6 +18,7 @@ import { useManterNotificacoes } from "./notificacoes"
 
 import { Splash } from "./splash"
 import { MASCOTE } from "@/lib/mascote"
+import { aplicar as aplicarTema } from "@/lib/carbono"
 import { ChuvaMoedas } from "./festa"
 import { isNatal } from "@/lib/natal"
 const Neve = dynamic(() => import("./natal").then((m) => m.Neve), { ssr: false })
@@ -48,6 +49,7 @@ export function FluxoApp({ snap }: { snap: Snapshot }) {
   // a abertura já vem no primeiro quadro (sem esperar o app carregar); só toca uma vez por visita
   const [splash, setSplash] = useState<boolean>(!splashShown)
   useEffect(() => { splashShown = true }, [])
+  useEffect(() => { aplicarTema() }, [])
   const endSplash = useCallback(() => setSplash(false), [])
   useEffect(() => { try { if (localStorage.getItem("fluxo-barra") === "solid") document.documentElement.dataset.bar = "solid" } catch {} }, [])
   // modo Natal (dezembro até dia 6 de janeiro, ou o que estiver nos Ajustes)

@@ -353,12 +353,8 @@ function Empty({ icon, title, text, action, onClick }: { icon: React.ReactNode; 
 
 /* ---------------- Cartões empilhados ---------------- */
 
-const FACES = [
-  "linear-gradient(150deg,#1F5F8B,#003E64 45%,#00182B)",
-  "linear-gradient(150deg,#B6D7EA,#76B7DA)",
-  "linear-gradient(150deg,#0A3350,#111829)",
-  "linear-gradient(150deg,#D6E6F0,#B6D7EA)",
-]
+// as faces vêm dos tokens (globals.css), pra seguir o tema Azul ou Carbono
+const FACES = ["var(--face-0)", "var(--face-1)", "var(--face-2)", "var(--face-3)"]
 
 /** Os cartões um atrás do outro: toque num de trás e ele vem pra frente. */
 function Deck({ snap, sel, setSel }: { snap: Snapshot; sel: number; setSel: (i: number) => void }) {

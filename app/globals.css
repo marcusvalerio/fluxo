@@ -42,6 +42,8 @@
   --c-ink: #00182B; --c-smoke: #324B60; --c-mute: #4E6478; --c-faint: #5C7184; --c-gravy: #003E64; --c-on-ink-2: #B6D7EA;
   --c-accent: #003E64; --c-accent-rgb: 0 62 100; --c-sky: #76B7DA; --c-pos: #3E7A2A; --c-pos-bg: #E6F7DA; --c-lime: #D1FFB4; --c-bg-end: #E6EEF3;
   --glass-a: rgb(255 255 255 / 0.92); --glass-b: rgb(255 255 255 / 0.8); --glass-edge: rgb(0 24 43 / 0.08); --glass-hi: rgb(255 255 255 / 0.95); --glass-pill: rgb(0 62 100 / 0.07);
+  --face-0: linear-gradient(150deg,#1F5F8B,#003E64 45%,#00182B); --face-1: linear-gradient(150deg,#B6D7EA,#76B7DA); --face-2: linear-gradient(150deg,#0A3350,#00121F); --face-3: linear-gradient(150deg,#D6E6F0,#B6D7EA);
+  --hero-ok: #003E64; --hero-mid: #003352; --hero-low: #002A45; --hero-over: #00182B;
   --c-mascote: #003E64; --c-mascote-dark: #00182B; --c-mascote-legs: #002F4D; --c-mascote-eye: #F8FAFB;
 }
 @media (prefers-color-scheme: dark) {
@@ -55,6 +57,29 @@
     --c-mascote: #76B7DA; --c-mascote-dark: #003E64; --c-mascote-legs: #4F9BC4; --c-mascote-eye: #00182B;
   }
 }
+
+/* ===== Versão Carbono =====
+   Preto carbono, papel e cinzas quentes. Vale nos dois modos do sistema: é um tema escuro por natureza.
+   Contraste: paper #EDE9E1 sobre #121212 dá 15,9:1; cinza #A3A09A dá 7,4:1; #8A877F dá 5,3:1. */
+:root[data-tema="carbono"] {
+  color-scheme: dark;
+  --c-cotton: #121212; --c-sand: #1E1E1F; --c-sand-2: #262627; --c-sand-3: #34332F; --c-paper: #1A1A1B; --c-card: #1A1A1B; --c-peach: #262627;
+  --c-ink: #EDE9E1; --c-smoke: #C4C0B8; --c-mute: #A3A09A; --c-faint: #8A877F; --c-gravy: #EDE9E1; --c-on-ink-2: #34332F;
+  --c-accent: #EDE9E1; --c-accent-rgb: 237 233 225; --c-sky: #C4C0B8; --c-pos: #C9D3B4; --c-pos-bg: rgb(201 211 180 / 0.1); --c-lime: #C9D3B4; --c-bg-end: #121212;
+  --glass-a: rgb(26 26 27 / 0.94); --glass-b: rgb(30 30 31 / 0.85); --glass-edge: rgb(237 233 225 / 0.09); --glass-hi: rgb(237 233 225 / 0.05); --glass-pill: rgb(237 233 225 / 0.08);
+  --c-mascote: #EDE9E1; --c-mascote-dark: #121212; --c-mascote-legs: #A3A09A; --c-mascote-eye: #121212;
+  --face-0: repeating-linear-gradient(45deg,rgb(255 255 255/.03) 0 2px,transparent 2px 4px),linear-gradient(150deg,#2A2A2B,#151515 55%,#0C0C0C); --face-1: linear-gradient(150deg,#F4F1EA,#DCD7CC); --face-2: linear-gradient(150deg,#3A3936,#1A1A1B); --face-3: linear-gradient(150deg,#D2CEC5,#A9A59C);
+  --hero-ok: #1A1A1B; --hero-mid: #161616; --hero-low: #121212; --hero-over: #0C0C0C;
+}
+/* trama de fibra de carbono, bem sutil, só nas superfícies grandes */
+:root[data-tema="carbono"] .carbon-weave {
+  background-image:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.25) 0 2px, transparent 2px 4px);
+}
+/* filete de papel em volta do cartão grande */
+:root[data-tema="carbono"] .carbon-edge { box-shadow: inset 0 0 0 1px rgb(237 233 225 / 0.1), 0 16px 40px -20px rgb(0 0 0 / 0.8) }
+:root[data-tema="carbono"] .lg-plus { background: #EDE9E1; color: #121212; box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.7) }
 
 /* ===== medidas: tudo sai daqui =====
    grade de 4 px · tipo 12/13/15/17/20/24/32/40/48 · raios 8/12/16/24/32/pílula
