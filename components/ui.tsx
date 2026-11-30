@@ -65,7 +65,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
             <button onClick={onClose} aria-label="Voltar" className="lg grid size-11 shrink-0 place-items-center rounded-full text-ink">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
             </button>
-            {title && <h2 className="ttl flex-1 truncate pr-11 text-center text-[17px]">{title}</h2>}
+            {title && <h2 className="ttl flex-1 truncate pr-11 text-center text-lg">{title}</h2>}
           </div>
           {children}
         </motion.div>
@@ -75,16 +75,16 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   )
 }
 
-export const field = "w-full rounded-[18px] border border-sand bg-card px-4 py-3.5 outline-none transition focus:border-otan"
+export const field = "w-full rounded-md border border-sand bg-card px-4 py-3.5 outline-none transition focus:border-otan"
 
 export function Label({ children }: { children: ReactNode }) {
-  return <span className="mb-1.5 block px-1 text-[13px] text-mute">{children}</span>
+  return <span className="mb-1.5 block px-1 text-sm text-mute">{children}</span>
 }
 
 export function Primary({ children, disabled, onClick, type = "button" }: { children: ReactNode; disabled?: boolean; onClick?: () => void; type?: "button" | "submit" }) {
   return (
     <motion.button type={type} disabled={disabled} onClick={onClick} whileTap={{ scale: 0.97 }}
-      className="h-14 w-full rounded-[28px] bg-ink font-semibold text-cotton transition disabled:opacity-30">
+      className="h-14 w-full rounded-full bg-ink font-semibold text-cotton transition disabled:opacity-30">
       {children}
     </motion.button>
   )

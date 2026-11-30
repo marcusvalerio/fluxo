@@ -63,23 +63,23 @@ export function InstallGuide({ open, onClose }: { open: boolean; onClose: () => 
       <div className="px-1 pb-1">
         <div className="flex items-start justify-between">
           <div>
-            <p className="text-[13px] text-mute">Fica muito melhor assim</p>
-            <h2 className="ttl text-[24px] leading-tight">Guarde o Fluxo como app</h2>
+            <p className="text-sm text-mute">Fica muito melhor assim</p>
+            <h2 className="ttl text-h2 leading-tight">Guarde o Fluxo como app</h2>
           </div>
           <button onClick={onClose} aria-label="Fechar" className="grid size-9 place-items-center rounded-full bg-card text-mute"><X size={16} /></button>
         </div>
 
         {/* animação: um iPhone em miniatura mostrando cada passo */}
         <div className="mt-5 flex justify-center">
-          <div className="relative h-[300px] w-[170px] overflow-hidden rounded-[30px] border-[5px] border-ink bg-[#00182B] shadow-[0_20px_40px_-20px_rgb(0_24_43/0.6)]" aria-hidden>
+          <div className="relative h-[300px] w-[170px] overflow-hidden rounded-xl border-[5px] border-ink bg-[#00182B] shadow-[0_20px_40px_-20px_rgb(0_24_43/0.6)]" aria-hidden>
             <div className="absolute left-1/2 top-1.5 h-3.5 w-14 -translate-x-1/2 rounded-full bg-black" />
             <AnimatePresence mode="wait">
               {step < 3 ? (
                 <motion.div key="safari" className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                   {/* página do Fluxo */}
-                  <div className="mx-2.5 mt-8 h-16 rounded-[10px]" style={{ background: "linear-gradient(160deg,#003E64,#0A3350)" }} />
-                  <div className="mx-2.5 mt-2 h-10 rounded-[10px] bg-[#00182B]" />
-                  <div className="mx-2.5 mt-2 h-10 rounded-[10px] bg-[#00182B]" />
+                  <div className="mx-2.5 mt-8 h-16 rounded-sm" style={{ background: "linear-gradient(160deg,#003E64,#0A3350)" }} />
+                  <div className="mx-2.5 mt-2 h-10 rounded-sm bg-[#00182B]" />
+                  <div className="mx-2.5 mt-2 h-10 rounded-sm bg-[#00182B]" />
                   {/* barra do Safari */}
                   <div className="absolute inset-x-2 bottom-3 flex items-center gap-1.5">
                     <span className="grid h-7 w-9 place-items-center rounded-full bg-[#0A3350] text-[#E6EEF3]"><ChevronLeft size={12} /></span>
@@ -96,13 +96,13 @@ export function InstallGuide({ open, onClose }: { open: boolean; onClose: () => 
                   {/* menu e folha de compartilhar */}
                   <AnimatePresence>
                     {step >= 1 && (
-                      <motion.div key="sheet" className="absolute inset-x-1.5 bottom-1.5 rounded-[18px] bg-[#E6EEF3] p-2 text-[#00182B]"
+                      <motion.div key="sheet" className="absolute inset-x-1.5 bottom-1.5 rounded-md bg-[#E6EEF3] p-2 text-[#00182B]"
                         initial={{ y: "110%" }} animate={{ y: 0 }} exit={{ y: "110%" }} transition={spring}>
                         {step === 1 ? (
                           <div className="space-y-1">
                             {["Copiar", "Compartilhar", "Favoritos", "Leitor"].map((r) => (
                               <motion.div key={r} animate={r === "Compartilhar" ? { backgroundColor: ["#FFFFFF", "#D6E6F0", "#FFFFFF"] } : {}} transition={{ duration: 1, repeat: Infinity }}
-                                className="flex items-center gap-1.5 rounded-[8px] bg-white px-2 py-1.5 text-[8.5px] font-medium">
+                                className="flex items-center gap-1.5 rounded-xs bg-white px-2 py-1.5 text-[8.5px] font-medium">
                                 {r === "Compartilhar" ? <Share size={9} className="text-otan" /> : <span className="size-[9px] rounded-full bg-[#D6E6F0]" />}{r}
                               </motion.div>
                             ))}
@@ -111,7 +111,7 @@ export function InstallGuide({ open, onClose }: { open: boolean; onClose: () => 
                           <div className="space-y-1">
                             {["Copiar", "Adicionar à Tela de Início", "Adicionar aos Favoritos"].map((r) => (
                               <motion.div key={r} animate={r.startsWith("Adicionar à") ? { backgroundColor: ["#FFFFFF", "#D6E6F0", "#FFFFFF"] } : {}} transition={{ duration: 1, repeat: Infinity }}
-                                className="flex items-center gap-1.5 rounded-[8px] bg-white px-2 py-1.5 text-[8.5px] font-medium">
+                                className="flex items-center gap-1.5 rounded-xs bg-white px-2 py-1.5 text-[8.5px] font-medium">
                                 {r.startsWith("Adicionar à") ? <SquarePlus size={9} className="text-otan" /> : <span className="size-[9px] rounded-full bg-[#D6E6F0]" />}{r}
                               </motion.div>
                             ))}
@@ -127,10 +127,10 @@ export function InstallGuide({ open, onClose }: { open: boolean; onClose: () => 
                   initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
                   style={{ background: "radial-gradient(120% 80% at 50% 0%, #3A4A55, #00182B)" }}>
                   {Array.from({ length: 11 }, (_, i) => (
-                    <span key={i} className="aspect-square rounded-[8px]" style={{ background: ["#5BA9F5", "#7AC7A0", "#F5F5F5", "#8A5BE8", "#F5C04B", "#E6EEF3"][i % 6], opacity: 0.85 }} />
+                    <span key={i} className="aspect-square rounded-xs" style={{ background: ["#5BA9F5", "#7AC7A0", "#F5F5F5", "#8A5BE8", "#F5C04B", "#E6EEF3"][i % 6], opacity: 0.85 }} />
                   ))}
                   <motion.span initial={{ scale: 0, rotate: -10 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 400, damping: 12, delay: 0.1 }}
-                    className="relative aspect-square overflow-hidden rounded-[8px] shadow-[0_0_0_2px_#fff]">
+                    className="relative aspect-square overflow-hidden rounded-xs shadow-[0_0_0_2px_#fff]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/icon-v7-192.png" alt="" className="size-full" />
                   </motion.span>
@@ -146,18 +146,18 @@ export function InstallGuide({ open, onClose }: { open: boolean; onClose: () => 
         </div>
         <AnimatePresence mode="wait">
           <motion.div key={step} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className="mt-3 text-center">
-            <p className="ttl text-[17px]">{step + 1}. {STEPS[step].title}</p>
-            <p className="mt-0.5 text-[14px] text-smoke">{STEPS[step].text}</p>
+            <p className="ttl text-lg">{step + 1}. {STEPS[step].title}</p>
+            <p className="mt-0.5 text-body text-smoke">{STEPS[step].text}</p>
           </motion.div>
         </AnimatePresence>
 
-        <ol className="mt-5 space-y-2.5 rounded-[20px] bg-card p-4 text-[14px] leading-snug">
+        <ol className="mt-5 space-y-2.5 rounded-lg bg-card p-4 text-body leading-snug">
           <li className="flex gap-3"><span className="num w-4 shrink-0 text-otan">1</span><span>Toque no <Menu size={14} className="inline align-[-2px]" /> ao lado do endereço (ou em <Share size={14} className="inline align-[-2px]" /> Compartilhar).</span></li>
           <li className="flex gap-3"><span className="num w-4 shrink-0 text-otan">2</span><span>Escolha <b>Compartilhar</b>.</span></li>
           <li className="flex gap-3"><span className="num w-4 shrink-0 text-otan">3</span><span>Toque em <b>Adicionar à Tela de Início</b>.</span></li>
           <li className="flex gap-3"><span className="num w-4 shrink-0 text-otan">4</span><span>Toque em <b>Adicionar</b> e abra pelo ícone novo.</span></li>
         </ol>
-        <button onClick={onClose} className="mt-3 h-12 w-full text-[14px] font-semibold text-mute">Agora não</button>
+        <button onClick={onClose} className="mt-3 h-12 w-full text-body font-semibold text-mute">Agora não</button>
       </div>
     </Sheet>
   )

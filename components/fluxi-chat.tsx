@@ -39,7 +39,7 @@ export function FluxiChat({ open, onClose, snap, a }: { open: boolean; onClose: 
 
   useEffect(() => {
     if (open && msgs.length === 0)
-      setMsgs([{ id: ++seq, from: "fx", text: `E aí, ${first}! Me conta o que gastou ou recebeu do seu jeito que eu anoto. Prometo julgar só um pouquinho.` }])
+      setMsgs([{ id: ++seq, from: "fx", text: `Oi, ${first}. Escreva o que gastou ou recebeu, do seu jeito, que eu lanço. Também dá pra perguntar se uma compra cabe.` }])
   }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth", block: "end" }) }, [msgs])
 
@@ -64,9 +64,9 @@ export function FluxiChat({ open, onClose, snap, a }: { open: boolean; onClose: 
     if (sim.verdict === "tranquilo") veredito = `Cabe tranquilo. No mês mais apertado ainda sobram ${brl(pior.freeAfter, false)}.`
     else if (sim.verdict === "aperta") veredito = `Cabe, mas aperta: em ${sim.tightMonths} ${sim.tightMonths === 1 ? "mês" : "meses"} sobra pouco. O pior é ${mes(pior.key)}, com ${brl(pior.freeAfter, false)} livres.`
     else veredito = `Não cabe: em ${mes(pior.key)} você ficaria ${brl(-pior.freeAfter, false)} no vermelho.`
-    const melhor = compareOptions(p.total, rule, snap.today, room, [3, 6, 10, 12].filter((k) => k !== n)).find((o) => o.sim.verdict === "tranquilo")
-    const dica = sim.verdict !== "tranquilo" && melhor ? ` Em ${melhor.n}x de ${brl(melhor.sim.perInstallment)} ficaria tranquilo.` : ""
-    const piada = fxPrefs.humor() ? (sim.verdict === "tranquilo" ? " Pode comprar sem culpa. Quase." : sim.verdict === "nao-cabe" ? " Seu eu do futuro mandou dizer que não." : "") : ""
+    // quando não cabe, a saída sugerida é juntar antes, nunca parcelar mais: parcela não diminui o gasto, só leva pra frente
+    const dica = sim.verdict !== "tranquilo" ? ` Outra saída: guardando ${brl(p.total / 3, false)} por mês, em 3 meses dá pra pagar à vista.` : ""
+    const piada = ""
     fx(`${nome} de ${brl(p.total, false)}: ${parcelas}${card ? ` no ${card.name}` : ""}. Sem ela, sobrariam uns ${brl(pior.freeBefore, false)} em ${mes(pior.key)}. ${veredito}${dica}${piada}`)
     setMsgs((m) => [...m, { id: ++seq, from: "sim", rows: sim.months.slice(0, 6).map((x) => ({ mes: mes(x.key), parcela: x.parcel, antes: x.freeBefore, depois: x.freeAfter })) }])
     const drafts = parseEntries(`${p.description} ${p.total.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}${n > 1 ? ` em ${n}x` : ""}${card ? ` no ${card.name}` : ""}`, snap.today, snap.cards.map((c) => c.name))
@@ -81,18 +81,18 @@ export function FluxiChat({ open, onClose, snap, a }: { open: boolean; onClose: 
     const sem = a.budget <= 0
     if (/(quanto|o que).*(sobra|cabe|resta|posso gastar|livre)|ainda cabe/.test(t) && !/\d/.test(t)) {
       if (sem) fx("Ainda não sei seu teto. Monta seu plano tocando na sua inicial, lá em cima, que eu passo a fazer essa conta.")
-      else if (a.free < 0) fx(`Por enquanto nada: você passou ${brl(-a.free, false)} do teto. Sem piada agora, bora segurar até o próximo salário.`)
-      else fx(`Ainda cabem ${brl(a.free, false)} até o dia ${a.dim}. Dá uns R$ ${int(a.perDay)} por dia sem apertar.`)
+      else if (a.free < 0) fx(`Por enquanto nada: você passou ${brl(-a.free, false)} do teto. Dá pra ajustar até o próximo salário.`)
+      else fx(`Ainda cabem ${brl(a.free, false)} até o dia ${a.dim}. Dá uns R$ ${int(a.perDay)} por dia.`)
       return true
     }
     if (/cabe|posso comprar|d[aá] pra comprar/.test(t)) {
       const v = parseMoney(q.replace(/[^\d.,]+/g, " ").trim().split(" ").find((x) => /\d/.test(x)) ?? "")
       if (!v) return false
       if (sem) fx("Sem teto eu não consigo dizer. Monta seu plano tocando na sua inicial, lá em cima.")
-      else if (v > a.free) fx(`Não cabe: ficaria ${brl(v - a.free, false)} acima do teto. Se for no cartão, parcelar ajuda; simula pelo botão +.`)
+      else if (v > a.free) fx(`Não cabe: ficaria ${brl(v - a.free, false)} acima do teto. Parcelar não diminui o gasto, só divide entre os próximos meses. Pra ver mês a mês, simule pelo botão +.`)
       else {
         const dias = Math.max(1, a.daysLeft - 1)
-        fx(`Cabe. Depois dela sobram ${brl(a.free - v, false)}, uns R$ ${int((a.free - v) / dias)} por dia até o fim do mês.${fxPrefs.humor() ? " Seu bolso pediu pra eu avisar que ele sente." : ""}`)
+        fx(`Cabe. Depois dela sobram ${brl(a.free - v, false)}, uns R$ ${int((a.free - v) / dias)} por dia até o fim do mês.`)
       }
       return true
     }
@@ -140,51 +140,51 @@ export function FluxiChat({ open, onClose, snap, a }: { open: boolean; onClose: 
       <div className="flex min-h-[60dvh] flex-col gap-3 px-1">
         <div className="flex items-center gap-3 px-1">
           <span className="w-11"><Cofrinho state={pending ? "pensando" : "normal"} swing label="" /></span>
-          <div><p className="ttl text-[18px] leading-tight">Fluximetro</p><p className="text-[12.5px] text-mute">lança gastos e entradas do seu jeito</p></div>
+          <div><p className="ttl text-h3 leading-tight">Lançar conversando</p><p className="text-sm text-mute">escreva como falaria: “mercado 87,50 no débito”</p></div>
         </div>
 
         <div className="flex flex-1 flex-col gap-2 py-2" aria-live="polite">
           <AnimatePresence initial={false}>
             {msgs.map((m) => (
               <motion.div key={m.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                className={m.from === "eu" ? "self-end max-w-[85%] rounded-[20px] rounded-br-[6px] bg-otan px-4 py-2.5 text-[15px] text-white" : "self-start max-w-[88%]"}>
+                className={m.from === "eu" ? "self-end max-w-[85%] rounded-lg rounded-br-xs bg-otan px-4 py-2.5 text-body text-white" : "self-start max-w-[88%]"}>
                 {m.from === "eu" && m.text}
                 {m.from === "fx" && (
-                  <div className="rounded-[20px] rounded-bl-[6px] bg-card px-4 py-2.5 text-[15px] leading-snug">
-                    {m.soon && <span className="mb-1 flex items-center gap-1 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-otan"><Sparkles size={12} />Em breve</span>}
+                  <div className="rounded-lg rounded-bl-xs bg-card px-4 py-2.5 text-body leading-snug">
+                    {m.soon && <span className="mb-1 flex items-center gap-1 text-cap font-semibold uppercase tracking-[0.06em] text-otan"><Sparkles size={12} />Em breve</span>}
                     {m.text}
                   </div>
                 )}
                 {m.from === "sim" && (
-                  <div className="w-[min(320px,80vw)] rounded-[20px] rounded-bl-[6px] bg-card p-3">
-                    <div className="grid grid-cols-[1fr_auto_auto] gap-x-3 gap-y-1.5 px-1 text-[13px]">
+                  <div className="w-[min(320px,80vw)] rounded-lg rounded-bl-xs bg-card p-3">
+                    <div className="grid grid-cols-[1fr_auto_auto] gap-x-3 gap-y-1.5 px-1 text-sm">
                       <span className="text-mute">Mês</span><span className="text-right text-mute">Parcela</span><span className="text-right text-mute">Sobra</span>
                       {m.rows.map((r) => (
                         <div key={r.mes} className="contents">
                           <span>{r.mes}</span><span className="num text-right">{brl(r.parcela)}</span>
-                          <span className={`num text-right ${r.depois < 0 ? "text-gravy" : r.depois < r.antes * 0.2 ? "text-[#A87300]" : "text-[#3E7A2A]"}`}>{brl(r.depois, false)}</span>
+                          <span className={`num text-right ${r.depois < 0 ? "text-gravy" : r.depois < r.antes * 0.2 ? "text-[#A87300]" : "text-pos"}`}>{brl(r.depois, false)}</span>
                         </div>
                       ))}
                     </div>
                   </div>
                 )}
                 {m.from === "draft" && (
-                  <div className="w-[min(320px,80vw)] rounded-[20px] rounded-bl-[6px] bg-card p-3">
-                    <p className="px-1 pb-2 text-[13px] text-mute">{m.state === "done" ? "Lançado:" : m.title ?? "Entendi assim. Confere?"}</p>
+                  <div className="w-[min(320px,80vw)] rounded-lg rounded-bl-xs bg-card p-3">
+                    <p className="px-1 pb-2 text-sm text-mute">{m.state === "done" ? "Lançado:" : m.title ?? "Entendi assim. Confere?"}</p>
                     {m.drafts.map((d, i) => (
                       <div key={i} className="flex items-center gap-3 border-t border-cotton px-1 py-2.5 first:border-0">
-                        <span className="min-w-0 flex-1"><span className="block truncate text-[15px]">{d.description}</span>
-                          <span className="block text-[12px] text-mute">{d.kind === "income" ? "Entrada" : d.category} · {dia(d.date, snap.today)}{d.installments > 1 ? ` · ${d.installments}x${d.card ? ` no ${d.card}` : " (sem cartão, vai à vista)"}` : ""}</span></span>
-                        <span className={`num text-[16px] ${d.kind === "income" ? "text-otan" : ""}`}>{d.kind === "income" ? "+" : "−"}{brl(d.amount)}</span>
+                        <span className="min-w-0 flex-1"><span className="block truncate text-body">{d.description}</span>
+                          <span className="block text-cap text-mute">{d.kind === "income" ? "Entrada" : d.category} · {dia(d.date, snap.today)}{d.installments > 1 ? ` · ${d.installments}x${d.card ? ` no ${d.card}` : " (sem cartão, vai à vista)"}` : ""}</span></span>
+                        <span className={`num text-lg ${d.kind === "income" ? "text-otan" : ""}`}>{d.kind === "income" ? "+" : "−"}{brl(d.amount)}</span>
                       </div>
                     ))}
                     {m.state === "open" && (
                       <div className="mt-2 grid grid-cols-2 gap-2">
-                        <button onClick={() => setMsgs((all) => all.map((x) => (x.id === m.id && x.from === "draft" ? { ...x, state: "cancel" } : x)))} className="h-11 rounded-full bg-cotton text-[14px] font-semibold">Cancelar</button>
-                        <button disabled={pending} onClick={() => lancar(m.id, m.drafts)} className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-ink text-[14px] font-semibold text-cotton disabled:opacity-50"><Check size={16} />Lançar</button>
+                        <button onClick={() => setMsgs((all) => all.map((x) => (x.id === m.id && x.from === "draft" ? { ...x, state: "cancel" } : x)))} className="h-11 rounded-full bg-cotton text-body font-semibold">Cancelar</button>
+                        <button disabled={pending} onClick={() => lancar(m.id, m.drafts)} className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-ink text-body font-semibold text-cotton disabled:opacity-50"><Check size={16} />Lançar</button>
                       </div>
                     )}
-                    {m.state === "cancel" && <p className="px-1 pt-1 text-[13px] text-mute">Cancelado. Nada foi lançado.</p>}
+                    {m.state === "cancel" && <p className="px-1 pt-1 text-sm text-mute">Cancelado. Nada foi lançado.</p>}
                   </div>
                 )}
               </motion.div>
@@ -194,11 +194,11 @@ export function FluxiChat({ open, onClose, snap, a }: { open: boolean; onClose: 
         </div>
 
         <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1">
-          {SUGESTOES.map((s) => <button key={s} onClick={() => enviar(s)} className="shrink-0 rounded-full border border-sand bg-card px-3.5 py-2 text-[13px] font-semibold">{s}</button>)}
+          {SUGESTOES.map((s) => <button key={s} onClick={() => enviar(s)} className="shrink-0 rounded-full border border-sand bg-card px-3.5 py-2 text-sm font-semibold">{s}</button>)}
         </div>
         <form className="sticky bottom-0 flex gap-2 bg-cotton pb-1 pt-1" onSubmit={(e) => { e.preventDefault(); enviar() }}>
-          <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Ex.: mercado 87,50 no débito" aria-label="Mensagem pro Fluximetro"
-            className="h-12 min-w-0 flex-1 rounded-full border border-sand bg-card px-4 text-[16px] outline-none focus:border-otan" />
+          <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Ex.: mercado 87,50 no débito" aria-label="Mensagem"
+            className="h-12 min-w-0 flex-1 rounded-full border border-sand bg-card px-4 text-lg outline-none focus:border-otan" />
           <button type="submit" disabled={!text.trim() || pending} aria-label="Enviar" className="grid size-12 shrink-0 place-items-center rounded-full bg-otan text-white disabled:opacity-40"><ArrowUp size={20} /></button>
         </form>
       </div>

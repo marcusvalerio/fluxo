@@ -1,11 +1,12 @@
 "use client"
 
-import { AnimatePresence, LayoutGroup, motion } from "framer-motion"
+import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "framer-motion"
 import dynamic from "next/dynamic"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { Check, Plus } from "lucide-react"
 import { Icon, type IconName } from "./icons"
 import type { Snapshot } from "@/lib/types"
+import type { Analysis } from "@/lib/finance"
 import { analyze } from "@/lib/finance"
 import { InicioScreen } from "./screens/inicio"
 import { FluxoScreen } from "./screens/fluxo"
@@ -16,12 +17,14 @@ import { InstallGuide, useInstallPrompt } from "./install-guide"
 import { useManterNotificacoes } from "./notificacoes"
 
 import { Splash } from "./splash"
+import { MASCOTE } from "@/lib/mascote"
 import { ChuvaMoedas } from "./festa"
 import { isNatal } from "@/lib/natal"
 const Neve = dynamic(() => import("./natal").then((m) => m.Neve), { ssr: false })
 import { falaDoLancamento, fxPrefs, reagir, type FxReaction } from "./fluximetro"
 
 // o mascote só carrega no navegador e fora do caminho da primeira pintura
+const FluxiChat = dynamic(() => import("./fluxi-chat").then((m) => m.FluxiChat), { ssr: false })
 const FluximetroBuddy = dynamic(() => import("./fluximetro").then((m) => m.FluximetroBuddy), { ssr: false })
 // guardado em memória: zera a cada vez que o app é aberto de verdade (sessionStorage sobrevivia no PWA do iPhone)
 let splashShown = false
@@ -103,7 +106,9 @@ export function FluxoApp({ snap }: { snap: Snapshot }) {
     return () => window.removeEventListener("keydown", k)
   }, [])
 
+  // "reduzir movimento" do sistema vale pra todas as animações do framer-motion do app
   return (
+    <MotionConfig reducedMotion="user">
     <div className="relative mx-auto min-h-dvh max-w-[480px] overflow-x-clip pb-32">
       <AnimatePresence mode="wait">
         <motion.main key={tab} className="relative"
@@ -126,7 +131,7 @@ export function FluxoApp({ snap }: { snap: Snapshot }) {
                 const on = tab === t.id
                 return (
                   <button key={t.id} onClick={() => setTab(t.id)} aria-current={on ? "page" : undefined} aria-label={t.label}
-                    className={`relative flex h-full flex-1 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-semibold ${on ? "text-ink" : "text-faint"}`}>
+                    className={`relative flex h-full flex-1 flex-col items-center justify-center gap-0.5 rounded-full text-cap font-semibold ${on ? "text-ink" : "text-faint"}`}>
                     {on && <motion.span layoutId="pill" className="lg-pill absolute inset-0 rounded-full" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
                     <motion.span className="relative" animate={{ y: on ? -1 : 0, scale: on ? 1.08 : 1 }} transition={{ type: "spring", stiffness: 500, damping: 18 }}><Icon name={t.icon} size={mini ? 22 : 23} active={on} /></motion.span>
                     <AnimatePresence initial={false}>
@@ -141,7 +146,8 @@ export function FluxoApp({ snap }: { snap: Snapshot }) {
             </LayoutGroup>
           </motion.div>
           <div className="relative shrink-0">
-          <FluximetroBuddy ready={splash === false} hello={hello} snap={snap} a={a} natal={natal} />
+          {MASCOTE && <FluximetroBuddy ready={splash === false} hello={hello} snap={snap} a={a} natal={natal} />}
+          {!MASCOTE && <ChatSolto snap={snap} a={a} />}
           <motion.button layout initial={{ y: 80 }} animate={{ y: 0 }} transition={{ type: "spring", stiffness: 420, damping: 36, delay: 0.05 }} whileTap={{ scale: 0.9 }} onClick={() => setLancar(true)} aria-label="Lançar gasto"
             className={`lg-plus grid shrink-0 place-items-center rounded-full ${mini ? "size-[52px]" : "size-[64px]"}`}>
             <Plus size={28} strokeWidth={3.4} />
@@ -178,7 +184,7 @@ export function FluxoApp({ snap }: { snap: Snapshot }) {
             transition={{ type: "spring", stiffness: 420, damping: 30, delay: 0.25 }}
             className="lg fixed left-1/2 top-[max(16px,env(safe-area-inset-top))] z-[61] flex max-w-[calc(100vw-32px)] -translate-x-1/2 items-center gap-3 rounded-full py-2 pl-2 pr-5">
             <span className="grid size-9 place-items-center rounded-full bg-otan text-white"><Check size={17} strokeWidth={2.6} /></span>
-            <span className="min-w-0 truncate whitespace-nowrap text-[14px]">
+            <span className="min-w-0 truncate whitespace-nowrap text-body">
               <span className="font-semibold">{done.kind === "income" ? "Entrada lançada" : "Lançado"}</span>
               <span className="text-mute"> · {done.label} · </span>
               <span className="num">{done.parts > 1 ? `${done.parts}x de ${(done.amount / done.parts).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}` : done.amount.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</span>
@@ -187,5 +193,17 @@ export function FluxoApp({ snap }: { snap: Snapshot }) {
         )}
       </AnimatePresence>
     </div>
+    </MotionConfig>
   )
+}
+
+/** Sem o mascote, a conversa de lançar continua abrindo pelos botões "Conversar". */
+function ChatSolto({ snap, a }: { snap: Snapshot; a: Analysis }) {
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    const on = () => setOpen(true)
+    window.addEventListener("fluxo:conversa", on)
+    return () => window.removeEventListener("fluxo:conversa", on)
+  }, [])
+  return <FluxiChat open={open} onClose={() => setOpen(false)} snap={snap} a={a} />
 }

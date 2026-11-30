@@ -30,27 +30,27 @@ export function PlanSheet({ open, onClose, snap }: { open: boolean; onClose: () 
         <div role="tablist" className="flex gap-1 rounded-full bg-sand p-1">
           {([["guardar", "Quanto guardar"], ["metas", "Divisão entre metas"]] as const).map(([k, l]) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
-              className={`h-10 flex-1 rounded-full text-[13.5px] font-semibold ${tab === k ? "bg-card text-ink shadow-[0_1px_3px_rgb(0_0_0/0.08)]" : "text-mute"}`}>{l}</button>
+              className={`h-10 flex-1 rounded-full text-sm font-semibold ${tab === k ? "bg-card text-ink shadow-[0_1px_3px_rgb(0_0_0/0.08)]" : "text-mute"}`}>{l}</button>
           ))}
         </div>
 
         {tab === "guardar" ? (
           <>
             <label className="block">
-              <span className="mb-1.5 block px-1 text-[13px] text-mute">Quanto entra por mês</span>
-              <div className="flex items-baseline gap-2 rounded-[18px] border border-sand bg-card px-4 py-3 focus-within:border-otan">
-                <span className="num text-[18px] text-faint">R$</span>
+              <span className="mb-1.5 block px-1 text-sm text-mute">Quanto entra por mês</span>
+              <div className="flex items-baseline gap-2 rounded-md border border-sand bg-card px-4 py-3 focus-within:border-otan">
+                <span className="num text-h3 text-faint">R$</span>
                 <input inputMode="numeric" value={income} aria-label="Renda mensal" placeholder="0"
                   onChange={(e) => { const n = Number(e.target.value.replace(/\D/g, "")); setIncome(n ? n.toLocaleString("pt-BR") : "") }}
-                  className="num w-full bg-transparent text-[24px] outline-none focus-visible:outline-none" />
+                  className="num w-full bg-transparent text-h2 outline-none focus-visible:outline-none" />
               </div>
             </label>
             <SaveEditor plan={{ ...plan, income: inc }} onChange={(p) => setPlan(p)} />
-            {inc > 0 && <p className="px-1 text-[13px] text-mute">Seu teto do mês passa a ser <b className="num text-ink">{brl(inc - saveAmount, false)}</b>: tudo o que entra, menos o que você guarda.</p>}
+            {inc > 0 && <p className="px-1 text-sm text-mute">Seu teto do mês passa a ser <b className="num text-ink">{brl(inc - saveAmount, false)}</b>: tudo o que entra, menos o que você guarda.</p>}
           </>
         ) : (
           <>
-            <p className="px-1 text-[14px] text-mute">Pra onde vão os <b className="num text-ink">{brl(saveAmount, false)}</b> que você guarda todo mês.</p>
+            <p className="px-1 text-body text-mute">Pra onde vão os <b className="num text-ink">{brl(saveAmount, false)}</b> que você guarda todo mês.</p>
             <GoalSplitEditor goals={goals} values={split} saveAmount={saveAmount} onChange={setSplit} />
           </>
         )}

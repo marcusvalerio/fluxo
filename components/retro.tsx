@@ -44,19 +44,18 @@ export function cicloFechado(snap: Snapshot): Ciclo | null {
 
 interface Slide { bg: string; dark?: boolean; tag: string; big: React.ReactNode; sub: string; fala: string; st: CofrinhoState }
 
-function slides(c: Ciclo, nome: string): Slide[] {
+function slides(c: Ciclo, _nome: string): Slide[] {
+  const ficou = c.entrou > 0 ? Math.round((c.sobrou / c.entrou) * 100) : 0
   const out: Slide[] = [
-    { bg: "linear-gradient(170deg,#003E64,#0A3350)", tag: `De um salário ao outro · ${fmt(c.from)} → ${fmt(c.to)}`, big: <>Seu ciclo,<br />sem filtro.</>, sub: `Eu vi tudo, ${nome}. Agora você também vai ver.`, fala: "Respira fundo. Vai ter dado que dói.", st: "normal" },
-    { bg: "#00182B", tag: "Entrou e saiu", big: brl(c.entrou, false), sub: `entraram. Saíram ${brl(c.saiu, false)}.`, fala: c.saiu < c.entrou ? "Saiu menos do que entrou. Isso tem nome: milagre." : "Saiu mais do que entrou. A gente precisa conversar.", st: c.saiu < c.entrou ? "feliz" : "apertado" },
+    { bg: "#003E64", tag: `De um salário ao outro · ${fmt(c.from)} → ${fmt(c.to)}`, big: <>Seu último<br />ciclo.</>, sub: "Um resumo do que entrou, do que saiu e de onde foi.", fala: "", st: "normal" },
+    { bg: "#00182B", tag: "Entrou e saiu", big: brl(c.entrou, false), sub: `entraram. Saíram ${brl(c.saiu, false)}.`, fala: "", st: c.saiu < c.entrou ? "feliz" : "apertado" },
   ]
-  if (c.rival) out.push({ bg: "linear-gradient(170deg,#C9302C,#5E1410)", tag: "Seu maior rival", big: <>{c.rival.nome}<br />{c.rival.vezes}x</>, sub: `${brl(c.rival.total, false)} no ciclo.`, fala: /ifood|delivery|rappi|lanche|pizza/i.test(c.rival.nome) ? "O motoboy vai te convidar pro casamento dele." : `${c.rival.nome} já te conhece pelo nome.`, st: "pensando" })
-  if (c.diaCaro) out.push({ bg: "#2B2140", tag: "Dia mais caro", big: <>{fmt(c.diaCaro.dia)}<br />{brl(c.diaCaro.total, false)}</>, sub: "Esse dia foi intenso.", fala: "O que aconteceu nesse dia? Não precisa responder. Eu já sei.", st: "conta" })
+  if (c.rival) out.push({ bg: "#002A45", tag: "Gasto mais frequente", big: <>{c.rival.nome}<br />{c.rival.vezes}x</>, sub: `${brl(c.rival.total, false)} no ciclo.`, fala: "", st: "pensando" })
+  if (c.diaCaro) out.push({ bg: "#003352", tag: "Dia com mais gastos", big: <>{fmt(c.diaCaro.dia)}<br />{brl(c.diaCaro.total, false)}</>, sub: "Vale lembrar o que foi: se era planejado, tudo certo.", fala: "", st: "conta" })
   out.push(c.sobrou > 0
-    ? { bg: "linear-gradient(170deg,#3E7A2A,#1B3A2E)", tag: "Sobrou", big: brl(c.sobrou, false), sub: "no fim do ciclo.", fala: "Seu eu do futuro mandou um abraço.", st: "guardou" }
-    : { bg: "linear-gradient(170deg,#0A3350,#6E1D08)", tag: "Faltou", big: brl(-c.sobrou, false), sub: "além do que entrou.", fala: "O mês sentou em mim. Esse ciclo a gente acerta.", st: "apertado" })
-  out.push({ bg: "#F4F3EE", dark: true, tag: "Nota do ciclo", big: <span style={{ color: "var(--c-accent)", fontSize: 140 }}>{c.nota}</span>, sub: c.nota.startsWith("A") ? "Gastou com consciência. Pode se gabar." : c.nota.startsWith("B") ? "Gastou com consciência. Quase sempre." : "Dá pra melhorar. E eu tô aqui pra isso.",
-    fala: c.nota === "A" ? "Nota A. Vou emoldurar." : c.nota.startsWith("B") ? "Dava pra ser A se não fosse aquele delivery." : "Sem julgamento. Tá, um pouquinho.", st: c.nota <= "B+" ? "feliz" : "normal" })
-  out.push({ bg: "linear-gradient(170deg,#003E64,#0A3350)", tag: "Novo ciclo começou", big: <>Bora repetir?</>, sub: "Eu fico de olho. Você fica longe do delivery.", fala: "Combinado?", st: "feliz" })
+    ? { bg: "#3E7A2A", tag: "Sobrou", big: brl(c.sobrou, false), sub: `${ficou}% do que entrou ficou com você.`, fala: "", st: "guardou" }
+    : { bg: "#00182B", tag: "Faltou", big: brl(-c.sobrou, false), sub: "além do que entrou. Acontece: o próximo ciclo começa agora, e o plano ajuda a ajustar.", fala: "", st: "apertado" })
+  out.push({ bg: "#003E64", tag: "Novo ciclo", big: <>Próximo<br />salário.</>, sub: "Antes de gastar, separe o que vai pras metas.", fala: "", st: "feliz" })
   return out
 }
 
@@ -93,14 +92,15 @@ export function Retro({ open, onClose, ciclo, nome }: { open: boolean; onClose: 
           <div className="relative flex flex-1 flex-col px-6 pb-[max(28px,env(safe-area-inset-bottom))] pt-12">
             <AnimatePresence mode="wait">
               <motion.div key={i} className="flex flex-1 flex-col gap-3" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35, ease: [0.2, 0.9, 0.3, 1] }}>
-                <p className="text-[12px] font-bold uppercase tracking-[0.14em] opacity-75">{s.tag}</p>
+                <p className="text-cap font-bold uppercase tracking-[0.14em] opacity-75">{s.tag}</p>
                 <h2 className="ttl text-[56px] font-extrabold leading-[0.95] tracking-[-0.05em]">{s.big}</h2>
-                <p className="text-[18px] leading-snug opacity-85">{s.sub}</p>
-                <div className="mt-auto flex items-end gap-3">
+                <p className="text-h3 leading-snug opacity-85">{s.sub}</p>
+                {s.fala && <div className="mt-auto flex items-end gap-3">
                   <span className="w-[74px] shrink-0"><Cofrinho state={s.st} swing label="" /></span>
-                  <p className="rounded-[22px] rounded-bl-[6px] bg-white px-4 py-3 text-[15px] font-medium leading-snug text-ink">{s.fala}</p>
-                </div>
-                {i === ss.length - 1 && <button onClick={onClose} className="mt-4 h-14 rounded-[28px] bg-white text-[16px] font-semibold text-ink">Bora</button>}
+                  <p className="rounded-lg rounded-bl-xs bg-white px-4 py-3 text-body font-medium leading-snug text-ink">{s.fala}</p>
+                </div>}
+                {!s.fala && <span className="mt-auto" />}
+                {i === ss.length - 1 && <button onClick={onClose} className="mt-4 h-14 rounded-full bg-white text-lg font-semibold text-ink">Fechar</button>}
               </motion.div>
             </AnimatePresence>
             <div className="absolute inset-x-0 bottom-28 top-0 flex">
@@ -123,11 +123,10 @@ export function RetroCard({ snap }: { snap: Snapshot }) {
   return (
     <>
       <motion.button initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 24, delay: 0.1 }}
-        onClick={() => setOpen(true)} className="relative w-full overflow-hidden rounded-[26px] bg-ink p-5 text-left text-cotton">
-        <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-otan">Ciclo fechado · {fmt(ciclo.from)} → {fmt(ciclo.to)}</span>
-        <span className="ttl mt-1.5 block max-w-[72%] text-[25px] font-extrabold leading-[1.05]">Caiu o salário. Bora ver o que o último fez?</span>
-        <span className="mt-1.5 block max-w-[70%] text-[13px] opacity-70">Nota {ciclo.nota}{ciclo.rival ? `, ${ciclo.rival.vezes}x ${ciclo.rival.nome}` : ""}. Toque pra ver.</span>
-        <span className="absolute -bottom-5 -right-3 w-[110px] rotate-[-12deg]"><Cofrinho state="feliz" label="" /></span>
+        onClick={() => setOpen(true)} className="relative w-full overflow-hidden rounded-lg bg-ink p-5 text-left text-cotton">
+        <span className="text-cap font-bold uppercase tracking-[0.12em] text-otan">Ciclo fechado · {fmt(ciclo.from)} → {fmt(ciclo.to)}</span>
+        <span className="ttl mt-1.5 block max-w-[72%] text-h2 font-extrabold leading-[1.05]">O salário caiu. Veja o resumo do último ciclo.</span>
+        <span className="mt-1.5 block max-w-[70%] text-sm opacity-70">{ciclo.sobrou >= 0 ? `Sobraram ${brl(ciclo.sobrou, false)}` : `Faltaram ${brl(-ciclo.sobrou, false)}`}. Toque pra ver.</span>
       </motion.button>
       <Retro open={open} onClose={() => setOpen(false)} ciclo={ciclo} nome={snap.space.name.split(" ")[0]} />
     </>

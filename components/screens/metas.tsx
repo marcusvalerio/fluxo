@@ -37,22 +37,22 @@ export function MetasScreen({ snap, embedded }: { snap: Snapshot; embedded?: boo
   return (
     <div className={embedded ? "" : "px-4 pt-[max(52px,env(safe-area-inset-top))]"}>
       {embedded ? (
-        <div className="mb-3 flex justify-end"><button onClick={() => setCreating(true)} className="flex h-8 items-center gap-1 text-[13px] font-semibold text-mute"><Plus size={14} /> Nova meta</button></div>
+        <div className="mb-3 flex justify-end"><button onClick={() => setCreating(true)} className="flex h-8 items-center gap-1 text-sm font-semibold text-mute"><Plus size={14} /> Nova meta</button></div>
       ) : <motion.header {...rise} transition={spring} className="flex items-end justify-between px-1 pb-6">
         <div>
-          <p className="text-[13px] text-mute">O que você está construindo</p>
-          <h1 className="ttl text-[30px] leading-tight">Metas</h1>
+          <p className="text-sm text-mute">O que você está construindo</p>
+          <h1 className="ttl text-h1 leading-tight">Metas</h1>
         </div>
         <button onClick={() => setCreating(true)} className="grid size-[46px] place-items-center rounded-full bg-card" aria-label="Nova meta"><Plus size={19} /></button>
       </motion.header>}
 
       <div className="flex flex-col gap-6">
-        <motion.section {...rise} transition={{ ...spring, delay: 0.05 }} className="flex items-end justify-between rounded-[24px] bg-ink p-5 text-cotton">
+        <motion.section {...rise} transition={{ ...spring, delay: 0.05 }} className="flex items-end justify-between rounded-lg bg-ink p-5 text-cotton">
           <div>
-            <p className="text-[13px] text-[var(--c-on-ink-2)]">Guardado no total</p>
-            <p className="num mt-1 text-[34px] leading-none">{brl(total, false)}</p>
+            <p className="text-sm text-[var(--c-on-ink-2)]">Guardado no total</p>
+            <p className="num mt-1 text-h1 leading-none">{brl(total, false)}</p>
           </div>
-          {target > 0 && <p className="text-right text-[13px] text-[var(--c-on-ink-2)]">de {brl(target, false)}<br /><span className="num text-otan">{Math.round((total / target) * 100)}%</span> do caminho</p>}
+          {target > 0 && <p className="text-right text-sm text-[var(--c-on-ink-2)]">de {brl(target, false)}<br /><span className="num text-otan">{Math.round((total / target) * 100)}%</span> do caminho</p>}
         </motion.section>
 
         {snap.goals.map((g, i) => {
@@ -61,16 +61,16 @@ export function MetasScreen({ snap, embedded }: { snap: Snapshot; embedded?: boo
           const filled = Math.round(pct * 40)
           return (
             <motion.button key={g.id} {...rise} transition={{ ...spring, delay: 0.1 + i * 0.06 }} whileTap={{ scale: 0.98 }}
-              onClick={() => setActive(g)} className="block w-full rounded-[24px] bg-card p-[18px] text-left">
+              onClick={() => setActive(g)} className="block w-full rounded-lg bg-card p-[18px] text-left">
               <span className="flex items-center gap-3">
                 <Piggy pct={pct} size={52} />
-                <span className="flex-1 text-[15px] font-semibold">{g.name}</span>
-                <span className="text-[12px] text-mute">{g.deadline ? labelDay(g.deadline) : "Sem prazo"}</span>
+                <span className="flex-1 text-body font-semibold">{g.name}</span>
+                <span className="text-cap text-mute">{g.deadline ? labelDay(g.deadline) : "Sem prazo"}</span>
               </span>
               <span className="mt-2 flex items-baseline gap-1.5">
-                <span className="num text-[26px]">{brl(g.saved, false)}</span>
-                <span className="text-[13px] text-mute">de {brl(g.target, false)}</span>
-                <span className={`num ml-auto text-[15px] ${color === "var(--c-accent)" ? "text-gravy" : ""}`}>{Math.round(pct * 100)}%</span>
+                <span className="num text-h2">{brl(g.saved, false)}</span>
+                <span className="text-sm text-mute">de {brl(g.target, false)}</span>
+                <span className={`num ml-auto text-body ${color === "var(--c-accent)" ? "text-gravy" : ""}`}>{Math.round(pct * 100)}%</span>
               </span>
               <span className="mt-3 flex h-3.5 gap-[3px]" aria-hidden>
                 {Array.from({ length: 40 }, (_, k) => (
@@ -78,13 +78,13 @@ export function MetasScreen({ snap, embedded }: { snap: Snapshot; embedded?: boo
                     className="flex-1 origin-bottom rounded-[3px]" style={{ background: k < filled ? color : "var(--c-cotton)" }} />
                 ))}
               </span>
-              <span className="mt-2.5 block text-[13px] text-smoke">{hint(g, snap.today)}</span>
+              <span className="mt-2.5 block text-sm text-smoke">{hint(g, snap.today)}</span>
             </motion.button>
           )
         })}
 
         {snap.goals.length === 0 && (
-          <button onClick={() => setCreating(true)} className="h-28 rounded-[24px] border-2 border-dashed border-sand-2 text-[15px] font-semibold text-smoke">Criar sua primeira meta</button>
+          <button onClick={() => setCreating(true)} className="h-28 rounded-lg border-2 border-dashed border-sand-2 text-body font-semibold text-smoke">Criar sua primeira meta</button>
         )}
       </div>
 
@@ -105,17 +105,17 @@ function ContributeSheet({ goal, onClose }: { goal: Goal | null; onClose: () => 
         <div className="space-y-4 px-1">
           <div className="flex gap-2">
             {[50, 100, 250, 500].map((q) => (
-              <button key={q} onClick={() => setV(String(q))} className="num h-11 flex-1 rounded-full bg-card text-[15px]">+{q}</button>
+              <button key={q} onClick={() => setV(String(q))} className="num h-11 flex-1 rounded-full bg-card text-body">+{q}</button>
             ))}
           </div>
           <label className="block"><Label>Valor</Label>
-            <input inputMode="decimal" value={v} onChange={(e) => setV(e.target.value)} placeholder="0,00" className={`${field} num text-[24px]`} />
+            <input inputMode="decimal" value={v} onChange={(e) => setV(e.target.value)} placeholder="0,00" className={`${field} num text-h2`} />
           </label>
           <div className="grid grid-cols-[1fr_auto] gap-2">
             <Primary disabled={pending || !n} onClick={() => act(1)}>Guardar</Primary>
-            <button disabled={pending || !n} onClick={() => act(-1)} className="h-14 rounded-[28px] bg-card px-6 text-[15px] font-semibold text-smoke disabled:opacity-30">Retirar</button>
+            <button disabled={pending || !n} onClick={() => act(-1)} className="h-14 rounded-full bg-card px-6 text-body font-semibold text-smoke disabled:opacity-30">Retirar</button>
           </div>
-          <button onClick={() => start(async () => { await deleteGoal(goal.id); onClose() })} className="flex h-11 w-full items-center justify-center gap-2 text-[13px] text-mute hover:text-gravy">
+          <button onClick={() => start(async () => { await deleteGoal(goal.id); onClose() })} className="flex h-11 w-full items-center justify-center gap-2 text-sm text-mute hover:text-gravy">
             <Trash2 size={13} /> Excluir meta
           </button>
         </div>

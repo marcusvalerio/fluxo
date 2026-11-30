@@ -50,8 +50,8 @@ export function RingStat({ pct, label }: { pct: number; label: string }) {
         })}
       </svg>
       <div className="relative flex flex-col text-center">
-        <b className="text-[24px] font-medium tracking-[-0.03em]"><CountUp value={Math.round(p * 100)} suffix="%" /></b>
-        <small className="text-[11px] text-[#B6D7EA]">{label}</small>
+        <b className="text-h2 font-medium tracking-[-0.03em]"><CountUp value={Math.round(p * 100)} suffix="%" /></b>
+        <small className="text-cap text-[#B6D7EA]">{label}</small>
       </div>
     </div>
   )
@@ -86,12 +86,12 @@ export function StripeBars({ items }: { items: { name: string; value: number; de
         const on = i === big
         return (
           <div key={c.name} className="flex h-full min-w-0 flex-col justify-end gap-1.5">
-            <span className={`num text-center text-[11px] ${on ? "font-semibold text-ink" : "text-faint"}`}>{Math.round((c.value / total) * 100)}%{c.delta != null && Math.abs(c.delta) >= 0.1 ? (c.delta > 0 ? " ↗" : " ↘") : ""}</span>
+            <span className={`num text-center text-cap ${on ? "font-semibold text-ink" : "text-faint"}`}>{Math.round((c.value / total) * 100)}%{c.delta != null && Math.abs(c.delta) >= 0.1 ? (c.delta > 0 ? " ↗" : " ↘") : ""}</span>
             <motion.i initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ ...spring, delay: 0.1 + i * 0.06 }} style={{ originY: 1, height: `${Math.max(14, (c.value / max) * 100)}%` }}
-              className={`relative block rounded-[12px] ${on ? "bg-[linear-gradient(180deg,var(--c-sky),var(--c-accent))]" : "bg-[repeating-linear-gradient(-45deg,rgb(var(--c-accent-rgb)/0.3)_0_1.5px,transparent_1.5px_6px)] bg-sand"}`}>
-              <b className={`num absolute left-1/2 top-1.5 -translate-x-1/2 whitespace-nowrap rounded-full px-1.5 py-px text-[10px] font-semibold shadow-sm ${on ? "bg-ink text-cotton" : "bg-card text-ink"}`}>{Math.round(c.value)}</b>
+              className={`relative block rounded-sm ${on ? "bg-[linear-gradient(180deg,var(--c-sky),var(--c-accent))]" : "bg-[repeating-linear-gradient(-45deg,rgb(var(--c-accent-rgb)/0.3)_0_1.5px,transparent_1.5px_6px)] bg-sand"}`}>
+              <b className={`num absolute left-1/2 top-1.5 -translate-x-1/2 whitespace-nowrap rounded-full px-1.5 py-px text-cap font-semibold shadow-sm ${on ? "bg-ink text-cotton" : "bg-card text-ink"}`}>{Math.round(c.value)}</b>
             </motion.i>
-            <small className={`truncate text-center text-[11px] ${on ? "font-semibold text-ink" : "text-faint"}`}>{c.name}</small>
+            <small className={`truncate text-center text-cap ${on ? "font-semibold text-ink" : "text-faint"}`}>{c.name}</small>
           </div>
         )
       })}

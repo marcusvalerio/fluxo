@@ -29,7 +29,7 @@ export function useRitmo(snap: Snapshot, a: Analysis) {
   }, [snap.txs, a])
 }
 
-const pill = "rounded-full px-2.5 py-1 text-[11.5px] font-semibold whitespace-nowrap"
+const pill = "rounded-full px-2.5 py-1 text-cap font-semibold whitespace-nowrap"
 
 export function RitmoCard({ snap, a }: { snap: Snapshot; a: Analysis }) {
   const r = useRitmo(snap, a)
@@ -43,13 +43,13 @@ export function RitmoCard({ snap, a }: { snap: Snapshot; a: Analysis }) {
   const over = r.budget > 0 && r.hitDay !== null
   const days = r.hitDay !== null ? Math.max(0, r.hitDay - a.dayOfMonth) : null
   return (
-    <section className="rounded-[26px] bg-card p-5">
-      <div className="flex items-baseline justify-between text-[14px] text-mute"><span>Ritmo do mês</span><span className="first-letter:uppercase">{new Date(a.ym + "-15T12:00:00Z").toLocaleDateString("pt-BR", { month: "long", timeZone: "UTC" })}</span></div>
+    <section className="rounded-lg bg-card p-5">
+      <div className="flex items-baseline justify-between text-body text-mute"><span>Ritmo do mês</span><span className="first-letter:uppercase">{new Date(a.ym + "-15T12:00:00Z").toLocaleDateString("pt-BR", { month: "long", timeZone: "UTC" })}</span></div>
       <div className="mt-2.5 flex items-center gap-2.5">
-        <span className="num text-[34px] leading-none">{brl(r.spent, false)}</span>
-        {r.budget > 0 && <span className={`${pill} ${over ? "bg-otan/12 text-gravy" : "bg-[#E6F7DA] text-[#3E7A2A]"}`}>{over ? "Acima do ritmo" : "No ritmo"}</span>}
+        <span className="num text-h1 leading-none">{brl(r.spent, false)}</span>
+        {r.budget > 0 && <span className={`${pill} ${over ? "bg-otan/12 text-gravy" : "bg-[#E6F7DA] text-pos"}`}>{over ? "Acima do ritmo" : "No ritmo"}</span>}
       </div>
-      <p className="mt-2 text-[13.5px] leading-snug text-mute">
+      <p className="mt-2 text-sm leading-snug text-mute">
         {r.budget <= 0 ? "Defina um teto pra ver quando o mês aperta." : over ? (r.spent >= r.budget ? `Você passou do teto no dia ${r.hitDay}.` : `Nesse ritmo, você chega no teto no dia ${r.hitDay}.`) : `Nesse ritmo, o mês fecha em ${brl(r.projected, false)} e sobra uns ${brl(r.budget - r.projected, false)}.`}
       </p>
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 block h-auto w-full overflow-visible" role="img" aria-label="Gasto acumulado do mês e projeção">
@@ -72,7 +72,7 @@ export function RitmoCard({ snap, a }: { snap: Snapshot; a: Analysis }) {
       </svg>
       <div className="mt-4 grid grid-cols-3 gap-2">
         {[["Média/dia", brl(r.avg, false)], ["Ainda cabe", brl(Math.max(0, a.free), false)], ["Teto em", days === null ? "não chega" : days === 0 ? "hoje" : `${days} ${days === 1 ? "dia" : "dias"}`]].map(([k, v]) => (
-          <div key={k} className="rounded-[14px] bg-paper px-3 py-2.5 text-[12px] text-mute">{k}<b className="num mt-0.5 block text-[15px] text-ink">{v}</b></div>
+          <div key={k} className="rounded-sm bg-paper px-3 py-2.5 text-cap text-mute">{k}<b className="num mt-0.5 block text-body text-ink">{v}</b></div>
         ))}
       </div>
     </section>
@@ -88,15 +88,15 @@ export function GastosDiaCard({ snap, a }: { snap: Snapshot; a: Analysis }) {
   const delta = r.prev7 > 0 ? Math.round(((r.last7 - r.prev7) / r.prev7) * 100) : null
   const peakDate = new Date(`${a.ym}-${String(r.peak + 1).padStart(2, "0")}T12:00:00Z`).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", timeZone: "UTC" })
   return (
-    <section className="rounded-[26px] bg-card p-5">
-      <div className="flex items-baseline justify-between text-[14px] text-mute"><span>Gastos por dia</span><span>últimos 7 dias</span></div>
+    <section className="rounded-lg bg-card p-5">
+      <div className="flex items-baseline justify-between text-body text-mute"><span>Gastos por dia</span><span>últimos 7 dias</span></div>
       <div className="mt-2.5 flex items-center gap-2.5">
-        <span className="num text-[34px] leading-none">{brl(r.last7, false)}</span>
-        {delta !== null && <span className={`${pill} ${delta <= 0 ? "bg-[#E6F7DA] text-[#3E7A2A]" : "bg-otan/12 text-gravy"}`}>{delta > 0 ? "+" : "−"}{Math.abs(delta)}%</span>}
+        <span className="num text-h1 leading-none">{brl(r.last7, false)}</span>
+        {delta !== null && <span className={`${pill} ${delta <= 0 ? "bg-[#E6F7DA] text-pos" : "bg-otan/12 text-gravy"}`}>{delta > 0 ? "+" : "−"}{Math.abs(delta)}%</span>}
       </div>
-      <p className="mt-2 text-[13.5px] text-mute">média de R$ {int(r.last7 / 7)} por dia</p>
+      <p className="mt-2 text-sm text-mute">média de R$ {int(r.last7 / 7)} por dia</p>
       <div className="mt-4 grid grid-cols-7 gap-[5px]">
-        {["D", "S", "T", "Q", "Q", "S", "S"].map((d, i) => <span key={i} className="pb-1 text-center text-[10.5px] text-faint">{d}</span>)}
+        {["D", "S", "T", "Q", "Q", "S", "S"].map((d, i) => <span key={i} className="pb-1 text-center text-cap text-faint">{d}</span>)}
         {Array.from({ length: first }, (_, i) => <span key={`e${i}`} />)}
         {r.byDay.map((v, i) => {
           const future = i + 1 > a.dayOfMonth
@@ -104,11 +104,11 @@ export function GastosDiaCard({ snap, a }: { snap: Snapshot; a: Analysis }) {
           return (
             <motion.span key={i} title={`Dia ${i + 1}: ${brl(v, false)}`} aria-label={`Dia ${i + 1}: ${brl(v, false)}`}
               initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 + i * 0.012 }}
-              className="aspect-[1.45] rounded-[7px]" style={future ? { boxShadow: "inset 0 0 0 1.5px var(--c-paper)" } : { background: SCALE[lvl] }} />
+              className="aspect-[1.45] rounded-xs" style={future ? { boxShadow: "inset 0 0 0 1.5px var(--c-paper)" } : { background: SCALE[lvl] }} />
           )
         })}
       </div>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px] text-mute">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-cap text-mute">
         <span className="first-letter:uppercase">Mais caro: {peakDate}</span>
         <span className="flex items-center gap-1">Menos {SCALE.map((c) => <i key={c} className="size-[11px] rounded-[3px]" style={{ background: c }} />)} Mais</span>
       </div>

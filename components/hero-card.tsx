@@ -53,10 +53,10 @@ export function HeroCard({ snap, a, score }: { snap: Snapshot; a: Analysis; scor
   const SEG = 17
   const fill = a.budget > 0 ? Math.max(0, Math.min(1, a.free / a.budget)) : 0
   const hidden = privacy.on
-  const dots = <span className="text-[34px] tracking-[0.04em]">•••••</span>
+  const dots = <span className="text-h1 tracking-[0.04em]">•••••</span>
 
   return (
-    <section className="relative isolate overflow-hidden rounded-[24px] px-5 pb-4 pt-4 text-white shadow-[0_16px_40px_-20px_rgb(0_24_43/0.5)]" style={{ background: `radial-gradient(120% 90% at 85% 0%, rgb(118 183 218 / 0.22), transparent 60%), ${bg}`, transition: "background 600ms" }}>
+    <section className="relative isolate overflow-hidden rounded-lg px-5 pb-4 pt-4 text-white shadow-[0_16px_40px_-20px_rgb(0_24_43/0.5)]" style={{ background: `radial-gradient(120% 90% at 85% 0%, rgb(118 183 218 / 0.22), transparent 60%), ${bg}`, transition: "background 600ms" }}>
       {/* revelação líquida: uma lente de vidro nasce do olho e atravessa o card */}
       <AnimatePresence>
         {wave > 0 && (
@@ -73,9 +73,9 @@ export function HeroCard({ snap, a, score }: { snap: Snapshot; a: Analysis; scor
       </AnimatePresence>
 
       <div className="relative flex items-center justify-between">
-        <p className="text-[14px] font-medium text-white/85">{tight ? "Passou do teto" : `Livre até dia ${a.dim}`}</p>
+        <p className="text-body font-medium text-white/85">{tight ? "Passou do teto" : `Livre até dia ${a.dim}`}</p>
         <div className="flex items-center gap-2">
-          <span className="ttl text-[13px] text-white/75">{a.daysLeft} {a.daysLeft === 1 ? "dia" : "dias"}</span>
+          <span className="ttl text-sm text-white/75">{a.daysLeft} {a.daysLeft === 1 ? "dia" : "dias"}</span>
           <motion.button whileTap={{ scale: 0.85 }} onClick={() => { privacy.toggle(); setWave(Date.now()) }}
             aria-label={hidden ? "Mostrar valores" : "Esconder valores"} aria-pressed={hidden}
             className="grid size-9 place-items-center rounded-full bg-white/18 shadow-[inset_0_1px_1px_rgb(255_255_255/0.3)] backdrop-blur">
@@ -103,22 +103,22 @@ export function HeroCard({ snap, a, score }: { snap: Snapshot; a: Analysis; scor
           <motion.div key={hidden ? "h" : sd ? `d${sd.day}` : "v"}
             initial={{ opacity: 0, y: 6, filter: "blur(10px)", scale: 0.98 }} animate={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
             exit={{ opacity: 0, filter: "blur(10px)" }} transition={{ duration: 0.35, ease: [0.2, 0.9, 0.2, 1] }} className="absolute inset-x-0 bottom-0 text-center">
-            <p className="num text-[46px] leading-none" style={{ fontFeatureSettings: '"tnum" 1' }}>
-              <span className="mr-1 text-[20px] text-white/70">{!sd && a.free < 0 ? "−R$" : "R$"}</span>
+            <p className="num text-display leading-none" style={{ fontFeatureSettings: '"tnum" 1' }}>
+              <span className="mr-1 text-h3 text-white/70">{!sd && a.free < 0 ? "−R$" : "R$"}</span>
               {hidden ? dots : sd ? int(sd.total) : <Ticker value={Math.abs(Math.floor(a.free))} format={(n) => Math.round(n).toLocaleString("pt-BR")} />}
-              {!hidden && !sd && <span className="text-[20px] text-white/70">,{String(Math.round((Math.abs(a.free) % 1) * 100)).padStart(2, "0")}</span>}
+              {!hidden && !sd && <span className="text-h3 text-white/70">,{String(Math.round((Math.abs(a.free) % 1) * 100)).padStart(2, "0")}</span>}
             </p>
           </motion.div>
         </AnimatePresence>
   
         </div>
-      <p className="relative mx-auto mt-3 max-w-[30ch] text-balance text-center text-[13.5px] leading-snug text-white/85">
+      <p className="relative mx-auto mt-3 max-w-[30ch] text-balance text-center text-sm leading-snug text-white/85">
         {sd ? (sd.future ? <>Dia {sd.day} · ainda não chegou</> : <>Gasto no dia {sd.day}{a.dailyCap > 0 && <> · teto <span className="ttl">R$ {hidden ? "•••" : int(a.dailyCap)}</span></>}</>) :
           a.budget <= 0 ? "Toque na sua inicial e monte seu plano pra ver quanto cabe." :
           tight ? <>Você está <span className="ttl">{hidden ? "R$ •••" : brl(-a.free, false)}</span> acima do teto.</> :
           <>Dá uns <span className="ttl">R$ {hidden ? "•••" : int(a.perDay)}</span> por dia sem apertar.</>}
       </p>
-      <div className="ttl relative mt-2.5 flex justify-between text-[11px] text-white/65">
+      <div className="ttl relative mt-2.5 flex justify-between text-cap text-white/65">
         <span>R$ 0</span><span>{a.budget > 0 ? `teto ${brl(a.budget, false)}` : "sem teto"}</span>
       </div>
     </section>

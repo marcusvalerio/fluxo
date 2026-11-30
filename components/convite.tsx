@@ -16,14 +16,14 @@ export function Convite({ open, onClose, nome }: { open: boolean; onClose: () =>
       <div className="flex flex-col gap-4 px-1">
         <div className="flex items-end gap-3">
           <span className="w-16 shrink-0"><Cofrinho state="feliz" label="" /></span>
-          <p className="mb-2 rounded-[18px] rounded-bl-[6px] bg-card px-4 py-3 text-[14px] leading-snug">Deixa que eu me apresento. Escrevi isso aqui, é só mandar.</p>
+          <p className="mb-2 rounded-md rounded-bl-xs bg-card px-4 py-3 text-body leading-snug">Deixa que eu me apresento. Escrevi isso aqui, é só mandar.</p>
         </div>
-        <p className="select-text whitespace-pre-wrap rounded-[22px] bg-card p-4 text-[14px] leading-relaxed text-smoke">{msg}</p>
+        <p className="select-text whitespace-pre-wrap rounded-lg bg-card p-4 text-body leading-relaxed text-smoke">{msg}</p>
         <div className="grid grid-cols-2 gap-3">
-          <button onClick={copiar} className="flex h-14 items-center justify-center gap-2 rounded-[28px] bg-card font-semibold">{st === "Copiado" ? <Check size={17} /> : <Copy size={17} />} {st === "Copiado" ? "Copiado" : "Copiar"}</button>
-          <button onClick={async () => { const r = await compartilhar(msg); if (r === "copied") setSt("Copiado") }} className="flex h-14 items-center justify-center gap-2 rounded-[28px] bg-ink font-semibold text-cotton"><Share size={17} /> Enviar</button>
+          <button onClick={copiar} className="flex h-14 items-center justify-center gap-2 rounded-full bg-card font-semibold">{st === "Copiado" ? <Check size={17} /> : <Copy size={17} />} {st === "Copiado" ? "Copiado" : "Copiar"}</button>
+          <button onClick={async () => { const r = await compartilhar(msg); if (r === "copied") setSt("Copiado") }} className="flex h-14 items-center justify-center gap-2 rounded-full bg-ink font-semibold text-cotton"><Share size={17} /> Enviar</button>
         </div>
-        {st && st !== "Copiado" && <p className="text-center text-[13px] text-mute">{st}</p>}
+        {st && st !== "Copiado" && <p className="text-center text-sm text-mute">{st}</p>}
       </div>
     </Sheet>
   )

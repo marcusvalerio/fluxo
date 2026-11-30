@@ -56,12 +56,12 @@ export function AdminPanel({ data }: { data: AdminData }) {
         <div className="flex items-center gap-3">
           <a href="/" className="lg grid size-11 place-items-center rounded-full" aria-label="Voltar ao app"><ArrowLeft size={18} /></a>
           <div>
-            <p className="text-[13px] text-mute">fluxo · admin</p>
-            <h1 className="ttl text-[30px] leading-tight">Movimentação</h1>
+            <p className="text-sm text-mute">fluxo · admin</p>
+            <h1 className="ttl text-h1 leading-tight">Movimentação</h1>
           </div>
         </div>
         <div className="flex gap-2">
-          <motion.button whileTap={{ scale: 0.96 }} onClick={() => setCreating(true)} className="flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-semibold text-cotton">
+          <motion.button whileTap={{ scale: 0.96 }} onClick={() => setCreating(true)} className="flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-body font-semibold text-cotton">
             <Plus size={16} /> Nova conta
           </motion.button>
           <button onClick={() => start(() => logout())} className="lg grid size-11 place-items-center rounded-full" aria-label="Sair"><LogOut size={17} /></button>
@@ -75,18 +75,18 @@ export function AdminPanel({ data }: { data: AdminData }) {
           ["Saiu no mês", brl(data.totals.gastoMes, false), "somando todas as contas"],
           ["Entrou no mês", brl(data.totals.entradaMes, false), "somando todas as contas"],
         ].map(([t, v, s], i) => (
-          <motion.section key={t} {...rise} transition={{ ...spring, delay: 0.04 * i }} className="rounded-[26px] bg-card p-5">
-            <p className="text-[13px] text-mute">{t}</p>
-            <p className="num mt-1 text-[28px] leading-tight">{v}</p>
-            <p className="mt-1 text-[12px] text-mute">{s}</p>
+          <motion.section key={t} {...rise} transition={{ ...spring, delay: 0.04 * i }} className="rounded-lg bg-card p-5">
+            <p className="text-sm text-mute">{t}</p>
+            <p className="num mt-1 text-h1 leading-tight">{v}</p>
+            <p className="mt-1 text-cap text-mute">{s}</p>
           </motion.section>
         ))}
       </div>
 
-      <motion.section {...rise} transition={{ ...spring, delay: 0.15 }} className="mt-3 rounded-[26px] bg-card p-5">
+      <motion.section {...rise} transition={{ ...spring, delay: 0.15 }} className="mt-3 rounded-lg bg-card p-5">
         <div className="flex items-baseline justify-between">
-          <p className="text-[14px] font-semibold">Lançamentos por dia</p>
-          <p className="text-[12px] text-mute">últimos 30 dias</p>
+          <p className="text-body font-semibold">Lançamentos por dia</p>
+          <p className="text-cap text-mute">últimos 30 dias</p>
         </div>
         <div className="mt-4 flex h-28 items-end gap-[3px]">
           {data.daily.map((d, i) => (
@@ -99,24 +99,24 @@ export function AdminPanel({ data }: { data: AdminData }) {
       </motion.section>
 
       <div className="mt-3 grid gap-3 lg:grid-cols-[1.4fr_1fr]">
-        <motion.section {...rise} transition={{ ...spring, delay: 0.2 }} className="rounded-[26px] bg-card p-2">
-          <p className="px-3 pb-1 pt-3 text-[14px] font-semibold">Contas</p>
+        <motion.section {...rise} transition={{ ...spring, delay: 0.2 }} className="rounded-lg bg-card p-2">
+          <p className="px-3 pb-1 pt-3 text-body font-semibold">Contas</p>
           <ul>
             {data.users.map((u) => (
-              <li key={u.id} className={`flex flex-wrap items-center gap-3 rounded-[20px] px-3 py-3 hover:bg-cotton/50 ${u.active ? "" : "opacity-50"}`}>
-                <span className="ttl grid size-10 shrink-0 place-items-center rounded-full bg-cotton text-[14px] text-smoke">{u.name[0]?.toUpperCase()}</span>
+              <li key={u.id} className={`flex flex-wrap items-center gap-3 rounded-lg px-3 py-3 hover:bg-cotton/50 ${u.active ? "" : "opacity-50"}`}>
+                <span className="ttl grid size-10 shrink-0 place-items-center rounded-full bg-cotton text-body text-smoke">{u.name[0]?.toUpperCase()}</span>
                 <div className="min-w-0 flex-1">
-                  <p className="flex items-center gap-2 truncate text-[15px]">
+                  <p className="flex items-center gap-2 truncate text-body">
                     {u.name}
-                    {u.role === "admin" && <span className="rounded-full bg-ink px-2 py-0.5 text-[10px] font-semibold text-cotton">admin</span>}
-                    {u.pending && <span className="rounded-full bg-cotton px-2 py-0.5 text-[10px] font-semibold text-gravy">senha temporária</span>}
-                    {!u.active && <span className="rounded-full bg-cotton px-2 py-0.5 text-[10px] font-semibold text-mute">desativada</span>}
+                    {u.role === "admin" && <span className="rounded-full bg-ink px-2 py-0.5 text-cap font-semibold text-cotton">admin</span>}
+                    {u.pending && <span className="rounded-full bg-cotton px-2 py-0.5 text-cap font-semibold text-gravy">senha temporária</span>}
+                    {!u.active && <span className="rounded-full bg-cotton px-2 py-0.5 text-cap font-semibold text-mute">desativada</span>}
                   </p>
-                  <p className="truncate text-[12px] text-mute">{u.email} · entrou {rel(u.lastLogin)} · lançou {rel(u.lastTx)}</p>
+                  <p className="truncate text-cap text-mute">{u.email} · entrou {rel(u.lastLogin)} · lançou {rel(u.lastTx)}</p>
                 </div>
                 <div className="text-right">
-                  <p className="num text-[15px]">{brl(u.gasto, false)}</p>
-                  <p className="text-[11px] text-mute">{u.lancamentos} lanç. em 30 dias</p>
+                  <p className="num text-body">{brl(u.gasto, false)}</p>
+                  <p className="text-cap text-mute">{u.lancamentos} lanç. em 30 dias</p>
                 </div>
                 <div className="flex gap-1">
                   <button disabled={pending} onClick={() => reset(u)} className="grid size-9 place-items-center rounded-full text-smoke hover:bg-cotton" aria-label={`Nova senha para ${u.name}`} title="Gerar nova senha"><KeyRound size={16} /></button>
@@ -130,18 +130,18 @@ export function AdminPanel({ data }: { data: AdminData }) {
           </ul>
         </motion.section>
 
-        <motion.section {...rise} transition={{ ...spring, delay: 0.25 }} className="rounded-[26px] bg-card p-2">
-          <p className="px-3 pb-1 pt-3 text-[14px] font-semibold">Últimos lançamentos</p>
-          {data.feed.length === 0 && <p className="px-3 py-4 text-[14px] text-mute">Nada por aqui ainda.</p>}
+        <motion.section {...rise} transition={{ ...spring, delay: 0.25 }} className="rounded-lg bg-card p-2">
+          <p className="px-3 pb-1 pt-3 text-body font-semibold">Últimos lançamentos</p>
+          {data.feed.length === 0 && <p className="px-3 py-4 text-body text-mute">Nada por aqui ainda.</p>}
           <ul className="max-h-[560px] overflow-y-auto">
             {data.feed.map((t) => (
               <li key={t.id} className="flex items-center gap-3 px-3 py-2.5">
                 <span className={`size-2 shrink-0 rounded-full ${t.kind === "income" ? "bg-gravy" : "bg-ink"}`} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[14px]"><span className="font-semibold">{t.user}</span> · {t.description}</p>
-                  <p className="text-[11px] text-mute">{t.category} · {rel(t.createdAt)}</p>
+                  <p className="truncate text-body"><span className="font-semibold">{t.user}</span> · {t.description}</p>
+                  <p className="text-cap text-mute">{t.category} · {rel(t.createdAt)}</p>
                 </div>
-                <span className={`num text-[14px] ${t.kind === "income" ? "text-gravy" : ""}`}>{t.kind === "income" ? "+" : "−"}{brl(t.amount, false)}</span>
+                <span className={`num text-body ${t.kind === "income" ? "text-gravy" : ""}`}>{t.kind === "income" ? "+" : "−"}{brl(t.amount, false)}</span>
               </li>
             ))}
           </ul>
@@ -175,12 +175,12 @@ function NewUserSheet({ open, onClose, onCreated }: { open: boolean; onClose: ()
         <label className="block"><Label>E-mail</Label><input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="ana@email.com" className={field} /></label>
         <div className="flex gap-2 pt-1">
           {(["user", "admin"] as const).map((r) => (
-            <button type="button" key={r} onClick={() => setRole(r)} className={`h-10 flex-1 rounded-full text-[13px] font-semibold ${role === r ? "bg-ink text-cotton" : "bg-card text-smoke"}`}>
+            <button type="button" key={r} onClick={() => setRole(r)} className={`h-10 flex-1 rounded-full text-sm font-semibold ${role === r ? "bg-ink text-cotton" : "bg-card text-smoke"}`}>
               {r === "user" ? "Usuário" : "Admin"}
             </button>
           ))}
         </div>
-        {error && <p className="px-1 text-[13px] text-gravy">{error}</p>}
+        {error && <p className="px-1 text-sm text-gravy">{error}</p>}
         <div className="pt-2"><Primary type="submit" disabled={pending}>{pending ? "Criando…" : "Criar e gerar senha"}</Primary></div>
       </form>
     </Sheet>
@@ -194,16 +194,16 @@ function SecretSheet({ secret, onClose }: { secret: { name: string; email: strin
     <Sheet open={!!secret} onClose={() => { setCopied(false); onClose() }} title="Acesso criado">
       {secret && (
         <div className="space-y-4 px-1">
-          <p className="text-[14px] text-smoke">Envie para <b>{secret.name}</b>. Esta senha <b>só aparece agora</b>; no primeiro acesso a pessoa cria a própria.</p>
-          <div className="rounded-[20px] bg-card p-4">
-            <p className="text-[12px] text-mute">{secret.email}</p>
-            <p className="num mt-1 select-all text-[26px] tracking-wide">{secret.password}</p>
+          <p className="text-body text-smoke">Envie para <b>{secret.name}</b>. Esta senha <b>só aparece agora</b>; no primeiro acesso a pessoa cria a própria.</p>
+          <div className="rounded-lg bg-card p-4">
+            <p className="text-cap text-mute">{secret.email}</p>
+            <p className="num mt-1 select-all text-h2 tracking-wide">{secret.password}</p>
           </div>
-          <p className="max-h-[38vh] select-text overflow-y-auto whitespace-pre-wrap rounded-[20px] bg-card p-4 text-[13.5px] leading-relaxed text-smoke">{msg}</p>
+          <p className="max-h-[38vh] select-text overflow-y-auto whitespace-pre-wrap rounded-lg bg-card p-4 text-sm leading-relaxed text-smoke">{msg}</p>
           <Primary onClick={async () => { const r = await compartilhar(msg); if (r === "copied") setCopied(true) }}>
-            <span className="inline-flex items-center gap-2"><Send size={16} /> Enviar mensagem do Fluximetro</span>
+            <span className="inline-flex items-center gap-2"><Send size={16} /> Enviar aviso</span>
           </Primary>
-          <button onClick={async () => { try { await navigator.clipboard.writeText(msg); setCopied(true) } catch {} }} className="h-12 w-full rounded-[24px] bg-card text-[14px] font-semibold">
+          <button onClick={async () => { try { await navigator.clipboard.writeText(msg); setCopied(true) } catch {} }} className="h-12 w-full rounded-lg bg-card text-body font-semibold">
             <span className="inline-flex items-center gap-2">{copied ? <><Check size={16} /> Copiado</> : <><Copy size={16} /> Copiar</>}</span>
           </button>
         </div>

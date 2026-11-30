@@ -26,12 +26,12 @@ export function SplitBar({ parts, onChange, height = 64 }: { parts: Part[]; onCh
   }
   let acc = 0
   return (
-    <div ref={box} className="relative flex touch-none select-none overflow-hidden rounded-[18px]" style={{ height }}>
+    <div ref={box} className="relative flex touch-none select-none overflow-hidden rounded-md" style={{ height }}>
       {parts.map((p) => (
         <motion.div key={p.key} layout transition={{ type: "spring", stiffness: 500, damping: 40 }}
           className="flex min-w-0 items-center justify-center gap-1.5 overflow-hidden whitespace-nowrap text-white" style={{ flexGrow: p.value, flexBasis: 0, background: p.color }}>
           {p.icon && p.value >= 20 && <p.icon size={16} className="opacity-85" />}
-          <span className="num text-[17px]">{p.value}%</span>
+          <span className="num text-lg">{p.value}%</span>
         </motion.div>
       ))}
       {parts.slice(0, -1).map((p, i) => {
@@ -81,24 +81,24 @@ export function SaveEditor({ plan, onChange }: { plan: Plan; onChange: (p: Plan)
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <div className="relative mb-2 h-7 text-[12.5px] text-mute">
+        <div className="relative mb-2 h-7 text-sm text-mute">
           <span className="absolute bottom-0 flex -translate-x-1/2 flex-col items-center gap-1 whitespace-nowrap" style={{ left: "80%" }}>
             Recomendado<span className="h-2 w-[1.5px] bg-otan" />
           </span>
         </div>
         <SplitBar parts={parts} onChange={([fixed, variable, save]) => onChange({ ...plan, fixed, variable, save })} />
-        <p className="mt-3 text-center text-[13px] text-mute">Arraste as divisórias para ajustar</p>
+        <p className="mt-3 text-center text-sm text-mute">Arraste as divisórias para ajustar</p>
       </div>
-      <div className="rounded-[24px] bg-card px-5">
+      <div className="rounded-lg bg-card px-5">
         {[parts[2], parts[0], parts[1]].map((p) => (
-          <div key={p.key} className="flex items-center gap-3 border-b border-cotton py-3.5 text-[15px] last:border-0">
+          <div key={p.key} className="flex items-center gap-3 border-b border-cotton py-3.5 text-body last:border-0">
             <span className="size-3 rounded-[4px]" style={{ background: p.color }} />
-            <span className="flex-1">{p.label} <span className="text-[14px] text-faint">({p.value}%)</span></span>
-            <span className="num text-[16px]">{money(p.value)}</span>
+            <span className="flex-1">{p.label} <span className="text-body text-faint">({p.value}%)</span></span>
+            <span className="num text-lg">{money(p.value)}</span>
           </div>
         ))}
       </div>
-      <div className="flex items-center gap-3 rounded-[20px] bg-card py-3 pl-2.5 pr-4 text-[13.5px] leading-snug text-smoke">
+      <div className="flex items-center gap-3 rounded-lg bg-card py-3 pl-2.5 pr-4 text-sm leading-snug text-smoke">
         <span className="w-11 shrink-0"><Cofrinho state={plan.save >= 25 ? "feliz" : "normal"} label="" /></span>
         <span>{fala}</span>
       </div>
@@ -130,13 +130,13 @@ export function goalSplitOf(plan: Plan | null, goals: Goal[]): number[] {
 
 /** Pra onde vai o que você guarda: divide entre as metas abertas. */
 export function GoalSplitEditor({ goals, values, saveAmount, onChange }: { goals: Goal[]; values: number[]; saveAmount: number; onChange: (v: number[]) => void }) {
-  if (goals.length === 0) return <p className="rounded-[20px] bg-card p-5 text-[14px] text-mute">Crie uma meta na Carteira e depois volte aqui pra dividir o que você guarda.</p>
+  if (goals.length === 0) return <p className="rounded-lg bg-card p-5 text-body text-mute">Crie uma meta na Carteira e depois volte aqui pra dividir o que você guarda.</p>
   const parts: Part[] = goals.map((g, i) => ({ key: String(g.id), label: g.name, value: values[i], color: GOAL_COLORS[i % GOAL_COLORS.length] }))
   return (
     <div className="flex flex-col gap-4">
       {goals.length > 1 && <SplitBar parts={parts} onChange={onChange} />}
-      {goals.length > 1 && <button onClick={() => onChange(recommendedGoalSplit(goals))} className="self-start text-[14px] font-semibold text-otan underline underline-offset-4">Usar divisão recomendada</button>}
-      <div className="rounded-[24px] bg-card px-4">
+      {goals.length > 1 && <button onClick={() => onChange(recommendedGoalSplit(goals))} className="self-start text-body font-semibold text-otan underline underline-offset-4">Usar divisão recomendada</button>}
+      <div className="rounded-lg bg-card px-4">
         {goals.map((g, i) => {
           const Icon = goalIcon(g)
           const per = (saveAmount * values[i]) / 100
@@ -144,10 +144,10 @@ export function GoalSplitEditor({ goals, values, saveAmount, onChange }: { goals
           const months = per > 0 ? Math.ceil(left / per) : null
           return (
             <div key={g.id} className="flex items-center gap-3 border-b border-cotton py-3.5 last:border-0">
-              <span className="grid size-11 shrink-0 place-items-center rounded-[14px] text-white" style={{ background: parts[i].color }}><Icon size={19} /></span>
-              <span className="min-w-0 flex-1"><span className="block truncate text-[15px]">{g.name}</span>
-                <span className="block text-[12.5px] text-mute">{months === null ? "sem previsão" : months <= 1 ? "termina no próximo mês" : `termina em ${months} meses`}</span></span>
-              <span className="text-right"><span className="num block text-[16px]">{brl(per, false)}</span><span className="block text-[12.5px] text-faint">{values[i]}%</span></span>
+              <span className="grid size-11 shrink-0 place-items-center rounded-sm text-white" style={{ background: parts[i].color }}><Icon size={19} /></span>
+              <span className="min-w-0 flex-1"><span className="block truncate text-body">{g.name}</span>
+                <span className="block text-sm text-mute">{months === null ? "sem previsão" : months <= 1 ? "termina no próximo mês" : `termina em ${months} meses`}</span></span>
+              <span className="text-right"><span className="num block text-lg">{brl(per, false)}</span><span className="block text-sm text-faint">{values[i]}%</span></span>
             </div>
           )
         })}

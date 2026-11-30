@@ -41,20 +41,20 @@ export function Login() {
         <motion.div initial={{ opacity: 0, y: 20, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ ...spring, delay: 0.08 }}
           className="mt-auto pb-6">
           <h1 className="ttl text-[clamp(30px,8.2vw,42px)] leading-[1.02]">Quanto ainda cabe<br />no seu mês,<br /><span className="text-[#D6E6F0]">todo dia.</span></h1>
-          <p className="mt-3 text-[15px] text-[#F8FAFB]/70">Bom te ver de novo. Entre com o e-mail e a senha que você recebeu.</p>
+          <p className="mt-3 text-body text-[#F8FAFB]/70">Bom te ver de novo. Entre com o e-mail e a senha que você recebeu.</p>
         </motion.div>
 
         <motion.form onSubmit={submit} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.16 }}
-          className="space-y-2.5 rounded-[30px] border border-white/15 bg-white/[0.08] p-3.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_30px_60px_-30px_#000] backdrop-blur-[22px]">
+          className="space-y-2.5 rounded-xl border border-white/15 bg-white/[0.08] p-3.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_30px_60px_-30px_#000] backdrop-blur-[22px]">
           <label className="block">
             <span className="sr-only">E-mail</span>
             <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="seu@email.com"
-              className="h-13 w-full rounded-[16px] border border-white/12 bg-white/[0.06] px-4 py-3.5 text-[16px] text-[#F8FAFB] outline-none transition placeholder:text-[#F8FAFB]/45 focus:border-[#76B7DA]" />
+              className="h-13 w-full rounded-md border border-white/12 bg-white/[0.06] px-4 py-3.5 text-lg text-[#F8FAFB] outline-none transition placeholder:text-[#F8FAFB]/45 focus:border-[#76B7DA]" />
           </label>
           <label className="relative block">
             <span className="sr-only">Senha</span>
             <input type={show ? "text" : "password"} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Senha"
-              className="w-full rounded-[16px] border border-white/12 bg-white/[0.06] py-3.5 pl-4 pr-14 text-[16px] text-[#F8FAFB] outline-none transition placeholder:text-[#F8FAFB]/45 focus:border-[#76B7DA]" />
+              className="w-full rounded-md border border-white/12 bg-white/[0.06] py-3.5 pl-4 pr-14 text-lg text-[#F8FAFB] outline-none transition placeholder:text-[#F8FAFB]/45 focus:border-[#76B7DA]" />
             <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? "Esconder senha" : "Mostrar senha"}
               className="absolute right-1.5 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-[#B6D7EA]">
               {show ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -62,7 +62,7 @@ export function Login() {
           </label>
           <AnimatePresence>
             {error && (
-              <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} role="alert" className="px-2 text-[14px] text-[#FFC9B8]">{error}</motion.p>
+              <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} role="alert" className="px-2 text-body text-[#FFC9B8]">{error}</motion.p>
             )}
           </AnimatePresence>
           <motion.button whileTap={{ scale: 0.97 }} disabled={pending}
@@ -70,7 +70,7 @@ export function Login() {
             {pending ? "Entrando…" : <>Entrar <ArrowRight size={18} /></>}
           </motion.button>
         </motion.form>
-        <p className="pt-4 text-center text-[12.5px] text-[#F8FAFB]/55">Esqueceu a senha? Peça uma nova para quem te deu acesso.</p>
+        <p className="pt-4 text-center text-sm text-[#F8FAFB]/55">Esqueceu a senha? Peça uma nova para quem te deu acesso.</p>
       </div>
     </main>
   )

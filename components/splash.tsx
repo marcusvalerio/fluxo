@@ -32,9 +32,9 @@ export function Splash({ onDone, natal = false }: { onDone: () => void; natal?: 
     <motion.div className="fixed inset-0 z-[80] grid place-items-center bg-[linear-gradient(170deg,#003E64_0%,#0A3350_55%,#00182B_100%)]" aria-hidden
       initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.04 }} transition={{ duration: 0.3 }}>
       {natal && <NatalCena className="!absolute inset-0" />}
-      <div className={`relative flex flex-col items-center gap-5 ${natal ? "-translate-y-[22vh] rounded-[28px] bg-[#00182B]/60 px-8 py-5 backdrop-blur-md" : ""}`}>
+      <div className={`relative flex flex-col items-center gap-5 ${natal ? "-translate-y-[22vh] rounded-full bg-[#00182B]/60 px-8 py-5 backdrop-blur-md" : ""}`}>
         <LogoRing size={104} color="#F8FAFB" intro={!r} />
-        <span className="ttl flex text-[44px] leading-none text-[#F8FAFB]">
+        <span className="ttl flex text-display leading-none text-[#F8FAFB]">
           {"fluxo".split("").map((c, i) => (
             <motion.span key={i} initial={r ? false : { opacity: 0, y: 18, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ duration: 0.5, delay: 0.45 + i * 0.05, ease }}>{c}</motion.span>

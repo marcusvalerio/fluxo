@@ -1,4 +1,4 @@
-// Recados do Fluximetro pras notificações: um por dia, o que for mais importante agora.
+// Avisos pras notificações: um por dia, o que for mais importante agora.
 import type { Snapshot } from "./types"
 import type { Analysis } from "./finance"
 import { perguntaDeHoje } from "./entradas"
@@ -15,19 +15,18 @@ export function recadoDoDia(s: Snapshot, a: Analysis): { title: string; body: st
   const vence = s.bills.filter((b) => !b.paid && (b.dueDay === dia || b.dueDay === dia + 1))
   if (vence.length) {
     const b = vence[0], hoje = b.dueDay === dia
-    return { title: hoje ? `${b.name} vence hoje` : `${b.name} vence amanhã`, body: `${brl(b.amount)}. Eu lembro pra você poder esquecer. Mas não esquece.` }
+    return { title: hoje ? `${b.name} vence hoje` : `${b.name} vence amanhã`, body: `${brl(b.amount)}. Já dá pra marcar como paga no app.` }
   }
   // entrada programada pra hoje (ou atrasada) que ainda não foi confirmada
   const caiu = perguntaDeHoje(s)
   if (caiu && (s.entradas.find((e) => e.id === caiu.entradaId)?.perguntar ?? true))
-    return { title: /sal[aá]rio/i.test(caiu.nome) ? "Caiu o salário?" : `Caiu ${caiu.nome}?`, body: `Era pra ser ${brl(caiu.valor)}${caiu.atrasada ? ` no dia ${caiu.dia}` : " hoje"}. Confirma no app que eu atualizo o mês.` }
+    return { title: /sal[aá]rio/i.test(caiu.nome) ? "Caiu o salário?" : `Caiu ${caiu.nome}?`, body: `Era pra ser ${brl(caiu.valor)}${caiu.atrasada ? ` no dia ${caiu.dia}` : " hoje"}. Confirme no app pra atualizar o mês.` }
   const salario = s.txs.some((t) => t.kind === "income" && t.date === s.today && /sal[aá]rio|pagamento|holerite/i.test(t.description))
-  if (salario) return { title: "Caiu o salário", body: `Opa, ${nome}! Separa o das metas antes que o iFood veja.` }
-  if (a.budget > 0 && a.free < 0) return { title: "O mês passou do teto", body: pick([`Tá ${brl(-a.free)} acima. Bora segurar até o próximo salário? Eu seguro sua mão.`, `${brl(-a.free)} acima do teto. Hoje o almoço é marmita, combinado?`], seed) }
-  if (a.budget > 0 && a.free / a.budget < 0.15) return { title: `Faltam ${a.daysLeft} dias`, body: `Dá uns ${brl(a.perDay)} por dia. Aperta, mas cabe. Eu confio em você. Mais ou menos.` }
-  if (semana === 5) return { title: "Sexta-feira", body: pick(["Sextou. O motoboy já tá de capacete esperando seu pedido.", "Sexta! Lembra que o fim de semana também é do mês."], seed) }
-  if (dia === 1) return { title: "Mês novo", body: `Página em branco, ${nome}. Bora fazer esse ser o mês que sobra.` }
-  if (a.budget > 0) return { title: `Hoje cabem ${brl(a.perDay)}`, body: pick(["Gasta com carinho. Eu tô de olho.", "Tudo nos trilhos. Continua assim que eu fico quietinho.", "Seu dinheiro acordou bem hoje."], seed) }
+  if (salario) return { title: "Caiu o salário", body: `${nome}, é a hora de separar o que vai pras metas.` }
+  if (a.budget > 0 && a.free < 0) return { title: "O mês passou do teto", body: `Está ${brl(-a.free)} acima. Acontece. Veja no app onde dá pra ajustar até o próximo salário.` }
+  if (a.budget > 0 && a.free / a.budget < 0.15) return { title: `Faltam ${a.daysLeft} dias`, body: `Dá uns ${brl(a.perDay)} por dia. Está mais justo, mas cabe.` }
+  if (dia === 1) return { title: "Mês novo", body: `Mês novo, ${nome}. Vale olhar o plano antes de começar.` }
+  if (a.budget > 0) return { title: `Hoje cabem ${brl(a.perDay)}`, body: "Tudo nos trilhos." }
   return null
 }
 

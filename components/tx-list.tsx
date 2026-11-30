@@ -25,10 +25,10 @@ export function TxRow({ tx, meta, onOpen }: { tx: Tx; meta: string; onOpen: () =
         className="relative flex w-full items-center gap-3 bg-transparent py-3 text-left">
         <CatIcon category={tx.category} income={income} />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[15px]">{tx.description}</span>
-          <span className="block text-[12px] text-mute">{meta}</span>
+          <span className="block truncate text-body">{tx.description}</span>
+          <span className="block text-cap text-mute">{meta}</span>
         </span>
-        <span className={`num text-[16px] ${income ? "text-[var(--c-pos)]" : ""}`}>{income ? "+" : "−"}{brl(tx.amount)}</span>
+        <span className={`num text-lg ${income ? "text-[var(--c-pos)]" : ""}`}>{income ? "+" : "−"}{brl(tx.amount)}</span>
       </motion.button>
     </motion.li>
   )
@@ -47,22 +47,22 @@ export function TxList({ items, meta }: { items: Tx[]; meta: (t: Tx) => string }
           <div className="px-1">
             <div className="flex flex-col items-center pb-5 pt-2 text-center">
               <CatIcon category={open.category} income={open.kind === "income"} size={56} />
-              <p className="mt-3 text-[15px] text-smoke">{open.description}</p>
-              <p className={`num mt-1 text-[40px] leading-none ${open.kind === "income" ? "text-gravy" : ""}`}>{open.kind === "income" ? "+" : "−"}{brl(open.amount)}</p>
+              <p className="mt-3 text-body text-smoke">{open.description}</p>
+              <p className={`num mt-1 text-hero leading-none ${open.kind === "income" ? "text-gravy" : ""}`}>{open.kind === "income" ? "+" : "−"}{brl(open.amount)}</p>
             </div>
-            <dl className="rounded-[22px] bg-card px-4">
+            <dl className="rounded-lg bg-card px-4">
               {[
                 ["Tipo", open.kind === "income" ? "Entrada" : "Saída"],
                 ["Categoria", open.category],
                 ["Data", FULL.format(new Date(open.date + "T12:00:00Z"))],
               ].map(([k, v]) => (
-                <div key={k} className="flex justify-between border-b border-cotton py-3.5 text-[15px] last:border-0">
+                <div key={k} className="flex justify-between border-b border-cotton py-3.5 text-body last:border-0">
                   <dt className="text-mute">{k}</dt><dd className="first-letter:uppercase">{v}</dd>
                 </div>
               ))}
             </dl>
             <button disabled={pending} onClick={() => start(async () => { await deleteTransaction(open.id); setOpen(null) })}
-              className="mt-3 flex h-14 w-full items-center justify-center gap-2 rounded-[28px] bg-card text-[15px] font-semibold text-gravy disabled:opacity-40">
+              className="mt-3 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-card text-body font-semibold text-gravy disabled:opacity-40">
               <Trash2 size={16} /> {pending ? "Apagando…" : "Apagar lançamento"}
             </button>
           </div>

@@ -26,14 +26,14 @@ export function CarteiraScreen({ snap, a }: { snap: Snapshot; a: Analysis }) {
   return (
     <div className="px-4 pt-[max(52px,env(safe-area-inset-top))]">
       <motion.header {...rise} transition={spring} className="px-1 pb-5">
-        <p className="text-[13px] text-mute">O que está planejado</p>
-        <h1 className="ttl text-[30px] leading-tight">Carteira</h1>
+        <p className="text-sm text-mute">O que está planejado</p>
+        <h1 className="ttl text-h1 leading-tight">Carteira</h1>
       </motion.header>
-      <div className="no-scrollbar mb-6 flex gap-0.5 overflow-x-auto rounded-[22px] bg-sand p-1">
+      <div className="no-scrollbar mb-6 flex gap-0.5 overflow-x-auto rounded-lg bg-sand p-1">
         <LayoutGroup id="carteira">
           {SEGS.map((s) => (
-            <button key={s.id} onClick={() => setSeg(s.id)} className={`relative flex-1 whitespace-nowrap rounded-[18px] px-3 py-2.5 text-[13px] ${seg === s.id ? "font-semibold" : "text-smoke"}`}>
-              {seg === s.id && <motion.span layoutId="cseg" className="absolute bg-card shadow-sm inset-0 rounded-[18px]" transition={spring} />}
+            <button key={s.id} onClick={() => setSeg(s.id)} className={`relative flex-1 whitespace-nowrap rounded-md px-3 py-2.5 text-sm ${seg === s.id ? "font-semibold" : "text-smoke"}`}>
+              {seg === s.id && <motion.span layoutId="cseg" className="absolute bg-card shadow-sm inset-0 rounded-md" transition={spring} />}
               <span className="relative">{s.label}</span>
             </button>
           ))}
@@ -66,7 +66,7 @@ function Cartoes({ snap }: { snap: Snapshot }) {
       {snap.cards.length > 0 && <Deck snap={snap} sel={sel} setSel={setSel} />}
       {snap.cards[sel] && <CardBlock key={snap.cards[sel].id} snap={snap} card={snap.cards[sel]} index={0} />}
       {snap.cards.length > 0 && (
-        <button onClick={() => setAdding(true)} className="flex h-14 items-center justify-center gap-2 rounded-[24px] border-2 border-dashed border-sand-2 text-[14px] font-semibold text-smoke"><Plus size={16} /> Adicionar cartão</button>
+        <button onClick={() => setAdding(true)} className="flex h-14 items-center justify-center gap-2 rounded-lg border-2 border-dashed border-sand-2 text-body font-semibold text-smoke"><Plus size={16} /> Adicionar cartão</button>
       )}
       <NewCardSheet open={adding} onClose={() => setAdding(false)} />
     </div>
@@ -81,32 +81,32 @@ function CardBlock({ snap, card, index }: { snap: Snapshot; card: Card; index: n
   const dark = index % 2 === 0
   return (
     <motion.div {...rise} transition={{ ...spring, delay: index * 0.05 }}>
-      <div className={`relative overflow-hidden rounded-[24px] p-5 ${dark ? "bg-card text-ink" : "bg-card text-ink"}`}>
+      <div className={`relative overflow-hidden rounded-lg p-5 ${dark ? "bg-card text-ink" : "bg-card text-ink"}`}>
         
         <div className="relative flex items-start justify-between">
           <div>
-            <p className="text-[13px] font-semibold text-mute">Detalhes do {card.name}</p>
+            <p className="text-sm font-semibold text-mute">Detalhes do {card.name}</p>
           </div>
           <button disabled={pending} onClick={() => confirm(`Remover o cartão ${card.name}? Os lançamentos continuam, só deixam de estar no cartão.`) && start(() => deleteCard(card.id))}
             className="grid size-9 place-items-center rounded-full bg-sand" aria-label={`Remover ${card.name}`}><Trash2 size={15} /></button>
         </div>
         {sum.closed && (
-          <div className="relative mt-5 flex items-center justify-between rounded-[16px] bg-sand px-3.5 py-2.5">
-            <span className="text-[12px]">Fatura fechada · vence {fmtDay(sum.closed.due)}</span>
-            <span className="num text-[16px]">{brl(sum.closed.total)}</span>
+          <div className="relative mt-5 flex items-center justify-between rounded-md bg-sand px-3.5 py-2.5">
+            <span className="text-cap">Fatura fechada · vence {fmtDay(sum.closed.due)}</span>
+            <span className="num text-lg">{brl(sum.closed.total)}</span>
           </div>
         )}
-        <p className="relative mt-3 text-[13px] text-smoke">Fatura aberta vence {fmtDay(sum.current.due)}</p>
+        <p className="relative mt-3 text-sm text-smoke">Fatura aberta vence {fmtDay(sum.current.due)}</p>
         {card.limit > 0 && (
           <div className="relative mt-4">
             <div className="h-1.5 overflow-hidden rounded-full bg-sand">
               <motion.div className="h-full origin-left rounded-full bg-otan" initial={{ scaleX: 0 }} animate={{ scaleX: usedPct }} transition={{ duration: 1, ease: [0.2, 0.9, 0.2, 1] }} />
             </div>
-            <p className="mt-1.5 flex justify-between text-[12px] opacity-70"><span>usado {brl(sum.used, false)}</span><span>livre {brl(Math.max(0, sum.available ?? 0), false)}</span></p>
+            <p className="mt-1.5 flex justify-between text-cap opacity-70"><span>usado {brl(sum.used, false)}</span><span>livre {brl(Math.max(0, sum.available ?? 0), false)}</span></p>
           </div>
         )}
       </div>
-      <div className="mt-3 rounded-[24px] bg-card px-5 py-1">
+      <div className="mt-3 rounded-lg bg-card px-5 py-1">
         <Row label={`Próxima fatura · ${fmtDay(sum.next.due)}`} value={brl(sum.next.total)} />
         {sum.future.slice(1, 4).map((f) => <Row key={f.key} label={`Fatura de ${MES[Number(f.key.slice(5)) - 1]}`} value={brl(f.total)} muted />)}
         {items.slice(0, 4).map((t) => (
@@ -148,21 +148,21 @@ function Assinaturas({ snap }: { snap: Snapshot }) {
   return (
     <div className="flex flex-col gap-6">
       <motion.div {...rise} transition={spring} className="grid grid-cols-2 gap-3">
-        <div className="rounded-[24px] bg-ink p-4 text-cotton">
-          <p className="text-[12px] opacity-70">Por mês</p>
-          <p className="num mt-1 text-[24px] leading-none">{brl(sum.monthly, false)}</p>
-          <p className="mt-1 text-[11px] opacity-60">{sum.count} {sum.count === 1 ? "assinatura" : "assinaturas"}</p>
+        <div className="rounded-lg bg-ink p-4 text-cotton">
+          <p className="text-cap opacity-70">Por mês</p>
+          <p className="num mt-1 text-h2 leading-none">{brl(sum.monthly, false)}</p>
+          <p className="mt-1 text-cap opacity-60">{sum.count} {sum.count === 1 ? "assinatura" : "assinaturas"}</p>
         </div>
-        <div className="rounded-[24px] bg-card p-4">
-          <p className="text-[12px] text-mute">Por ano</p>
-          <p className="num mt-1 text-[24px] leading-none text-gravy">{brl(sum.yearly, false)}</p>
-          <p className="mt-1 text-[11px] text-mute">o custo real delas</p>
+        <div className="rounded-lg bg-card p-4">
+          <p className="text-cap text-mute">Por ano</p>
+          <p className="num mt-1 text-h2 leading-none text-gravy">{brl(sum.yearly, false)}</p>
+          <p className="mt-1 text-cap text-mute">o custo real delas</p>
         </div>
       </motion.div>
 
       {sorted.length > 0 && (
         <motion.div {...rise} transition={{ ...spring, delay: 0.05 }}>
-          <div className={H}><p className="ttl text-[17px]">Quanto cada uma pesa</p></div>
+          <div className={H}><p className="ttl text-lg">Quanto cada uma pesa</p></div>
           <div className="flex h-3 gap-[3px] overflow-hidden rounded-full">
             {sorted.map((x, i) => (
               <motion.span key={x.id} initial={{ flexGrow: 0 }} animate={{ flexGrow: subMonthly(x) }} transition={{ delay: 0.1 + i * 0.04, type: "spring", stiffness: 70, damping: 16 }}
@@ -174,13 +174,13 @@ function Assinaturas({ snap }: { snap: Snapshot }) {
 
       <motion.div {...rise} transition={{ ...spring, delay: 0.1 }}>
         <div className={H}>
-          <p className="ttl text-[17px]">Assinaturas</p>
-          <button onClick={() => setAdding(true)} className="flex h-8 items-center gap-1 text-[13px] font-semibold text-mute"><Plus size={14} /> Nova</button>
+          <p className="ttl text-lg">Assinaturas</p>
+          <button onClick={() => setAdding(true)} className="flex h-8 items-center gap-1 text-sm font-semibold text-mute"><Plus size={14} /> Nova</button>
         </div>
         {sorted.length === 0 ? (
           <Empty icon={<RotateCcw size={22} />} title="Nenhuma assinatura" text="Netflix, Spotify, academia… Cadastre e veja quanto elas custam por ano." action="Adicionar assinatura" onClick={() => setAdding(true)} />
         ) : (
-          <div className="rounded-[24px] bg-card px-5 py-1">
+          <div className="rounded-lg bg-card px-5 py-1">
             {sorted.map((x) => <SubRow key={x.id} x={x} day={day} card={snap.cards.find((c) => c.id === x.cardId)?.name} />)}
           </div>
         )}
@@ -196,14 +196,14 @@ function SubRow({ x, day, card }: { x: Subscription; day: number; card?: string 
   const when = x.cycle === "yearly" ? `todo ${x.billingDay} de ${MES[(x.billingMonth ?? 1) - 1]}` : x.paid ? "cobrada este mês" : d < 0 ? "deveria ter cobrado" : d === 0 ? "cobra hoje" : `cobra em ${d} ${d === 1 ? "dia" : "dias"}`
   return (
     <div className={`group flex items-center gap-3 border-t border-cotton py-3 first:border-0 ${pending ? "opacity-40" : ""}`}>
-      <span className="ttl grid size-10 shrink-0 place-items-center rounded-full bg-cotton text-[15px] text-smoke">{x.name[0]?.toUpperCase()}</span>
+      <span className="ttl grid size-10 shrink-0 place-items-center rounded-full bg-cotton text-body text-smoke">{x.name[0]?.toUpperCase()}</span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[15px]">{x.name}</p>
-        <p className={`truncate text-[12px] ${!x.paid && d < 0 && x.dueThisMonth ? "text-gravy" : "text-mute"}`}>{when}{card ? ` · ${card}` : ""}</p>
+        <p className="truncate text-body">{x.name}</p>
+        <p className={`truncate text-cap ${!x.paid && d < 0 && x.dueThisMonth ? "text-gravy" : "text-mute"}`}>{when}{card ? ` · ${card}` : ""}</p>
       </div>
       <div className="text-right">
-        <p className="num text-[15px]">{brl(x.amount)}</p>
-        <p className="text-[11px] text-mute">{x.cycle === "yearly" ? "por ano" : `${brl(x.amount * 12, false)}/ano`}</p>
+        <p className="num text-body">{brl(x.amount)}</p>
+        <p className="text-cap text-mute">{x.cycle === "yearly" ? "por ano" : `${brl(x.amount * 12, false)}/ano`}</p>
       </div>
       {x.dueThisMonth && (
         <button disabled={pending} onClick={() => start(() => toggleSubscription(x.id))} aria-label={x.paid ? `Desfazer cobrança de ${x.name}` : `Marcar ${x.name} como cobrada`}
@@ -230,7 +230,7 @@ function NewSubSheet({ open, onClose, cards }: { open: boolean; onClose: () => v
         <label className="block"><Label>Nome</Label><input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Netflix" className={field} /></label>
         <div className="flex gap-2">
           {(["monthly", "yearly"] as const).map((c) => (
-            <button type="button" key={c} onClick={() => setCycle(c)} className={`h-10 flex-1 rounded-full text-[13px] font-semibold ${cycle === c ? "bg-ink text-cotton" : "bg-card text-smoke"}`}>{c === "monthly" ? "Mensal" : "Anual"}</button>
+            <button type="button" key={c} onClick={() => setCycle(c)} className={`h-10 flex-1 rounded-full text-sm font-semibold ${cycle === c ? "bg-ink text-cotton" : "bg-card text-smoke"}`}>{c === "monthly" ? "Mensal" : "Anual"}</button>
           ))}
         </div>
         <div className="grid grid-cols-2 gap-3">
@@ -245,8 +245,8 @@ function NewSubSheet({ open, onClose, cards }: { open: boolean; onClose: () => v
         {cards.length > 0 && (
           <div><Label>Cobrada em</Label>
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => setCard(null)} className={`h-10 rounded-full px-4 text-[13px] font-medium ${card === null ? "bg-ink text-cotton" : "bg-card text-smoke"}`}>Débito/Pix</button>
-              {cards.map((c) => <button type="button" key={c.id} onClick={() => setCard(c.id)} className={`h-10 rounded-full px-4 text-[13px] font-medium ${card === c.id ? "bg-ink text-cotton" : "bg-card text-smoke"}`}>{c.name}</button>)}
+              <button type="button" onClick={() => setCard(null)} className={`h-10 rounded-full px-4 text-sm font-medium ${card === null ? "bg-ink text-cotton" : "bg-card text-smoke"}`}>Débito/Pix</button>
+              {cards.map((c) => <button type="button" key={c.id} onClick={() => setCard(c.id)} className={`h-10 rounded-full px-4 text-sm font-medium ${card === c.id ? "bg-ink text-cotton" : "bg-card text-smoke"}`}>{c.name}</button>)}
             </div>
           </div>
         )}
@@ -267,8 +267,8 @@ function Limites({ snap, a }: { snap: Snapshot; a: Analysis }) {
     <div className="flex flex-col gap-6">
       {used.length > 0 && (
         <motion.div {...rise} transition={spring}>
-          <div className={H}><p className="ttl text-[17px]">Neste mês</p><span className="text-[12px] text-mute">linha = onde deveria estar hoje</span></div>
-          <div className="rounded-[24px] bg-card px-5 py-1">
+          <div className={H}><p className="ttl text-lg">Neste mês</p><span className="text-cap text-mute">linha = onde deveria estar hoje</span></div>
+          <div className="rounded-lg bg-card px-5 py-1">
             {used.map((l) => {
               const pct = l.spent / l.lim
               const tone = pct >= 1 ? "var(--c-accent)" : pct > expected + 0.1 ? "var(--c-gravy)" : "var(--c-ink)"
@@ -276,15 +276,15 @@ function Limites({ snap, a }: { snap: Snapshot; a: Analysis }) {
                 <button key={l.cat} onClick={() => setEdit(l.cat)} className="flex w-full items-center gap-3 border-t border-cotton py-3.5 text-left first:border-0">
                   <CatIcon category={l.cat} size={36} />
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline justify-between text-[15px]">
+                    <div className="flex items-baseline justify-between text-body">
                       <span>{l.cat}</span>
-                      <span><span className="num">{brl(l.spent, false)}</span><span className="text-[12px] text-mute"> de {brl(l.lim, false)}</span></span>
+                      <span><span className="num">{brl(l.spent, false)}</span><span className="text-cap text-mute"> de {brl(l.lim, false)}</span></span>
                     </div>
                     <div className="hatch relative mt-2 h-2 overflow-visible rounded">
                       <motion.div className="h-full origin-left rounded" style={{ width: `${Math.min(100, pct * 100)}%`, background: tone }} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, ease: [0.2, 0.9, 0.2, 1] }} />
                       <span className="absolute -top-1 h-4 w-0.5 rounded bg-ink/40" style={{ left: `${expected * 100}%` }} />
                     </div>
-                    <p className={`mt-1.5 text-[12px] ${pct >= 1 ? "text-gravy" : "text-mute"}`}>
+                    <p className={`mt-1.5 text-cap ${pct >= 1 ? "text-gravy" : "text-mute"}`}>
                       {pct >= 1 ? `Estourou em ${brl(l.spent - l.lim, false)}` : `Restam ${brl(l.lim - l.spent, false)} · R$ ${int((l.lim - l.spent) / Math.max(1, a.daysLeft))}/dia`}
                     </p>
                   </div>
@@ -295,11 +295,11 @@ function Limites({ snap, a }: { snap: Snapshot; a: Analysis }) {
         </motion.div>
       )}
       <motion.div {...rise} transition={{ ...spring, delay: 0.05 }}>
-        <div className={H}><p className="ttl text-[17px]">{used.length ? "Adicionar limite" : "Limites por categoria"}</p></div>
-        {!used.length && <p className="mb-3 px-1 text-[14px] text-smoke">Escolha uma categoria e quanto quer gastar nela por mês. O app avisa quando chegar perto.</p>}
+        <div className={H}><p className="ttl text-lg">{used.length ? "Adicionar limite" : "Limites por categoria"}</p></div>
+        {!used.length && <p className="mb-3 px-1 text-body text-smoke">Escolha uma categoria e quanto quer gastar nela por mês. O app avisa quando chegar perto.</p>}
         <div className="flex flex-wrap gap-2">
           {free.map((c) => (
-            <button key={c} onClick={() => setEdit(c)} className="flex h-10 items-center gap-1.5 rounded-full bg-card px-4 text-[13px] font-medium text-smoke"><Plus size={13} />{c}</button>
+            <button key={c} onClick={() => setEdit(c)} className="flex h-10 items-center gap-1.5 rounded-full bg-card px-4 text-sm font-medium text-smoke"><Plus size={13} />{c}</button>
           ))}
         </div>
       </motion.div>
@@ -316,12 +316,12 @@ function LimitSheet({ cat, current, spent, prev, onClose }: { cat: string | null
     <Sheet open={!!cat} onClose={() => { setV(""); onClose() }} title={cat ? `Limite · ${cat}` : undefined}>
       {cat && (
         <div className="space-y-3 px-1">
-          <p className="text-[14px] text-smoke">Neste mês: <span className="num text-ink">{brl(spent, false)}</span>{prev > 0 && <> · mês passado: <span className="num text-ink">{brl(prev, false)}</span></>}</p>
+          <p className="text-body text-smoke">Neste mês: <span className="num text-ink">{brl(spent, false)}</span>{prev > 0 && <> · mês passado: <span className="num text-ink">{brl(prev, false)}</span></>}</p>
           <label className="block"><Label>Quanto por mês</Label>
-            <input autoFocus inputMode="decimal" value={v} onChange={(e) => setV(e.target.value)} placeholder={current ? String(current) : prev ? String(Math.round(prev)) : "500"} className={`${field} num text-[22px]`} />
+            <input autoFocus inputMode="decimal" value={v} onChange={(e) => setV(e.target.value)} placeholder={current ? String(current) : prev ? String(Math.round(prev)) : "500"} className={`${field} num text-h2`} />
           </label>
           <Primary disabled={pending || !n} onClick={() => start(async () => { await setCategoryLimit(cat, n); setV(""); onClose() })}>{pending ? "Salvando…" : "Salvar limite"}</Primary>
-          {current && <button onClick={() => start(async () => { await setCategoryLimit(cat, 0); onClose() })} className="h-11 w-full text-[13px] text-mute hover:text-gravy">Remover limite</button>}
+          {current && <button onClick={() => start(async () => { await setCategoryLimit(cat, 0); onClose() })} className="h-11 w-full text-sm text-mute hover:text-gravy">Remover limite</button>}
         </div>
       )}
     </Sheet>
@@ -333,19 +333,19 @@ function LimitSheet({ cat, current, spent, prev, onClose }: { cat: string | null
 function Row({ label, value, muted }: { label: string; value: string; muted?: boolean }) {
   return (
     <div className="flex items-center justify-between border-t border-cotton py-3 first:border-0">
-      <span className={`truncate pr-3 text-[14px] ${muted ? "text-smoke" : ""}`}>{label}</span>
-      <span className={`num shrink-0 text-[15px] ${muted ? "text-smoke" : ""}`}>{value}</span>
+      <span className={`truncate pr-3 text-body ${muted ? "text-smoke" : ""}`}>{label}</span>
+      <span className={`num shrink-0 text-body ${muted ? "text-smoke" : ""}`}>{value}</span>
     </div>
   )
 }
 
 function Empty({ icon, title, text, action, onClick }: { icon: React.ReactNode; title: string; text: string; action: string; onClick: () => void }) {
   return (
-    <div className="flex flex-col items-center rounded-[24px] bg-card px-6 py-8 text-center">
+    <div className="flex flex-col items-center rounded-lg bg-card px-6 py-8 text-center">
       <span className="grid size-12 place-items-center rounded-full bg-cotton text-smoke">{icon}</span>
-      <p className="ttl mt-3 text-[18px]">{title}</p>
-      <p className="mt-1 text-[14px] text-smoke">{text}</p>
-      <button onClick={onClick} className="mt-4 h-11 rounded-full bg-ink px-5 text-[14px] font-semibold text-cotton">{action}</button>
+      <p className="ttl mt-3 text-h3">{title}</p>
+      <p className="mt-1 text-body text-smoke">{text}</p>
+      <button onClick={onClick} className="mt-4 h-11 rounded-full bg-ink px-5 text-body font-semibold text-cotton">{action}</button>
     </div>
   )
 }
@@ -372,23 +372,23 @@ function Deck({ snap, sel, setSel }: { snap: Snapshot; sel: number; setSel: (i: 
         const light = i % 4 === 1 || i % 4 === 3
         return (
           <motion.button key={c.id} onClick={() => setSel(i)} aria-label={`Ver cartão ${c.name}`}
-            className={`absolute inset-x-0 flex h-[196px] flex-col justify-between rounded-[24px] p-5 text-left shadow-[0_22px_40px_-22px_rgb(0_24_43/0.7)] ${light ? "text-[#00182B]" : "text-[#F8FAFB]"}`}
+            className={`absolute inset-x-0 flex h-[196px] flex-col justify-between rounded-lg p-5 text-left shadow-[0_22px_40px_-22px_rgb(0_24_43/0.7)] ${light ? "text-[#00182B]" : "text-[#F8FAFB]"}`}
             style={{ background: FACES[i % 4], zIndex: 10 - back }}
             initial={false} animate={{ top: Math.min(3, back) === back ? (Math.min(3, n - 1) - back) * 26 : 0, scale: 1 - back * 0.045, opacity: back > 3 ? 0 : 1 }}
             transition={{ type: "spring", stiffness: 380, damping: 32 }}>
             <div className="flex w-full items-start justify-between">
-              <span className="ttl text-[18px]">{c.name}</span>
-              <span className="text-[11.5px] opacity-75">fecha {c.closingDay} · vence {c.dueDay}</span>
+              <span className="ttl text-h3">{c.name}</span>
+              <span className="text-cap opacity-75">fecha {c.closingDay} · vence {c.dueDay}</span>
             </div>
             <div>
-              <span className="block text-[12px] opacity-75">Fatura aberta</span>
-              <span className="num block text-[30px] leading-tight">{brl(sum.current.total)}</span>
+              <span className="block text-cap opacity-75">Fatura aberta</span>
+              <span className="num block text-h1 leading-tight">{brl(sum.current.total)}</span>
               {c.limit > 0 && (
                 <>
                   <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-current/20" style={{ background: "rgb(255 255 255/.25)" }}>
                     <span className="block h-full rounded-full bg-current" style={{ width: `${Math.min(100, (sum.used / c.limit) * 100)}%` }} />
                   </span>
-                  <span className="mt-1 block text-[11.5px] opacity-75">{brl(Math.max(0, sum.available ?? 0), false)} livres de {brl(c.limit, false)}</span>
+                  <span className="mt-1 block text-cap opacity-75">{brl(Math.max(0, sum.available ?? 0), false)} livres de {brl(c.limit, false)}</span>
                 </>
               )}
             </div>
@@ -412,21 +412,21 @@ function ContasFixas({ snap, a }: { snap: Snapshot; a: Analysis }) {
         <Empty icon={<Receipt size={22} />} title="Nenhuma conta fixa" text="Luz, água, internet, aluguel. Cadastre uma vez e o Fluxo lembra todo mês, de manhã e de noite no dia." action="Adicionar conta fixa" onClick={() => setAdding(true)} />
       ) : (
         <>
-          <div className="flex items-end justify-between rounded-[24px] bg-card p-4">
-            <div><p className="text-[12px] text-mute">Contas fixas por mês</p><p className="num text-[30px] leading-none">{brl(total, false)}</p></div>
-            <span className="rounded-full bg-sand px-2.5 py-1 text-[11.5px] text-smoke">{paid.length} de {snap.bills.length} pagas</span>
+          <div className="flex items-end justify-between rounded-lg bg-card p-4">
+            <div><p className="text-cap text-mute">Contas fixas por mês</p><p className="num text-h1 leading-none">{brl(total, false)}</p></div>
+            <span className="rounded-full bg-sand px-2.5 py-1 text-cap text-smoke">{paid.length} de {snap.bills.length} pagas</span>
           </div>
-          <section className="rounded-[24px] bg-card px-5 py-1">
-            {upcoming.length === 0 ? <p className="py-4 text-[14px] text-mute">Tudo pago este mês.</p> : upcoming.map((b) => <BillRow key={b.id} b={b} day={a.dayOfMonth} ym={a.ym} />)}
+          <section className="rounded-lg bg-card px-5 py-1">
+            {upcoming.length === 0 ? <p className="py-4 text-body text-mute">Tudo pago este mês.</p> : upcoming.map((b) => <BillRow key={b.id} b={b} day={a.dayOfMonth} ym={a.ym} />)}
             {paid.length > 0 && (
               <div className="flex flex-wrap gap-1.5 border-t border-cotton pb-3 pt-3">
-                <span className="mr-1 self-center text-[12px] text-mute">Pagas:</span>
+                <span className="mr-1 self-center text-cap text-mute">Pagas:</span>
                 {paid.map((b) => <PaidChip key={b.id} b={b} />)}
               </div>
             )}
           </section>
-          <p className="px-2 text-center text-[12px] text-mute">Toque no ✓ quando pagar. O × apaga a conta.</p>
-          <button onClick={() => setAdding(true)} className="flex h-12 items-center justify-center gap-2 rounded-full border border-dashed border-sand-3 text-[14px] font-semibold text-ink"><Plus size={17} />Adicionar conta fixa</button>
+          <p className="px-2 text-center text-cap text-mute">Toque no ✓ quando pagar. O × apaga a conta.</p>
+          <button onClick={() => setAdding(true)} className="flex h-12 items-center justify-center gap-2 rounded-full border border-dashed border-sand-3 text-body font-semibold text-ink"><Plus size={17} />Adicionar conta fixa</button>
         </>
       )}
       <BillSheet open={adding} onClose={() => setAdding(false)} />

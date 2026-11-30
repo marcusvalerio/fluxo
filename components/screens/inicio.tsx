@@ -22,6 +22,7 @@ import { isNatal, natalPref, setNatalPref, type NatalPref } from "@/lib/natal"
 import { NatalCena } from "../natal-cena"
 import { ComprasNatal } from "../compras-natal"
 import { fxPrefs, type Deboche } from "../fluximetro"
+import { MASCOTE } from "@/lib/mascote"
 import { PlanSheet } from "../plan-sheet"
 import { Atalho } from "../atalho"
 import { useNotificacoes } from "../notificacoes"
@@ -63,10 +64,10 @@ export function InicioScreen({ snap, a, go, goAgenda }: { snap: Snapshot; a: Ana
     <div className="px-4 pt-[max(52px,env(safe-area-inset-top))]">
       <motion.header {...rise} transition={spring} className="flex items-center justify-between px-1 pb-6">
         <div>
-          <p className="text-[13px] text-mute first-letter:uppercase">{today}</p>
-          <h1 suppressHydrationWarning className="ttl text-[30px] leading-tight">{saudacao(snap, a, first)}</h1>
+          <p className="text-sm text-mute first-letter:uppercase">{today}</p>
+          <h1 suppressHydrationWarning className="ttl text-h1 leading-tight">{saudacao(snap, a, first)}</h1>
         </div>
-        <button onClick={() => setSettings(true)} className="ttl grid size-[46px] place-items-center rounded-full bg-card text-[16px]" aria-label="Ajustes">
+        <button onClick={() => setSettings(true)} className="ttl grid size-[46px] place-items-center rounded-full bg-card text-lg" aria-label="Ajustes">
           {first[0]?.toUpperCase()}
         </button>
       </motion.header>
@@ -74,7 +75,7 @@ export function InicioScreen({ snap, a, go, goAgenda }: { snap: Snapshot; a: Ana
       {/* acessos rápidos */}
       <motion.nav {...rise} transition={{ ...spring, delay: 0.03 }} aria-label="Acessos rápidos" className="no-scrollbar -mx-4 -mt-1 mb-5 flex gap-2 overflow-x-auto px-4">
         {([["Hoje", () => goAgenda("dia")], ["Contas a pagar", () => go("agenda")], ["Posso comprar?", () => window.dispatchEvent(new Event("fluxo:comprar"))], ["Metas", () => { try { sessionStorage.setItem("fluxo-seg", "metas") } catch {} go("carteira") }]] as const).map(([t, fn], i) => (
-          <button key={t} onClick={fn} className={`shrink-0 rounded-full px-[18px] py-[11px] text-[14px] ${i === 0 ? "bg-ink font-semibold text-cotton" : "bg-card font-medium text-ink"}`}>{t}</button>
+          <button key={t} onClick={fn} className={`shrink-0 rounded-full px-[18px] py-[11px] text-body ${i === 0 ? "bg-ink font-semibold text-cotton" : "bg-card font-medium text-ink"}`}>{t}</button>
         ))}
       </motion.nav>
 
@@ -88,12 +89,12 @@ export function InicioScreen({ snap, a, go, goAgenda }: { snap: Snapshot; a: Ana
 
         {natalOn && (
           <motion.div {...rise} transition={{ ...spring, delay: 0.06 }} className="flex flex-col gap-3">
-            <NatalCena className="aspect-[1.5] w-full rounded-[24px]" />
+            <NatalCena className="aspect-[1.5] w-full rounded-lg" />
             <ComprasNatal />
           </motion.div>
         )}
 
-        {/* cartão do Fluximetro: ele mora aqui, pisca e recebe moeda; um toque e ele responde */}
+        {/* cartão de recados: o aviso do momento e os atalhos */}
         <motion.div {...rise} transition={{ ...spring, delay: 0.07 }}>
           <FluximetroCard tip={tips[0]} />
         </motion.div>
@@ -105,31 +106,31 @@ export function InicioScreen({ snap, a, go, goAgenda }: { snap: Snapshot; a: Ana
           {([["ritmo", "Ritmo do mês", r.hitDay !== null && a.budget > 0 ? `teto no dia ${r.hitDay}` : "dentro do teto", TrendingUp], ["dia", "Gastos por dia", `${brl(r.last7, false)} na semana`, LayoutGrid]] as const).map(([k, t, sub, Icon]) => (
             <motion.button key={k} whileTap={{ scale: 0.97 }} onClick={() => goAgenda(k)} className="flex items-center gap-2.5 rounded-full bg-card py-2 pl-2 pr-4 text-left">
               <span className="grid size-9 shrink-0 place-items-center rounded-full bg-otan/12 text-otan"><Icon size={17} /></span>
-              <span className="min-w-0"><b className="block truncate text-[13px] font-semibold">{t}</b><span className="block truncate text-[11.5px] text-mute">{sub}</span></span>
+              <span className="min-w-0"><b className="block truncate text-sm font-semibold">{t}</b><span className="block truncate text-cap text-mute">{sub}</span></span>
             </motion.button>
           ))}
         </motion.div>
 
         {/* Entrou / saiu */}
         <motion.div {...rise} transition={{ ...spring, delay: 0.09 }} className="grid grid-cols-2 gap-3">
-          <div className="flex flex-col gap-3.5 rounded-[26px] bg-card p-5">
-            <span className="flex items-start justify-between gap-2 text-[13.5px] text-mute">Entrou
-<span className="text-[11.5px]">neste mês</span></span>
-            <p className="num text-[24px] leading-none text-[var(--c-pos)]"><CountUp value={Math.round(a.income)} prefix="+R$ " /></p>
+          <div className="flex flex-col gap-3.5 rounded-lg bg-card p-5">
+            <span className="flex items-start justify-between gap-2 text-sm text-mute">Entrou
+<span className="text-cap">neste mês</span></span>
+            <p className="num text-h2 leading-none text-[var(--c-pos)]"><CountUp value={Math.round(a.income)} prefix="+R$ " /></p>
           </div>
-          <div className="flex flex-col gap-3.5 rounded-[26px] bg-card p-5">
-            <span className="flex items-start justify-between gap-2 text-[13.5px] text-mute">Saiu
-              {a.income > 0 && <span className="rounded-full bg-ink px-2.5 py-1 text-[11.5px] font-semibold text-cotton">{Math.round((a.expense / a.income) * 100)}%</span>}</span>
-            <p className="num text-[24px] leading-none"><CountUp value={Math.round(a.expense)} prefix="−R$ " /></p>
+          <div className="flex flex-col gap-3.5 rounded-lg bg-card p-5">
+            <span className="flex items-start justify-between gap-2 text-sm text-mute">Saiu
+              {a.income > 0 && <span className="rounded-full bg-ink px-2.5 py-1 text-cap font-semibold text-cotton">{Math.round((a.expense / a.income) * 100)}%</span>}</span>
+            <p className="num text-h2 leading-none"><CountUp value={Math.round(a.expense)} prefix="−R$ " /></p>
           </div>
         </motion.div>
 
         {/* Para onde foi: colunas por categoria */}
         <motion.div {...rise} transition={{ ...spring, delay: 0.12 }}>
-          <section className="rounded-[26px] bg-card p-5">
-            <div className="flex items-baseline justify-between text-[14px] text-mute"><span>Para onde foi</span><button onClick={() => go("fluxo")} className="font-semibold">Ver fluxo</button></div>
-            <p className="num mt-2.5 text-[34px] leading-none">{brl(a.expense, false)}</p>
-            {a.categories.length === 0 ? <p className="mt-4 text-[14px] text-mute">Nenhum gasto este mês ainda.</p> : (
+          <section className="rounded-lg bg-card p-5">
+            <div className="flex items-baseline justify-between text-body text-mute"><span>Para onde foi</span><button onClick={() => go("fluxo")} className="font-semibold">Ver fluxo</button></div>
+            <p className="num mt-2.5 text-h1 leading-none">{brl(a.expense, false)}</p>
+            {a.categories.length === 0 ? <p className="mt-4 text-body text-mute">Nenhum gasto este mês ainda.</p> : (
               <div className="mt-4"><StripeBars items={a.categories.map((c) => ({ name: c.name, value: c.value, delta: c.prev > 0 ? (c.value - c.prev * (a.dayOfMonth / a.dim)) / (c.prev * (a.dayOfMonth / a.dim)) : null }))} /></div>
             )}
           </section>
@@ -138,15 +139,15 @@ export function InicioScreen({ snap, a, go, goAgenda }: { snap: Snapshot; a: Ana
         {/* Contas */}
         <motion.div {...rise} transition={{ ...spring, delay: 0.18 }}>
           <div className="mb-3 flex items-center justify-between px-1">
-            <p className="ttl text-[17px]">Contas do mês <span className="num ml-1 text-[15px] text-mute">{brl(a.upcomingBills, false)}</span></p>
-            <button onClick={() => setBillSheet(true)} className="flex h-8 items-center gap-1 text-[13px] font-semibold text-mute" aria-label="Adicionar conta fixa"><Plus size={14} /> Conta fixa</button>
+            <p className="ttl text-lg">Contas do mês <span className="num ml-1 text-body text-mute">{brl(a.upcomingBills, false)}</span></p>
+            <button onClick={() => setBillSheet(true)} className="flex h-8 items-center gap-1 text-sm font-semibold text-mute" aria-label="Adicionar conta fixa"><Plus size={14} /> Conta fixa</button>
           </div>
-          <section className="rounded-[24px] bg-card px-5 py-1">
-          {upcoming.length === 0 ? <p className="py-4 text-[14px] text-mute">Nenhuma conta pendente este mês.</p> :
+          <section className="rounded-lg bg-card px-5 py-1">
+          {upcoming.length === 0 ? <p className="py-4 text-body text-mute">Nenhuma conta pendente este mês.</p> :
             upcoming.map((b) => <BillRow key={b.id} b={b} day={a.dayOfMonth} ym={a.ym} />)}
           {paid.length > 0 && (
             <div className="flex flex-wrap gap-1.5 border-t border-cotton pb-3 pt-3">
-              <span className="mr-1 self-center text-[12px] text-mute">Pagas:</span>
+              <span className="mr-1 self-center text-cap text-mute">Pagas:</span>
               {paid.map((b) => <PaidChip key={b.id} b={b} />)}
             </div>
           )}
@@ -157,10 +158,10 @@ export function InicioScreen({ snap, a, go, goAgenda }: { snap: Snapshot; a: Ana
         {snap.txs.length > 0 && (
           <motion.div {...rise} transition={{ ...spring, delay: 0.24 }}>
             <div className="mb-3 flex items-center justify-between px-1">
-              <p className="ttl text-[17px]">Recentes</p>
-              <button onClick={() => go("fluxo")} className="text-[13px] font-semibold text-mute">Ver tudo</button>
+              <p className="ttl text-lg">Recentes</p>
+              <button onClick={() => go("fluxo")} className="text-sm font-semibold text-mute">Ver tudo</button>
             </div>
-            <section className="rounded-[24px] bg-card px-5 py-1">
+            <section className="rounded-lg bg-card px-5 py-1">
               <TxList items={snap.txs.filter((t) => t.date <= snap.today).slice(0, 4)} meta={(t) => `${relativeDay(t.date, snap.today)} · ${t.category}`} />
             </section>
           </motion.div>
@@ -182,19 +183,19 @@ export function BillRow({ b, day, ym }: { b: Bill; day: number; ym: string }) {
   return (
     <div className={`group flex items-center gap-3.5 border-t border-cotton py-3 first:border-0 ${pending ? "opacity-40" : ""}`}>
       <div className="num flex size-10 flex-col items-center justify-center rounded-xl bg-cotton leading-none">
-        <span className="text-[15px]">{String(b.dueDay).padStart(2, "0")}</span>
+        <span className="text-body">{String(b.dueDay).padStart(2, "0")}</span>
         <span className="mt-0.5 text-[9px] uppercase text-mute">{["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][Number(ym.slice(5)) - 1]}</span>
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[15px]">{b.name}</p>
-        <p className={`text-[12px] ${d < 0 ? "text-gravy" : "text-mute"}`}>{when}</p>
+        <p className="truncate text-body">{b.name}</p>
+        <p className={`text-cap ${d < 0 ? "text-gravy" : "text-mute"}`}>{when}</p>
       </div>
-      <span className="num text-[15px]">{brl(b.amount)}</span>
+      <span className="num text-body">{brl(b.amount)}</span>
       <button disabled={pending} onClick={() => start(() => toggleBill(b.id))} aria-label={`Marcar ${b.name} como paga`}
         className="grid size-9 place-items-center rounded-full border border-sand text-mute transition hover:border-ink hover:bg-ink hover:text-cotton">
         <Check size={15} />
       </button>
-      <button onClick={() => start(() => deleteBill(b.id))} className="grid size-7 place-items-center text-[16px] text-faint hover:text-gravy" aria-label={`Remover ${b.name}`}>×</button>
+      <button onClick={() => start(() => deleteBill(b.id))} className="grid size-7 place-items-center text-lg text-faint hover:text-gravy" aria-label={`Remover ${b.name}`}>×</button>
     </div>
   )
 }
@@ -203,7 +204,7 @@ export function PaidChip({ b }: { b: Bill }) {
   const [pending, start] = useTransition()
   return (
     <button disabled={pending} onClick={() => start(() => toggleBill(b.id))} title="Desfazer pagamento" aria-label={`Desfazer pagamento de ${b.name}`}
-      className={`flex h-8 items-center gap-1.5 rounded-full bg-cotton px-3 text-[12px] text-smoke ${pending ? "opacity-40" : ""}`}>
+      className={`flex h-8 items-center gap-1.5 rounded-full bg-cotton px-3 text-cap text-smoke ${pending ? "opacity-40" : ""}`}>
       <Check size={12} className="text-gravy" /> {b.name} <RotateCcw size={11} className="text-faint" />
     </button>
   )
@@ -229,29 +230,29 @@ function SettingsSheet({ open, onClose, limit, email, admin, name, onPlan, onPla
     window.addEventListener("keydown", k)
     return () => window.removeEventListener("keydown", k)
   }, [open, onClose])
-  const row = "flex min-h-[52px] py-2.5 w-full items-center gap-3 px-4 text-left text-[15px]"
+  const row = "flex min-h-[52px] py-2.5 w-full items-center gap-3 px-4 text-left text-body"
   return (
     <Sheet open={open} onClose={onClose} title="Ajustes">
-          <div className="overflow-hidden rounded-[24px] bg-card">
+          <div className="overflow-hidden rounded-lg bg-card">
             <div className="flex items-center gap-3 border-b border-cotton px-4 py-4">
-              <span className="ttl grid size-11 place-items-center rounded-full bg-ink text-[16px] text-cotton">{name[0]?.toUpperCase()}</span>
-              <div className="min-w-0"><p className="ttl truncate text-[16px]">{name}</p><p className="truncate text-[12px] text-mute">{email}</p></div>
+              <span className="ttl grid size-11 place-items-center rounded-full bg-ink text-lg text-cotton">{name[0]?.toUpperCase()}</span>
+              <div className="min-w-0"><p className="ttl truncate text-lg">{name}</p><p className="truncate text-cap text-mute">{email}</p></div>
             </div>
 
             <button className={row} onClick={onPlan}>
-              <PiggyBank size={18} className="text-smoke" /><span className="flex-1">Seu plano</span><span className="text-[13px] text-mute">guardar e metas</span><ChevronRight size={16} className="text-faint" />
+              <PiggyBank size={18} className="text-smoke" /><span className="flex-1">Seu plano</span><span className="text-sm text-mute">guardar e metas</span><ChevronRight size={16} className="text-faint" />
             </button>
             <button className={row} onClick={() => setPanel(panel === "teto" ? null : "teto")} aria-expanded={panel === "teto"}>
               <Gauge size={18} className="text-smoke" /><span className="flex-1">Teto do mês</span>
-              <span className="num text-[14px] text-mute">{limit ? brl(limit, false) : "—"}</span>
+              <span className="num text-body text-mute">{limit ? brl(limit, false) : "—"}</span>
             </button>
             <AnimatePresence initial={false}>
               {panel === "teto" && (
                 <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                   <div className="flex gap-2 px-4 pb-3">
-                    <input inputMode="decimal" value={v} onChange={(e) => setV(e.target.value)} aria-label="Teto mensal" className="num h-11 min-w-0 flex-1 rounded-[14px] bg-card px-3 text-[16px] outline-none focus-visible:outline-none focus:ring-2 focus:ring-otan" />
+                    <input inputMode="decimal" value={v} onChange={(e) => setV(e.target.value)} aria-label="Teto mensal" className="num h-11 min-w-0 flex-1 rounded-sm bg-card px-3 text-lg outline-none focus-visible:outline-none focus:ring-2 focus:ring-otan" />
                     <button disabled={pending} onClick={() => start(async () => { await setLimit(Number(v.replace(/\./g, "").replace(",", ".")) || 0); setPanel(null) })}
-                      className="h-11 rounded-[14px] bg-ink px-4 text-[14px] font-semibold text-cotton disabled:opacity-40">{pending ? "…" : "Salvar"}</button>
+                      className="h-11 rounded-sm bg-ink px-4 text-body font-semibold text-cotton disabled:opacity-40">{pending ? "…" : "Salvar"}</button>
                   </div>
                 </motion.div>
               )}
@@ -264,11 +265,11 @@ function SettingsSheet({ open, onClose, limit, email, admin, name, onPlan, onPla
               {panel === "senha" && (
                 <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                   <div className="space-y-2 px-4 pb-3">
-                    <input type="password" autoComplete="current-password" value={cur} onChange={(e) => setCur(e.target.value)} placeholder="Senha atual" className="h-11 w-full rounded-[14px] bg-card px-3 text-[16px] outline-none focus-visible:outline-none focus:ring-2 focus:ring-otan" />
-                    <input type="password" autoComplete="new-password" value={nxt} onChange={(e) => setNxt(e.target.value)} placeholder="Nova senha (8+)" className="h-11 w-full rounded-[14px] bg-card px-3 text-[16px] outline-none focus-visible:outline-none focus:ring-2 focus:ring-otan" />
-                    {msg && <p className="text-[13px] text-smoke">{msg}</p>}
+                    <input type="password" autoComplete="current-password" value={cur} onChange={(e) => setCur(e.target.value)} placeholder="Senha atual" className="h-11 w-full rounded-sm bg-card px-3 text-lg outline-none focus-visible:outline-none focus:ring-2 focus:ring-otan" />
+                    <input type="password" autoComplete="new-password" value={nxt} onChange={(e) => setNxt(e.target.value)} placeholder="Nova senha (8+)" className="h-11 w-full rounded-sm bg-card px-3 text-lg outline-none focus-visible:outline-none focus:ring-2 focus:ring-otan" />
+                    {msg && <p className="text-sm text-smoke">{msg}</p>}
                     <button disabled={pending || !cur || nxt.length < 8} onClick={() => start(async () => { const r = await changePassword(cur, nxt); setMsg(r.error ?? "Senha trocada."); if (!r.error) { setCur(""); setNxt("") } })}
-                      className="h-11 w-full rounded-[14px] bg-ink text-[14px] font-semibold text-cotton disabled:opacity-40">Trocar</button>
+                      className="h-11 w-full rounded-sm bg-ink text-body font-semibold text-cotton disabled:opacity-40">Trocar</button>
                   </div>
                 </motion.div>
               )}
@@ -276,7 +277,7 @@ function SettingsSheet({ open, onClose, limit, email, admin, name, onPlan, onPla
 
             <NotifRow row={row} />
             <button className={row} onClick={() => setSub("atalho")}>
-              <Zap size={18} className="text-smoke" /><span className="flex-1">Atalho do Apple Pay</span><span className="text-[13px] text-mute">lança sozinho</span><ChevronRight size={16} className="text-faint" />
+              <Zap size={18} className="text-smoke" /><span className="flex-1">Atalho do Apple Pay</span><span className="text-sm text-mute">lança sozinho</span><ChevronRight size={16} className="text-faint" />
             </button>
             <button className={row} onClick={() => setSub("convite")}>
               <Send size={18} className="text-smoke" /><span className="flex-1">Chamar amigos</span><ChevronRight size={16} className="text-faint" />
@@ -284,33 +285,35 @@ function SettingsSheet({ open, onClose, limit, email, admin, name, onPlan, onPla
             <button className={row} onClick={() => { onClose(); window.dispatchEvent(new Event("fluxo:install")) }}>
               <Smartphone size={18} className="text-smoke" /><span className="flex-1">Instalar no iPhone</span><ChevronRight size={16} className="text-faint" />
             </button>
-            <button className={row} onClick={() => { onClose(); window.dispatchEvent(new Event("fluxo:fluximetro")) }}>
+            {MASCOTE && <button className={row} onClick={() => { onClose(); window.dispatchEvent(new Event("fluxo:fluximetro")) }}>
               <Sparkles size={18} className="text-smoke" /><span className="flex-1">Conhecer o Fluximetro</span><ChevronRight size={16} className="text-faint" />
-            </button>
+            </button>}
             <button className={row} onClick={onPlanos}>
-              <Crown size={18} className="text-smoke" /><span className="flex-1">Assinatura</span><span className="text-[13px] text-mute">fase de testes</span><ChevronRight size={16} className="text-faint" />
+              <Crown size={18} className="text-smoke" /><span className="flex-1">Assinatura</span><span className="text-sm text-mute">fase de testes</span><ChevronRight size={16} className="text-faint" />
             </button>
             <button className={row} role="switch" aria-checked={bar === "glass"} onClick={toggleBar}>
               <PanelBottom size={18} className="text-smoke" /><span className="flex-1">Barra translúcida</span><Toggle on={bar === "glass"} />
             </button>
             <button className={row} onClick={nextNatal}>
-              <TreePine size={18} className="text-smoke" /><span className="flex-1">Modo Natal</span><span className="text-[13px] font-semibold text-mute">{natal === "auto" ? "Automático" : natal === "on" ? "Ligado" : "Desligado"}</span>
+              <TreePine size={18} className="text-smoke" /><span className="flex-1">Modo Natal</span><span className="text-sm font-semibold text-mute">{natal === "auto" ? "Automático" : natal === "on" ? "Ligado" : "Desligado"}</span>
             </button>
+            {MASCOTE && <>
             <button className={row} onClick={() => { onClose(); window.dispatchEvent(new Event("fluxo:jogo")) }}>
               <Gamepad2 size={18} className="text-smoke" /><span className="flex-1">Jogar com o Fluximetro</span><ChevronRight size={16} className="text-faint" />
             </button>
             <div className={`${row} flex-col !items-stretch gap-2.5`}>
-              <span className="flex items-center gap-3"><Smile size={18} className="text-smoke" /><span className="flex-1">Nível de deboche<small className="block text-[12px] font-normal text-mute">Quanto o Fluximetro pode zoar seus gastos</small></span></span>
-              <div className="grid grid-cols-3 gap-1 rounded-[14px] bg-cotton p-1">
+              <span className="flex items-center gap-3"><Smile size={18} className="text-smoke" /><span className="flex-1">Nível de deboche<small className="block text-cap font-normal text-mute">Quanto o Fluximetro pode zoar seus gastos</small></span></span>
+              <div className="grid grid-cols-3 gap-1 rounded-sm bg-cotton p-1">
                 {([["educado", "Educado"], ["sincero", "Sincero"], ["semfiltro", "Sem filtro"]] as const).map(([k, t]) => (
                   <button key={k} onClick={() => { fxPrefs.setNivel(k); setNivel(k) }} aria-pressed={nivel === k}
-                    className={`h-9 rounded-[11px] text-[13px] font-semibold ${nivel === k ? "bg-card text-ink shadow-sm" : "text-mute"}`}>{t}</button>
+                    className={`h-9 rounded-sm text-sm font-semibold ${nivel === k ? "bg-card text-ink shadow-sm" : "text-mute"}`}>{t}</button>
                 ))}
               </div>
             </div>
             <button className={row} role="switch" aria-checked={talk} onClick={() => { fxPrefs.setTalk(!talk); setTalk(!talk) }}>
               <MessageCircle size={18} className="text-smoke" /><span className="flex-1">Comentar lançamentos</span><Toggle on={talk} />
             </button>
+            </>}
             {admin && <a href="/admin" className={row}><Shield size={18} className="text-smoke" /><span className="flex-1">Painel admin</span><ChevronRight size={16} className="text-faint" /></a>}
             <button onClick={() => start(() => logout())} className={`${row} border-t border-cotton text-gravy`}><LogOut size={18} /><span>Sair</span></button>
           </div>
@@ -365,42 +368,28 @@ function NotifRow({ row }: { row: string }) {
   return (
     <button className={row} role="switch" aria-checked={on} disabled={!can || busy}
       onClick={async () => { setBusy(true); try { if (on) await n.desligar(); else await n.ligar() } finally { setBusy(false) } }}>
-      <Bell size={18} className="text-smoke" /><span className="flex-1">Recados do Fluximetro<small className="block text-[12px] font-normal text-mute">{sub}</small></span>
+      <Bell size={18} className="text-smoke" /><span className="flex-1">Avisos<small className="block text-cap font-normal text-mute">{sub}</small></span>
       {can && <Toggle on={on} />}
     </button>
   )
 }
 
-/** Cartão baixinho do Fluximetro: o cofrinho azul pula, pisca e recebe moeda; ao lado, o recado e os atalhos. */
+/** Cartão de recados: o aviso mais importante do momento e os atalhos de perguntar e lançar conversando. */
 function FluximetroCard({ tip }: { tip?: { tone?: string; title: string; text: string } }) {
   const tight = tip?.tone === "warn"
   return (
-    <div className="flex items-center gap-3 rounded-[22px] border border-[var(--glass-edge)] bg-card py-2.5 pl-2.5 pr-3.5">
-      <button onClick={() => window.dispatchEvent(new Event("fluxo:conversa"))} aria-label="Conversar com o Fluximetro"
-        className="grid size-[64px] shrink-0 place-items-center overflow-hidden rounded-[16px] bg-[linear-gradient(180deg,#F8FAFB,#D6E6F0)]">
-        <svg viewBox="0 0 100 84" className="fx-pig w-[52px] overflow-visible" aria-hidden>
-          <circle className="fx-coin" cx="50" cy="6" r="5.5" fill="#F8FAFB" stroke="#76B7DA" strokeWidth="2" />
-          <g className="fx-body">
-            <ellipse cx="50" cy="48" rx="32" ry="25" fill="#003E64" />
-            <ellipse cx="82" cy="47" rx="6" ry="7" fill="#003E64" />
-            <ellipse cx="38" cy="37" rx="10" ry="5" fill="rgb(255 255 255/.2)" />
-            <rect x="41" y="20" width="18" height="4.5" rx="2.2" fill="#00182B" />
-            <g className="fx-eyes">
-              <ellipse cx="42" cy={tight ? 49 : 46} rx="3.6" ry={tight ? 2.4 : 4.8} fill="#F8FAFB" />
-              <ellipse cx="58" cy={tight ? 49 : 46} rx="3.6" ry={tight ? 2.4 : 4.8} fill="#F8FAFB" />
-            </g>
-            <rect x="27" y="68" width="8" height="11" rx="4" fill="#002F4D" />
-            <rect x="63" y="68" width="8" height="11" rx="4" fill="#002F4D" />
-          </g>
-        </svg>
+    <div className="flex items-center gap-3 rounded-lg border border-[var(--glass-edge)] bg-card py-2.5 pl-2.5 pr-3.5">
+      <button onClick={() => window.dispatchEvent(new Event("fluxo:conversa"))} aria-label="Lançar conversando"
+        className="block size-12 shrink-0">
+        <Cofrinho state={tight ? "apertado" : "ideia"} label="" />
       </button>
       <div className="min-w-0 flex-1">
-        <p className="line-clamp-2 text-[13px] leading-snug text-smoke">
-          {tip ? <><b className="font-semibold text-ink">{tip.title}</b> {tip.text}</> : <>Tudo tranquilo. Se o dinheiro aprontar, eu dedo-duro na hora.</>}
+        <p className="line-clamp-2 text-sm leading-snug text-smoke">
+          {tip ? <><b className="font-semibold text-ink">{tip.title}</b> {tip.text}</> : <>Tudo em dia. Se algo pedir atenção, aparece aqui.</>}
         </p>
         <div className="mt-1.5 flex gap-1.5">
-          <button onClick={() => window.dispatchEvent(new Event("fluxo:comprar"))} className="rounded-full bg-ink px-2.5 py-1 text-[12px] font-semibold text-cotton">Posso comprar?</button>
-          <button onClick={() => window.dispatchEvent(new Event("fluxo:conversa"))} className="rounded-full border border-[var(--glass-edge)] px-2.5 py-1 text-[12px] font-semibold text-ink">Conversar</button>
+          <button onClick={() => window.dispatchEvent(new Event("fluxo:comprar"))} className="rounded-full bg-ink px-2.5 py-1 text-cap font-semibold text-cotton">Posso comprar?</button>
+          <button onClick={() => window.dispatchEvent(new Event("fluxo:conversa"))} className="rounded-full border border-[var(--glass-edge)] px-2.5 py-1 text-cap font-semibold text-ink">Conversar</button>
         </div>
       </div>
     </div>

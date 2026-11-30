@@ -71,7 +71,7 @@ export function parseMoney(raw: string): number | null {
   return Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null
 }
 
-const MONEY_RE = /(r\$\s*)?\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?(?:\s*(?:mil|k)\b)?|(r\$\s*)?\d+(?:[.,]\d{1,2})?(?:\s*(?:mil|k)\b)?/gi
+const MONEY_RE = /(r\$\s*)?\d{1,3}(?:\.\d{3})*(?!\d)(?:,\d{1,2})?(?:\s*(?:mil|k)\b)?|(r\$\s*)?\d+(?:[.,]\d{1,2})?(?:\s*(?:mil|k)\b)?/gi
 
 /** Valores em dinheiro numa frase, ignorando datas ("dia 12", "12/03") e parcelas ("10x"). */
 function moneyIn(text: string) {

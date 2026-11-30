@@ -104,8 +104,8 @@ export function Jogo({ open, onClose }: { open: boolean; onClose: () => void }) 
           initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 40 }} transition={{ type: "spring", stiffness: 380, damping: 34 }}>
           <header className="flex items-center justify-between px-5 pb-2 pt-[max(18px,env(safe-area-inset-top))]">
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-faint">Pega a grana</p>
-              <p className="num text-[32px] leading-none">R$ {score}</p>
+              <p className="text-cap font-semibold uppercase tracking-[0.06em] text-faint">Pega a grana</p>
+              <p className="num text-h1 leading-none">R$ {score}</p>
             </div>
             <div className="flex items-center gap-3">
               <span className="flex gap-1" aria-label={`${lives} vidas`}>{[0, 1, 2].map((i) => <Heart key={i} size={18} className={i < lives ? "fill-otan text-otan" : "text-sand-2"} />)}</span>
@@ -126,17 +126,17 @@ export function Jogo({ open, onClose }: { open: boolean; onClose: () => void }) 
                   <div className="flex max-w-[300px] flex-col items-center gap-4 text-center">
                     {phase === "start" ? (
                       <>
-                        <h2 className="ttl text-[30px] leading-tight">Ajuda o Fluximetro a encher o cofrinho</h2>
-                        <p className="text-[15px] leading-relaxed text-smoke">Arraste ele pros lados. Moeda vale R$ 1, nota vale R$ 5. Boleto tira uma vida, igual na vida real.</p>
+                        <h2 className="ttl text-h1 leading-tight">Ajuda o Fluximetro a encher o cofrinho</h2>
+                        <p className="text-body leading-relaxed text-smoke">Arraste ele pros lados. Moeda vale R$ 1, nota vale R$ 5. Boleto tira uma vida, igual na vida real.</p>
                       </>
                     ) : (
                       <>
-                        <h2 className="ttl text-[30px] leading-tight">Você guardou R$ {score}</h2>
-                        <p className="text-[15px] leading-relaxed text-smoke">{fim}</p>
-                        <p className="text-[13px] text-mute">Recorde: R$ {Math.max(best, score)}</p>
+                        <h2 className="ttl text-h1 leading-tight">Você guardou R$ {score}</h2>
+                        <p className="text-body leading-relaxed text-smoke">{fim}</p>
+                        <p className="text-sm text-mute">Recorde: R$ {Math.max(best, score)}</p>
                       </>
                     )}
-                    <button onClick={startGame} className="mt-2 h-14 w-full rounded-[28px] bg-ink font-semibold text-cotton">{phase === "start" ? "Jogar" : "Jogar de novo"}</button>
+                    <button onClick={startGame} className="mt-2 h-14 w-full rounded-full bg-ink font-semibold text-cotton">{phase === "start" ? "Jogar" : "Jogar de novo"}</button>
                   </div>
                 </motion.div>
               )}

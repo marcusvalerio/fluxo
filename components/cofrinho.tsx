@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef } from "react"
 import { useReducedMotion } from "framer-motion"
+import { CalendarClock, CircleDollarSign, CreditCard, Lightbulb, Loader, PiggyBank, Sparkles, TriangleAlert, Wallet, type LucideIcon } from "lucide-react"
+import { MASCOTE } from "@/lib/mascote"
 import { fantasiaMarkup, fantasiaRosto, type Fantasia } from "@/lib/fantasia"
 import { lightsBack, lightsFront } from "@/lib/natal"
 import { COFRE, COFRINHO_COLOR, COFRINHO_DARK, COFRINHO_LEGS, SHAPES, type CofrinhoState, type ShapeSpec } from "@/lib/cofrinho"
@@ -47,8 +49,28 @@ export interface CofrinhoProps {
   fantasia?: Fantasia | null
 }
 
+// símbolo neutro que entra no lugar do mascote enquanto ele está no conserto
+const SIMBOLO: Record<CofrinhoState, LucideIcon> = {
+  normal: Wallet, feliz: Sparkles, pensando: Loader, carregando: Loader, guardou: PiggyBank,
+  moeda: CircleDollarSign, conta: CalendarClock, fatura: CreditCard, ideia: Lightbulb, apertado: TriangleAlert,
+}
+function Simbolo({ state = "normal", className, label }: CofrinhoProps) {
+  const I = SIMBOLO[state]
+  return (
+    <span role={label ? "img" : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : true}
+      className={`grid aspect-square w-full place-items-center rounded-[28%] bg-sand text-otan ${className ?? ""}`}>
+      <I className="size-[46%]" strokeWidth={1.75} />
+    </span>
+  )
+}
+
+/** O Fluximetro (ou o símbolo neutro, com a chave MASCOTE desligada). */
+export function Cofrinho(props: CofrinhoProps) {
+  return MASCOTE ? <CofrinhoVivo {...props} /> : <Simbolo {...props} />
+}
+
 /** O Fluximetro. Troca de forma de um jeito contínuo, sem saltos, quando `state` muda. */
-export function Cofrinho({ state = "normal", swing = false, follow = false, className, label = "Fluximetro", lights = false, legs: withLegs = false, fantasia = null }: CofrinhoProps) {
+function CofrinhoVivo({ state = "normal", swing = false, follow = false, className, label = "Fluximetro", lights = false, legs: withLegs = false, fantasia = null }: CofrinhoProps) {
   const reduced = !!useReducedMotion()
   const svg = useRef<SVGSVGElement>(null)
   const body = useRef<SVGGElement>(null)

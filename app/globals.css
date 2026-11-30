@@ -29,8 +29,9 @@
   --text-h2: 24px;    --text-h2--line-height: 30px;
   --text-h1: 32px;    --text-h1--line-height: 36px;
   --text-hero: 40px;  --text-hero--line-height: 44px;
+  --text-display: 48px; --text-display--line-height: 52px;
 
-  --radius-xs: 8px; --radius-sm: 12px; --radius-md: 16px; --radius-lg: 24px;
+  --radius-xs: 8px; --radius-sm: 12px; --radius-md: 16px; --radius-lg: 24px; --radius-xl: 32px;
 }
 
 :root {
@@ -56,7 +57,7 @@
 }
 
 /* ===== medidas: tudo sai daqui =====
-   grade de 4 px · tipo 12/13/15/17/20/24/32/40 · raios 8/12/16/24/pílula
+   grade de 4 px · tipo 12/13/15/17/20/24/32/40/48 · raios 8/12/16/24/32/pílula
    movimento: 3 curvas e 3 durações */
 :root {
   --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 24px; --r-pill: 999px;

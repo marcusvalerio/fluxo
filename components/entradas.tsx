@@ -31,18 +31,18 @@ export function Entradas({ snap }: { snap: Snapshot }) {
   return (
     <div className="flex flex-col gap-4">
       {snap.entradas.length === 0 ? (
-        <div className="flex flex-col items-center rounded-[24px] bg-card px-6 py-8 text-center">
-          <span className="grid size-12 place-items-center rounded-full bg-cotton text-[#3E7A2A]"><Icon name="salary" size={24} active /></span>
-          <p className="ttl mt-3 text-[18px]">Programe o que entra</p>
-          <p className="mt-1 text-[14px] text-smoke">Salário, adiantamento, freela. O Fluxo já conta com esse dinheiro e, no dia, pergunta se caiu.</p>
-          <button onClick={() => setEdit("nova")} className="mt-4 h-11 rounded-full bg-ink px-5 text-[14px] font-semibold text-cotton">Programar entrada</button>
+        <div className="flex flex-col items-center rounded-lg bg-card px-6 py-8 text-center">
+          <span className="grid size-12 place-items-center rounded-full bg-cotton text-pos"><Icon name="salary" size={24} active /></span>
+          <p className="ttl mt-3 text-h3">Programe o que entra</p>
+          <p className="mt-1 text-body text-smoke">Salário, adiantamento, freela. O Fluxo já conta com esse dinheiro e, no dia, pergunta se caiu.</p>
+          <button onClick={() => setEdit("nova")} className="mt-4 h-11 rounded-full bg-ink px-5 text-body font-semibold text-cotton">Programar entrada</button>
         </div>
       ) : (
         <>
-          <div className="rounded-[24px] bg-card p-4">
+          <div className="rounded-lg bg-card p-4">
             <div className="flex items-end justify-between">
-              <div><p className="text-[12px] text-mute">Esperado neste mês</p><p className="num text-[30px] leading-none">{brl(total, false)}</p></div>
-              <span className="rounded-full bg-[#3E7A2A]/12 px-2.5 py-1 text-[11.5px] font-semibold text-[#3E7A2A]">{prev.length} {prev.length === 1 ? "entrada" : "entradas"}</span>
+              <div><p className="text-cap text-mute">Esperado neste mês</p><p className="num text-h1 leading-none">{brl(total, false)}</p></div>
+              <span className="rounded-full bg-[#3E7A2A]/12 px-2.5 py-1 text-cap font-semibold text-pos">{prev.length} {prev.length === 1 ? "entrada" : "entradas"}</span>
             </div>
             {/* linha do tempo: um palito por dia; as entradas sobem do tamanho do valor */}
             <div className="mt-4 grid h-[44px] items-end gap-[2px]" style={{ gridTemplateColumns: `repeat(${dim},1fr)` }}>
@@ -55,31 +55,31 @@ export function Entradas({ snap }: { snap: Snapshot }) {
                 )
               })}
             </div>
-            <div className="mt-1.5 flex justify-between text-[10.5px] text-faint"><span>1</span><span>hoje</span><span>{dim}</span></div>
+            <div className="mt-1.5 flex justify-between text-cap text-faint"><span>1</span><span>hoje</span><span>{dim}</span></div>
           </div>
 
-          <div className="rounded-[24px] bg-card px-4 py-1">
+          <div className="rounded-lg bg-card px-4 py-1">
             {snap.entradas.map((e) => {
               const ps = prev.filter((p) => p.entradaId === e.id)
               const soma = e.partes.reduce((a, p) => a + p.valor, 0)
               return (
                 <button key={e.id} onClick={() => setEdit(e)} className="flex w-full items-center gap-3 border-b border-sand py-3 text-left last:border-0">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-[13px] bg-[#3E7A2A]/12 text-[#3E7A2A]"><Icon name="salary" size={20} /></span>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-sm bg-[#3E7A2A]/12 text-pos"><Icon name="salary" size={20} /></span>
                   <span className="min-w-0 flex-1">
-                    <b className="block truncate text-[14px] font-semibold">{e.nome}</b>
+                    <b className="block truncate text-body font-semibold">{e.nome}</b>
                     <span className="mt-0.5 flex flex-wrap gap-1">
                       {e.partes.map((p, i) => (
-                        <span key={i} className={`rounded-full px-2 py-0.5 text-[11px] ${ps[i]?.recebida ? "bg-[#3E7A2A]/12 text-[#3E7A2A]" : "bg-sand text-smoke"}`}>{quando(p)}{e.partes.length > 1 ? ` · ${brl(p.valor, false)}` : ""}{ps[i]?.recebida ? " ✓" : ""}</span>
+                        <span key={i} className={`rounded-full px-2 py-0.5 text-cap ${ps[i]?.recebida ? "bg-[#3E7A2A]/12 text-pos" : "bg-sand text-smoke"}`}>{quando(p)}{e.partes.length > 1 ? ` · ${brl(p.valor, false)}` : ""}{ps[i]?.recebida ? " ✓" : ""}</span>
                       ))}
-                      {e.tipo === "varia" && <span className="rounded-full bg-sand px-2 py-0.5 text-[11px] text-smoke">valor varia</span>}
+                      {e.tipo === "varia" && <span className="rounded-full bg-sand px-2 py-0.5 text-cap text-smoke">valor varia</span>}
                     </span>
                   </span>
-                  <span className="num shrink-0 text-[15px] text-[#3E7A2A]">{e.tipo === "varia" ? "~" : "+"}{brl(soma, false)}</span>
+                  <span className="num shrink-0 text-body text-pos">{e.tipo === "varia" ? "~" : "+"}{brl(soma, false)}</span>
                 </button>
               )
             })}
           </div>
-          <button onClick={() => setEdit("nova")} className="flex h-12 items-center justify-center gap-2 rounded-full border border-dashed border-sand-3 text-[14px] font-semibold text-ink"><Plus size={17} />Programar outra entrada</button>
+          <button onClick={() => setEdit("nova")} className="flex h-12 items-center justify-center gap-2 rounded-full border border-dashed border-sand-3 text-body font-semibold text-ink"><Plus size={17} />Programar outra entrada</button>
         </>
       )}
       <EntradaSheet key={edit === "nova" ? "nova" : edit ? edit.id : "x"} entrada={edit} onClose={() => setEdit(null)} />
@@ -119,8 +119,8 @@ function EntradaSheet({ entrada, onClose }: { entrada: Entrada | "nova" | null; 
           <div className="grid grid-cols-2 gap-2">
             {MODOS.map((m) => (
               <button key={m.id} type="button" onClick={() => trocar(m.id)}
-                className={`rounded-[16px] border bg-card px-3 py-2.5 text-left transition ${modo === m.id ? "border-[var(--c-ink)] shadow-[inset_0_0_0_1.5px_var(--c-ink)]" : "border-sand"}`}>
-                <b className="block text-[14px] font-semibold">{m.t}</b><span className="text-[12px] text-mute">{m.s}</span>
+                className={`rounded-md border bg-card px-3 py-2.5 text-left transition ${modo === m.id ? "border-[var(--c-ink)] shadow-[inset_0_0_0_1.5px_var(--c-ink)]" : "border-sand"}`}>
+                <b className="block text-body font-semibold">{m.t}</b><span className="text-cap text-mute">{m.s}</span>
               </button>
             ))}
           </div>
@@ -129,13 +129,13 @@ function EntradaSheet({ entrada, onClose }: { entrada: Entrada | "nova" | null; 
           <Label>{modo === "dividido" ? "Partes" : modo === "varia" ? "Média e dia aproximado" : "Valor e dia"}</Label>
           <AnimatePresence initial={false}>
             {partes.map((p, i) => (
-              <motion.div key={i} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} className="flex flex-col gap-2 rounded-[18px] border border-sand bg-card p-3">
-                {modo === "dividido" && <input className="bg-transparent text-[14px] font-semibold outline-none" value={p.rotulo ?? ""} onChange={(ev) => set(i, { rotulo: ev.target.value })} placeholder={`${i + 1}ª parte`} aria-label="Nome da parte" />}
+              <motion.div key={i} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} className="flex flex-col gap-2 rounded-md border border-sand bg-card p-3">
+                {modo === "dividido" && <input className="bg-transparent text-body font-semibold outline-none" value={p.rotulo ?? ""} onChange={(ev) => set(i, { rotulo: ev.target.value })} placeholder={`${i + 1}ª parte`} aria-label="Nome da parte" />}
                 <div className="flex items-center gap-2">
-                  <span className="text-[13px] text-mute">R$</span>
-                  <input inputMode="decimal" className="num w-full min-w-0 bg-transparent text-[22px] outline-none" value={p.valor || ""} onChange={(ev) => set(i, { valor: Number(ev.target.value.replace(/\./g, "").replace(",", ".")) || 0 })} placeholder="0" aria-label="Valor" />
+                  <span className="text-sm text-mute">R$</span>
+                  <input inputMode="decimal" className="num w-full min-w-0 bg-transparent text-h2 outline-none" value={p.valor || ""} onChange={(ev) => set(i, { valor: Number(ev.target.value.replace(/\./g, "").replace(",", ".")) || 0 })} placeholder="0" aria-label="Valor" />
                 </div>
-                <div className="flex items-center gap-2 text-[13px]">
+                <div className="flex items-center gap-2 text-sm">
                   {modo === "dividido" && (
                     <select className="rounded-full bg-sand px-2.5 py-1.5" value={p.util ? "u" : "f"} onChange={(ev) => set(i, { util: ev.target.value === "u" })} aria-label="Tipo de dia">
                       <option value="f">dia</option><option value="u">dia útil</option>
@@ -149,16 +149,16 @@ function EntradaSheet({ entrada, onClose }: { entrada: Entrada | "nova" | null; 
               </motion.div>
             ))}
           </AnimatePresence>
-          {modo === "dividido" && partes.length < 6 && <button type="button" onClick={() => setPartes([...partes, { dia: 15, util: false, valor: 0 }])} className="self-start px-1 text-[13px] font-semibold text-otan">+ Adicionar parte</button>}
-          {modo === "varia" && <p className="px-1 text-[12.5px] text-mute">Use uma média. No dia, você confirma quanto caiu de verdade.</p>}
+          {modo === "dividido" && partes.length < 6 && <button type="button" onClick={() => setPartes([...partes, { dia: 15, util: false, valor: 0 }])} className="self-start px-1 text-sm font-semibold text-otan">+ Adicionar parte</button>}
+          {modo === "varia" && <p className="px-1 text-sm text-mute">Use uma média. No dia, você confirma quanto caiu de verdade.</p>}
         </div>
-        <button type="button" onClick={() => setPerguntar(!perguntar)} className="flex items-center justify-between gap-3 rounded-[18px] bg-card p-4 text-left" aria-pressed={perguntar}>
-          <span><b className="block text-[14px] font-semibold">Perguntar antes de lançar</b><span className="text-[12.5px] text-mute">No dia, o Fluxo pergunta se caiu e quanto.</span></span>
+        <button type="button" onClick={() => setPerguntar(!perguntar)} className="flex items-center justify-between gap-3 rounded-md bg-card p-4 text-left" aria-pressed={perguntar}>
+          <span><b className="block text-body font-semibold">Perguntar antes de lançar</b><span className="text-sm text-mute">No dia, o Fluxo pergunta se caiu e quanto.</span></span>
           <span className={`relative h-[26px] w-[44px] shrink-0 rounded-full transition ${perguntar ? "bg-ink" : "bg-sand-2"}`}><span className={`absolute top-[3px] size-5 rounded-full bg-cotton transition-all ${perguntar ? "left-[21px]" : "left-[3px]"}`} /></span>
         </button>
-        {erro && <p role="alert" className="px-1 text-[14px] text-gravy">{erro}</p>}
+        {erro && <p role="alert" className="px-1 text-body text-gravy">{erro}</p>}
         <Primary onClick={salvar} disabled={pending}>{pending ? "Salvando…" : "Salvar entrada"}</Primary>
-        {e && <button type="button" onClick={apagar} className="text-[14px] font-semibold text-mute">Apagar entrada</button>}
+        {e && <button type="button" onClick={apagar} className="text-body font-semibold text-mute">Apagar entrada</button>}
       </div>
     </Sheet>
   )
@@ -177,22 +177,22 @@ export function CaiuCard({ snap }: { snap: Snapshot }) {
   const v = Number(valor.replace(/\./g, "").replace(",", ".")) || p.valor
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={spring}
-      className="flex flex-col gap-3 rounded-[24px] bg-[linear-gradient(160deg,#1F5F8B,#003E64_55%,#0A3350)] p-4 text-[#F8FAFB]">
+      className="flex flex-col gap-3 rounded-lg bg-[linear-gradient(160deg,#1F5F8B,#003E64_55%,#0A3350)] p-4 text-[#F8FAFB]">
       <div className="flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-[14px] bg-white/15"><Icon name="salary" size={22} active /></span>
-        <div className="min-w-0"><b className="ttl block text-[18px] leading-tight">Caiu {/sal[aá]rio/i.test(p.nome) ? "o salário" : p.nome.toLowerCase()}?</b>
-          <span className="text-[12.5px] text-[#D6E6F0]">{p.rotulo ? `${p.rotulo} · ` : ""}{p.atrasada ? `era pro dia ${p.dia}` : "era pra hoje"}{p.varia ? " · valor varia" : ""}</span></div>
+        <span className="grid size-11 place-items-center rounded-sm bg-white/15"><Icon name="salary" size={22} active /></span>
+        <div className="min-w-0"><b className="ttl block text-h3 leading-tight">Caiu {/sal[aá]rio/i.test(p.nome) ? "o salário" : p.nome.toLowerCase()}?</b>
+          <span className="text-sm text-[#D6E6F0]">{p.rotulo ? `${p.rotulo} · ` : ""}{p.atrasada ? `era pro dia ${p.dia}` : "era pra hoje"}{p.varia ? " · valor varia" : ""}</span></div>
       </div>
-      <div className="flex items-baseline justify-between rounded-[16px] bg-white/10 px-3.5 py-2.5">
+      <div className="flex items-baseline justify-between rounded-md bg-white/10 px-3.5 py-2.5">
         {mexer
-          ? <input autoFocus inputMode="decimal" className="num w-full bg-transparent text-[26px] text-white outline-none" value={valor} onChange={(ev) => setValor(ev.target.value)} aria-label="Quanto caiu" />
-          : <span className="num text-[26px]">{brl(v)}</span>}
-        {!mexer && <button onClick={() => setMexer(true)} className="shrink-0 text-[12.5px] font-semibold text-[#D6E6F0]">Mudar valor</button>}
+          ? <input autoFocus inputMode="decimal" className="num w-full bg-transparent text-h2 text-white outline-none" value={valor} onChange={(ev) => setValor(ev.target.value)} aria-label="Quanto caiu" />
+          : <span className="num text-h2">{brl(v)}</span>}
+        {!mexer && <button onClick={() => setMexer(true)} className="shrink-0 text-sm font-semibold text-[#D6E6F0]">Mudar valor</button>}
       </div>
       <div className="grid grid-cols-[1fr_1.4fr] gap-2">
-        <button onClick={() => setOculto(true)} className="h-11 rounded-full border border-white/25 text-[14px] font-semibold">Ainda não</button>
+        <button onClick={() => setOculto(true)} className="h-11 rounded-full border border-white/25 text-body font-semibold">Ainda não</button>
         <button disabled={pending} onClick={() => start(async () => { await confirmarEntrada(p.entradaId, p.parte, v); setOculto(true) })}
-          className="h-11 rounded-full bg-[#F8FAFB] text-[14px] font-semibold text-[#00182B] disabled:opacity-60">{pending ? "Lançando…" : "Sim, caiu"}</button>
+          className="h-11 rounded-full bg-[#F8FAFB] text-body font-semibold text-[#00182B] disabled:opacity-60">{pending ? "Lançando…" : "Sim, caiu"}</button>
       </div>
     </motion.div>
   )
@@ -204,13 +204,13 @@ export function ProximasEntradas({ snap, onOpen }: { snap: Snapshot; onOpen: () 
   if (!lista.length) return null
   const hoje = Number(snap.today.slice(8, 10))
   return (
-    <div className="rounded-[24px] bg-card px-4 py-1">
-      <div className="flex items-center justify-between pb-1 pt-3"><b className="text-[13px] font-semibold text-mute">Próximas entradas</b><button onClick={onOpen} className="text-[12.5px] font-semibold text-otan">Ver todas</button></div>
+    <div className="rounded-lg bg-card px-4 py-1">
+      <div className="flex items-center justify-between pb-1 pt-3"><b className="text-sm font-semibold text-mute">Próximas entradas</b><button onClick={onOpen} className="text-sm font-semibold text-otan">Ver todas</button></div>
       {lista.map((p) => (
         <div key={`${p.entradaId}-${p.parte}`} className="flex items-center gap-3 border-b border-sand py-2.5 last:border-0">
-          <span className="grid size-9 shrink-0 place-items-center rounded-[12px] bg-[#3E7A2A]/12 text-[#3E7A2A]"><Icon name="salary" size={19} /></span>
-          <span className="min-w-0 flex-1"><b className="block truncate text-[13.5px] font-medium">{p.nome}{p.rotulo ? ` · ${p.rotulo}` : ""}</b><span className="text-[12px] text-faint">dia {p.dia}{p.dia > hoje ? ` · em ${p.dia - hoje} ${p.dia - hoje === 1 ? "dia" : "dias"}` : p.dia === hoje ? " · hoje" : " · atrasada"}</span></span>
-          <span className="num text-[14px] text-[#3E7A2A]">{p.varia ? "~" : "+"}{brl(p.valor, false)}</span>
+          <span className="grid size-9 shrink-0 place-items-center rounded-sm bg-[#3E7A2A]/12 text-pos"><Icon name="salary" size={19} /></span>
+          <span className="min-w-0 flex-1"><b className="block truncate text-sm font-medium">{p.nome}{p.rotulo ? ` · ${p.rotulo}` : ""}</b><span className="text-cap text-faint">dia {p.dia}{p.dia > hoje ? ` · em ${p.dia - hoje} ${p.dia - hoje === 1 ? "dia" : "dias"}` : p.dia === hoje ? " · hoje" : " · atrasada"}</span></span>
+          <span className="num text-body text-pos">{p.varia ? "~" : "+"}{brl(p.valor, false)}</span>
         </div>
       ))}
     </div>

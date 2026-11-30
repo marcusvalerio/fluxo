@@ -71,7 +71,7 @@ export function health(s: Snapshot, a: Analysis): Health {
   // 1. quanto do que entrou ficou
   const rate = a.income > 0 ? (a.income - a.expense) / a.income : 0
   f.push({ name: "Sobra do mês", max: 30, points: Math.round(Math.max(0, Math.min(1, rate / 0.3)) * 30),
-    tip: rate >= 0.2 ? `Você guarda ${Math.round(rate * 100)}% do que entra.` : a.income > 0 ? `Só ${Math.max(0, Math.round(rate * 100))}% do que entra está sobrando.` : "Lance suas entradas para medir." })
+    tip: a.income > 0 ? `Até agora sobrou ${Math.max(0, Math.round(rate * 100))}% do que entrou. Dinheiro guardado de verdade é o que vai pras metas.` : "Lance suas entradas para medir." })
   // 2. dentro do teto
   const inside = a.budget > 0 ? a.free >= 0 : true
   f.push({ name: "Dentro do teto", max: 25, points: a.budget <= 0 ? 12 : inside ? 25 : Math.max(0, Math.round(25 * (1 + a.free / a.budget))),
@@ -84,17 +84,23 @@ export function health(s: Snapshot, a: Analysis): Health {
   const over = lims.filter(([c, v]) => (a.byCategory[c] ?? 0) > v).length
   f.push({ name: "Limites", max: 15, points: lims.length ? Math.round(15 * (1 - over / lims.length)) : 8,
     tip: !lims.length ? "Crie limites por categoria." : over ? `${over} ${over === 1 ? "categoria estourou" : "categorias estouraram"}.` : "Todas as categorias no limite." })
-  // 5. reserva (meses de gasto guardados em metas)
-  const saved = s.goals.reduce((x, g) => x + g.saved, 0)
+  // 5. reserva de emergência: só a meta que é reserva (viagem e celular não contam)
+  const reserva = s.goals.filter((g) => /reserva|emerg[eê]ncia|colch[aã]o/i.test(g.name))
+  const saved = reserva.reduce((x, g) => x + g.saved, 0)
   const monthCost = Math.max(1, a.prevExpense || a.expense / Math.max(1, a.dayOfMonth) * a.dim)
   const months = saved / monthCost
-  f.push({ name: "Reserva", max: 15, points: Math.round(Math.min(1, months / 6) * 15), tip: `${months.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} meses de gastos guardados.` })
+  // degraus: 1 mês, 3 meses, 6 meses
+  const degrau = months >= 6 ? 15 : months >= 3 ? 11 : months >= 1 ? 7 : Math.round(months * 7)
+  f.push({ name: "Reserva", max: 15, points: degrau,
+    tip: !reserva.length ? "Crie uma meta chamada Reserva de emergência." : `${months.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} ${months >= 1 && months < 2 ? "mês" : "meses"} de gastos guardados. Próximo degrau: ${months < 1 ? "1 mês" : months < 3 ? "3 meses" : "6 meses"}.` })
   // hábitos sem dados ainda não contam: a nota é proporcional aos que dá para medir
-  const has: Record<string, boolean> = { "Sobra do mês": a.income > 0, "Dentro do teto": a.budget > 0, "Contas em dia": true, Limites: Object.keys(s.limits).length > 0, Reserva: s.goals.length > 0 }
+  const has: Record<string, boolean> = { "Sobra do mês": a.income > 0, "Dentro do teto": a.budget > 0, "Contas em dia": s.bills.length + s.subs.length > 0, Limites: Object.keys(s.limits).length > 0, Reserva: reserva.length > 0 }
   for (const x of f) if (!has[x.name]) x.points = -1
   const counted = f.filter((x) => x.points >= 0)
+  // com menos de 3 hábitos medidos a nota não diz nada: fica incompleta em vez de inflada
+  if (counted.length < 3) return { score: -1, label: "Incompleta", factors: f }
   const score = Math.round((counted.reduce((x, y) => x + y.points, 0) / Math.max(1, counted.reduce((x, y) => x + y.max, 0))) * 100)
-  const label = score >= 80 ? "Ótima" : score >= 60 ? "Boa" : score >= 40 ? "Atenção" : "Crítica"
+  const label = score >= 80 ? "Ótima" : score >= 60 ? "Boa" : score >= 40 ? "Atenção" : "Começando"
   return { score, label, factors: f }
 }
 

@@ -10,6 +10,7 @@ import { Sheet } from "./ui"
 import type { Snapshot } from "@/lib/types"
 import type { Analysis } from "@/lib/finance"
 import { FluxiChat } from "./fluxi-chat"
+import { MASCOTE } from "@/lib/mascote"
 
 // preferências do Fluximetro, guardadas no aparelho
 const KEY = { met: "fluxo-fx-met", humor: "fluxo-fx-humor", nivel: "fluxo-fx-nivel", talk: "fluxo-fx-comenta" }
@@ -22,8 +23,8 @@ const nivel = (): Deboche => {
 }
 export const fxPrefs = {
   nivel, setNivel: (v: Deboche) => { try { localStorage.setItem(KEY.nivel, v) } catch {} },
-  humor: () => nivel() !== "educado",
-  talk: () => read(KEY.talk, true), setTalk: (v: boolean) => write(KEY.talk, v),
+  humor: () => MASCOTE && nivel() !== "educado",
+  talk: () => MASCOTE && read(KEY.talk, true), setTalk: (v: boolean) => write(KEY.talk, v),
 }
 
 /** O que o app pede pro Fluximetro fazer: mudar de forma e dizer alguma coisa. */
@@ -40,11 +41,11 @@ const CONVITES = [
 /** Falas para quando você lança algo. `serio` desliga as piadas. */
 export function falaDoLancamento(kind: "income" | "expense", label: string, tight: boolean, serio: boolean): FxReaction {
   if (kind === "income") return { state: "guardou", text: serio ? `Entrada anotada: ${label}.` : pick(["Plim! Dinheiro entrando. Separo um pouco pras metas?", "Opa! Meu ponteiro até subiu.", "Entrada anotada. Hoje eu durmo tranquilo."]) }
-  if (tight) return { state: "apertado", text: serio ? "Esse passou do teto. Bora segurar até o próximo salário?" : fxPrefs.nivel() === "semfiltro" ? "Passou do teto. Parabéns, agora o mês é que tá te gastando." : "Esse passou do teto. Bora segurar até o próximo salário?" }
+  if (tight) return { state: "apertado", text: serio ? "Esse passou do teto. Bora segurar até o próximo salário?" : "Esse passou do teto. Bora segurar até o próximo salário?" }
   if (serio) return { state: "pensando", text: `Anotado: ${label}.`, ms: 1400 }
   const forte = fxPrefs.nivel() === "semfiltro"
   if (forte && /ifood|delivery|rappi|lanche|pizza|hamb/i.test(label)) return { state: "pensando", text: pick(["De novo? Sua cozinha tá servindo de enfeite.", "Mais um. O motoboy já te chama de patrão.", "Anotado. Já pensou em casar com o iFood? Sai mais barato."]) }
-  if (forte) return { state: "pensando", text: pick(["Lançado. Seu dinheiro pediu demissão.", "Anotado. Eu vi. Todo mundo viu.", "Mais um. Meu ponteiro tá com crise de ansiedade."]) }
+  if (forte) return { state: "pensando", text: pick(["Lançado. Seu dinheiro saiu pra passear.", "Anotado. Não conto pra ninguém."]) }
   if (/ifood|delivery|rappi|lanche|pizza|hamb/i.test(label)) return { state: "pensando", text: pick(["Anotado. O motoboy já sabe seu nome.", "Delivery de novo? Eu anoto e não julgo. Muito."]) }
   return { state: "pensando", text: pick(["Lançado. Seu dinheiro saiu pra passear.", "Anotado. Não conto pra ninguém.", "Pronto. O ponteiro sentiu, mas aguenta."]) }
 }
@@ -120,7 +121,7 @@ export function FluximetroBuddy({ ready, hello, snap, a, natal = false }: { read
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
             onClick={bubble.invite ? openMeet : () => setBubble(null)}
             style={{ transformOrigin: "100% 100%" }}
-            className="absolute bottom-[calc(100%+18px)] right-[calc(100%-8px)] z-10 w-[min(240px,calc(100vw-120px))] cursor-pointer rounded-[20px] rounded-br-[6px] bg-paper px-4 py-3 text-[13.5px] leading-snug text-ink shadow-[0_18px_40px_-10px_rgb(0_0_0/0.45)] ring-1 ring-ink/10">
+            className="absolute bottom-[calc(100%+18px)] right-[calc(100%-8px)] z-10 w-[min(240px,calc(100vw-120px))] cursor-pointer rounded-lg rounded-br-xs bg-paper px-4 py-3 text-sm leading-snug text-ink shadow-[0_18px_40px_-10px_rgb(0_0_0/0.45)] ring-1 ring-ink/10">
             {bubble.text}
           </motion.div>
         )}
@@ -153,21 +154,21 @@ export function MeetSheet({ open, onClose }: { open: boolean; onClose: () => voi
       <div className="flex flex-col gap-5 px-2 pb-2">
         <div className="mx-auto mt-2 w-[120px]"><Cofrinho state={DEMO[i]} swing label="Fluximetro" /></div>
         <div className="text-center">
-          <h2 className="ttl text-[28px] leading-tight">Prazer, Fluximetro</h2>
-          <p className="mx-auto mt-2 max-w-[34ch] text-[15px] leading-relaxed text-smoke">Sou um cofrinho que resolveu cuidar do seu dinheiro. Zero salário e muita opinião. Quando sento no +, até aparecem umas perninhas.</p>
+          <h2 className="ttl text-h1 leading-tight">Prazer, Fluximetro</h2>
+          <p className="mx-auto mt-2 max-w-[34ch] text-body leading-relaxed text-smoke">Sou um cofrinho que resolveu cuidar do seu dinheiro. Zero salário e muita opinião. Quando sento no +, até aparecem umas perninhas.</p>
         </div>
-        <div className="rounded-[24px] bg-card px-4">
+        <div className="rounded-lg bg-card px-4">
           {FACTS.map((f) => (
             <div key={f.title} className="flex items-start gap-3.5 border-b border-cotton py-3.5 last:border-0">
               <span className="grid size-9 shrink-0 place-items-center rounded-full bg-otan/12 text-otan"><f.icon size={17} /></span>
-              <span className="text-[14px] leading-snug text-smoke"><b className="mb-0.5 block text-[15px] font-semibold text-ink">{f.title}</b>{f.text}</span>
+              <span className="text-body leading-snug text-smoke"><b className="mb-0.5 block text-body font-semibold text-ink">{f.title}</b>{f.text}</span>
             </div>
           ))}
         </div>
-        <p className="text-center text-[13px] leading-snug text-mute">Já dá pra lançar gastos e entradas conversando comigo: é só tocar em mim.<br /><span className="inline-flex items-center gap-1.5"><span className="size-2 animate-pulse rounded-full bg-otan" />Em breve: perguntas livres, quando eu ganhar IA.</span></p>
+        <p className="text-center text-sm leading-snug text-mute">Já dá pra lançar gastos e entradas conversando comigo: é só tocar em mim.<br /><span className="inline-flex items-center gap-1.5"><span className="size-2 animate-pulse rounded-full bg-otan" />Em breve: perguntas livres, quando eu ganhar IA.</span></p>
         <div className="grid grid-cols-2 gap-3">
-          <button onClick={() => { onClose(); setTimeout(() => window.dispatchEvent(new Event("fluxo:jogo")), 350) }} className="h-14 rounded-[28px] bg-card font-semibold text-ink">Brincar com ele</button>
-          <button onClick={() => { onClose(); setTimeout(() => window.dispatchEvent(new Event("fluxo:conversa")), 400) }} className="h-14 rounded-[28px] bg-ink font-semibold text-cotton">Conversar</button>
+          <button onClick={() => { onClose(); setTimeout(() => window.dispatchEvent(new Event("fluxo:jogo")), 350) }} className="h-14 rounded-full bg-card font-semibold text-ink">Brincar com ele</button>
+          <button onClick={() => { onClose(); setTimeout(() => window.dispatchEvent(new Event("fluxo:conversa")), 400) }} className="h-14 rounded-full bg-ink font-semibold text-cotton">Conversar</button>
         </div>
       </div>
     </Sheet>
