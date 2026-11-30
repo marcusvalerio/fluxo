@@ -67,6 +67,41 @@ p{max-width:66ch;margin:0 0 12px}.lead{font-size:17px;color:var(--ink-2)}.mute{c
 .gnum{font-variant-numeric:tabular-nums;font-size:34px;font-weight:500;letter-spacing:-.035em;margin-top:-34px;line-height:1}
 .gnum s{text-decoration:none;font-size:.5em;opacity:.62;margin-right:4px;vertical-align:.35em}
 .gsub{font-size:12px;opacity:.8;margin-top:6px}
+.fones{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px}
+.fones figure{margin:0;flex:none;scroll-snap-align:start}
+.fones figcaption{font-size:14px;font-weight:600;margin-bottom:10px}
+.cel{width:340px;height:700px;border-radius:44px;border:10px solid #0B0F1C;overflow:hidden;position:relative;background:var(--paper);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.cel .sc{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}
+.cel .sc::-webkit-scrollbar{display:none}
+.cel .fx-screen{padding:44px 14px 120px;min-height:100%}
+.cel .nav{position:absolute;left:12px;right:12px;bottom:14px}
+.cel .fx-tabbar{height:56px}.cel .fx-plus{width:56px;height:56px}
+.cel .fx-title{font-size:26px;line-height:30px}
+.mini-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;height:120px}
+.mini-bars div{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;height:100%;text-align:center}
+.mini-bars i{display:block;border-radius:4px;background:var(--sunken)}.mini-bars i.on{background:var(--tinta)}
+.mini-bars b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.mini-bars small{font-size:11px;color:var(--mute)}
+.days{display:flex;gap:3px;align-items:end;height:64px}.days i{flex:1;border-radius:2px;background:var(--sunken)}.days i.on{background:var(--tinta)}.days i.today{background:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.cal span{height:36px;display:grid;place-items:center;border-radius:10px;position:relative}
+.cal .h{color:var(--mute);font-size:11px;height:20px}
+.cal .d::after{content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--tinta)}
+.cal .d.p::after{background:var(--pos)}
+.cal .t{background:var(--ink);color:var(--paper);font-weight:600}
+.cc{border-radius:22px;padding:18px;background:var(--leitura);color:var(--on-leitura);height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.cc .bar{height:4px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}.cc .bar i{display:block;height:100%;width:10%;background:var(--on-leitura)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.keys button{height:52px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:500 22px var(--font-sans);border:1px solid var(--line)}
+.keys button.x{background:transparent;border-color:transparent}
+.sheet-h{display:flex;align-items:center;justify-content:space-between}
+
+.grid4m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.grid4m{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.grid4m{grid-template-columns:minmax(0,1fr)}}
+.reta-card{text-align:left;padding:18px 18px 14px}
+.reta-top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.reta-lab span{display:block;font-size:13px;opacity:.85}.reta-lab small{display:block;font-size:12px;opacity:.65;margin-top:2px}
+.reta-num{margin:0!important;font-size:34px}
+.reta-foot{display:flex;justify-content:space-between;font-size:12px;opacity:.7;margin-top:8px;font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;accent-color:var(--tinta);margin:20px 0 4px}
 /* ícones */
 .ics{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
@@ -282,14 +317,24 @@ svg *{transform-box:fill-box}
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Medidor do Início</h2>
-  <p class="lead">Mantive a ideia de que você gosta: um arco que acende o que ainda cabe. Três caminhos de refino. Arraste pra ver cada um com outro valor.</p>
-  <div class="grid3">
-    <div class="box"><span class="tag">Hoje</span><h3 style="margin-top:10px">17 gomos grossos</h3><p class="mute">Pontas redondas e grossas, parecem pílulas. É o que dá o ar infantil.</p><div class="gwrap"><svg class="g" data-k="hoje" viewBox="0 0 300 160" aria-hidden="true"></svg><div class="gnum"><s>R$</s><span class="v">1.418</span></div><div class="gsub">até R$ 1.418 por dia</div></div></div>
-    <div class="box" style="outline:2px solid var(--tinta)"><span class="tag rec">Recomendado</span><h3 style="margin-top:10px">Palitos do logo</h3><p class="mute">O arco feito com os mesmos palitos do logo: 28 traços de ponta redonda, um maior a cada 7. O medidor vira parte da marca.</p><div class="gwrap"><svg class="g" data-k="palitos" viewBox="0 0 300 160" aria-hidden="true"></svg><div class="gnum"><s>R$</s><span class="v">1.418</span></div><div class="gsub">até R$ 1.418 por dia</div></div></div>
-    <div class="box"><span class="tag">Alternativa</span><h3 style="margin-top:10px">Régua de instrumento</h3><p class="mute">40 traços finos e retos, um maior a cada 5, e um ponteiro no valor. Mais técnico, menos marca.</p><div class="gwrap"><svg class="g" data-k="regua" viewBox="0 0 300 160" aria-hidden="true"></svg><div class="gnum"><s>R$</s><span class="v">1.418</span></div><div class="gsub">até R$ 1.418 por dia</div></div></div>
+  <p class="lead">Mantive a ideia de que você gosta: um arco que acende o que ainda cabe. Junto com o de hoje, a primeira proposta e as suas duas ideias. Arraste pra ver todas com outro valor.</p>
+  <div class="grid4m">
+    <div class="box"><span class="tag">Hoje</span><h3 style="margin-top:10px">17 gomos grossos</h3><p class="mute">Parecem pílulas. É o que dá o ar infantil.</p><div class="gwrap"><svg class="g" data-k="hoje" viewBox="0 0 300 160" aria-hidden="true"></svg><div class="gnum"><s>R$</s><span class="v">1.418</span></div><div class="gsub">até R$ 1.418 por dia</div></div></div>
+    <div class="box"><span class="tag">Primeira proposta</span><h3 style="margin-top:10px">Palitos, maior pra dentro</h3><p class="mute">Os palitos maiores apontam pro centro e apertam o número.</p><div class="gwrap"><svg class="g" data-k="palitos" viewBox="0 0 300 160" aria-hidden="true"></svg><div class="gnum"><s>R$</s><span class="v">1.418</span></div><div class="gsub">até R$ 1.418 por dia</div></div></div>
+    <div class="box" style="outline:2px solid var(--tinta)"><span class="tag rec">Sua ideia, arco</span><h3 style="margin-top:10px">Palitos, maior pra fora</h3><p class="mute">Palitos mais curtos e os marcos de 25% saindo pra fora, como uma escala. O miolo fica livre pro número.</p><div class="gwrap"><svg class="g" data-k="fora" viewBox="0 0 300 160" aria-hidden="true"></svg><div class="gnum"><s>R$</s><span class="v">1.418</span></div><div class="gsub">até R$ 1.418 por dia</div></div></div>
+    <div class="box" style="outline:2px solid var(--tinta)"><span class="tag rec">Sua ideia, reta</span><h3 style="margin-top:10px">Palitos em reta</h3><p class="mute">Rótulo à esquerda, valor grande à direita, a régua embaixo. Mais baixo: libera espaço na tela.</p>
+      <div class="gwrap reta-card"><div class="reta-top"><div class="reta-lab"><span>Cabe até dia 30</span><small>teto R$ 4.200</small></div><div class="gnum reta-num"><s>R$</s><span class="v">1.418</span></div></div><svg class="g" data-k="reta" viewBox="-4 0 308 36" aria-hidden="true" style="margin-top:14px"></svg><div class="reta-foot"><span>R$ 0</span><span>até R$ 1.418 por dia</span></div></div></div>
   </div>
   <label class="mute" for="fill" style="display:block;margin-top:20px">Quanto do teto ainda cabe: <b id="pct">34%</b></label>
   <input type="range" id="fill" min="0" max="100" value="34">
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>As telas</h2>
+  <p class="lead">As abas montadas só com as peças abaixo. Todas seguem a mesma estrutura: cabeçalho, a leitura da tela e seções a 32 px uma da outra. Role dentro de cada celular.</p>
+  <div class="ctrl" style="justify-content:flex-start;margin:0 0 18px"><span class="mute" style="align-self:center">Medidor no Início:</span><div class="fx-seg" role="group" aria-label="Medidor no Início" style="width:220px"><button aria-pressed="true" data-m="reta">Reta</button><button aria-pressed="false" data-m="fora">Arco</button></div></div>
+  <div class="fones" id="fones"></div>
+  <p class="mute" style="margin-top:14px">Arraste pro lado pra ver Carteira e Lançar. Dados de exemplo; a barra de abas fica fixa no rodapé de cada celular.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -347,13 +392,14 @@ if(!reduz){const t0=performance.now();const loop=t=>{const s=(t-t0)/1000;for(con
 /* medidores */
 const arco=(k,fill)=>{let h='';const cx=150,cy=150;
  if(k==='hoje'){const S=17;for(let i=0;i<S;i++){const a=Math.PI-((i+.5)/S)*Math.PI,c=Math.cos(a),s=Math.sin(a),on=(i+.5)/S<fill;h+='<line x1="'+(cx+108*c).toFixed(1)+'" y1="'+(cy-108*s).toFixed(1)+'" x2="'+(cx+134*c).toFixed(1)+'" y2="'+(cy-134*s).toFixed(1)+'" stroke="currentColor" stroke-width="15" stroke-linecap="round" opacity="'+(on?1:.22)+'"/>'}}
- if(k==='palitos'){const S=28;for(let i=0;i<=S;i++){const a=Math.PI-(i/S)*Math.PI,c=Math.cos(a),s=Math.sin(a),maj=i%7===0,on=i/S<=fill,r1=maj?100:110;h+='<line x1="'+(cx+r1*c).toFixed(1)+'" y1="'+(cy-r1*s).toFixed(1)+'" x2="'+(cx+132*c).toFixed(1)+'" y2="'+(cy-132*s).toFixed(1)+'" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity="'+(on?1:.22)+'"/>'}}
+ if(k==='palitos'||k==='fora'){const S=28;for(let i=0;i<=S;i++){const a=Math.PI-(i/S)*Math.PI,c=Math.cos(a),s=Math.sin(a),maj=i%7===0,on=i/S<=fill;let r1,r2;if(k==='palitos'){r1=maj?100:110;r2=132}else{r1=106;r2=maj?140:124}h+='<line x1="'+(cx+r1*c).toFixed(1)+'" y1="'+(cy-r1*s).toFixed(1)+'" x2="'+(cx+r2*c).toFixed(1)+'" y2="'+(cy-r2*s).toFixed(1)+'" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity="'+(on?1:.22)+'"/>'}}
  if(k==='regua'){const S=40;for(let i=0;i<=S;i++){const a=Math.PI-(i/S)*Math.PI,c=Math.cos(a),s=Math.sin(a),maj=i%5===0,on=i/S<=fill,r1=maj?110:120;h+='<line x1="'+(cx+r1*c).toFixed(1)+'" y1="'+(cy-r1*s).toFixed(1)+'" x2="'+(cx+132*c).toFixed(1)+'" y2="'+(cy-132*s).toFixed(1)+'" stroke="currentColor" stroke-width="2" opacity="'+(on?1:.28)+'"/>'}
   const a=Math.PI-fill*Math.PI;h+='<line x1="'+(cx+92*Math.cos(a)).toFixed(1)+'" y1="'+(cy-92*Math.sin(a)).toFixed(1)+'" x2="'+(cx+140*Math.cos(a)).toFixed(1)+'" y2="'+(cy-140*Math.sin(a)).toFixed(1)+'" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="'+(cx+140*Math.cos(a)).toFixed(1)+'" cy="'+(cy-140*Math.sin(a)).toFixed(1)+'" r="4" fill="currentColor"/>'}
  return h}
+const reta=(fill,n=32)=>{let h='';const W=300,gap=W/(n-1);for(let i=0;i<n;i++){const x=(i*gap).toFixed(1),maj=i%8===0,on=i/(n-1)<=fill,y1=maj?2:12;h+='<line x1="'+x+'" y1="'+y1+'" x2="'+x+'" y2="34" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity="'+(on?1:.22)+'"/>'}return h}
 const gs=[...document.querySelectorAll('svg.g')],fillEl=document.getElementById('fill'),pct=document.getElementById('pct')
 const brl=n=>Math.round(n).toLocaleString('pt-BR')
-const desenha=()=>{const f=fillEl.value/100;pct.textContent=fillEl.value+'%';for(const g of gs){g.innerHTML=arco(g.dataset.k,f);g.parentElement.querySelector('.v').textContent=brl(4200*f)}}
+const desenha=()=>{const f=fillEl.value/100;pct.textContent=fillEl.value+'%';for(const g of gs){g.innerHTML=g.dataset.k==='reta'?reta(f):arco(g.dataset.k,f);g.closest('.gwrap').querySelector('.v').textContent=brl(4200*f)}}
 fillEl.addEventListener('input',desenha);desenha()
 
 /* ícones */
@@ -362,6 +408,50 @@ document.getElementById('ics').innerHTML=Object.keys(ICONS).map(n=>'<button clas
 for(const el of document.querySelectorAll('[data-i]'))el.innerHTML=ic(el.dataset.i,el.closest('.fx-tabbar,.fx-plus')?20:20)
 document.addEventListener('pointerdown',e=>{if(reduz)return;const h=e.target.closest('button,.fx-row');if(!h)return;h.querySelectorAll('.fx-ic').forEach(x=>{x.classList.remove('play');void x.getBoundingClientRect();x.classList.add('play');clearTimeout(+x.dataset.t);x.dataset.t=setTimeout(()=>x.classList.remove('play'),950)})})
 
+
+/* telas */
+{
+const row=(i,t,m,v,cls='')=>'<div class="fx-row"><span class="fx-tile'+(cls==='pos'?' pos':'')+'" data-i="'+i+'"></span><div class="fx-row-main"><p class="fx-row-title">'+t+'</p><p class="fx-row-meta">'+m+'</p></div>'+(v.startsWith('<')?v:'<span class="fx-row-value num'+(cls==='pos'?' fx-pos':'')+'">'+v+'</span>')+'</div>'
+const sec=(t,body,link='')=>'<section class="fx-section"><div class="fx-section-head"><h2 class="fx-section-title">'+t+'</h2>'+(link?'<button class="fx-link">'+link+'</button>':'')+'</div>'+body+'</section>'
+const head=(eb,t,right)=>'<header class="fx-head"><div><p class="fx-eyebrow">'+eb+'</p><h1 class="fx-title">'+t+'</h1></div>'+right+'</header>'
+const av='<button class="fx-btn secondary" style="width:44px;padding:0" aria-label="Ajustes">A</button>'
+const nav=on=>'<nav class="nav fx-tabs"><div class="fx-tabbar">'+[['home','Início'],['flux','Fluxo'],['agenda','Agenda'],['wallet','Carteira']].map(([i,l])=>'<button'+(l===on?' aria-current="page"':'')+'><span data-i="'+i+'"></span>'+l+'</button>').join('')+'</div><button class="fx-plus" aria-label="Lançar"><span data-i="plus"></span></button></nav>'
+const heroArco='<div class="gwrap" style="padding:16px"><div style="display:flex;justify-content:space-between;font-size:13px;opacity:.85"><span>Livre até dia 30</span><span>Falta 1 dia</span></div><svg class="g-ini" viewBox="0 0 300 160" aria-hidden="true"></svg><div class="gnum"><s>R$</s>1.418<span style="font-size:.5em;opacity:.62">,90</span></div><div class="gsub">Você pode gastar até R$ 1.418 por dia.</div></div>'
+const heroReta='<div class="gwrap reta-card"><div class="reta-top"><div class="reta-lab"><span>Cabe até dia 30</span><small>teto R$ 4.200</small></div><div class="gnum reta-num"><s>R$</s>1.418<span style="font-size:.5em;opacity:.62">,90</span></div></div><svg class="g-ini" viewBox="-4 0 308 36" aria-hidden="true" style="margin-top:14px"></svg><div class="reta-foot"><span>Falta 1 dia</span><span>até R$ 1.418 por dia</span></div></div>'
+const chips='<div style="display:flex;gap:8px;overflow:hidden"><button class="fx-chip" aria-pressed="true">Hoje</button><button class="fx-chip" aria-pressed="false">Contas a pagar</button><button class="fx-chip" aria-pressed="false">Posso comprar?</button></div>'
+const inicio=m=>head('Segunda-feira, 30 de novembro','Boa tarde, Ana',av)+(m==='reta'?heroReta:heroArco)+chips
+ +sec('Contas do mês','<div class="fx-card list">'+row('bolt','Luz','Vence dia 10','<span class="fx-badge warn">Em 3 dias</span>')+row('home','Aluguel','Vence dia 10','<span class="fx-row-value num">R$ 1.800,00</span>')+'</div>','Ver todas')
+ +sec('Recentes','<div class="fx-card list">'+row('salary','Salário','05 de nov · Salário','+R$ 6.000,00','pos')+row('cart','Mercado','08 de nov · Débito','−R$ 412,30')+row('bag','Tênis · 1/3','15 de nov · Nubank','−R$ 100,00')+'</div>','Ver tudo')
+const fluxo=head('Seu fluxo','Novembro','<div class="fx-seg" style="width:150px"><button aria-pressed="true">Mês</button><button aria-pressed="false">6 meses</button></div>')
+ +'<div class="fx-card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="fx-label">Teto do mês</span><span class="fx-badge pos">No ritmo</span></div><p class="num fx-fig-lg" style="margin:6px 0 0">R$ 2.781<span style="font-size:15px;color:var(--mute);font-weight:500;letter-spacing:0"> de R$ 4.200</span></p><div class="fx-bar" style="margin-top:14px"><i style="width:66%"></i></div><div style="display:flex;justify-content:space-between;margin-top:8px" class="fx-label num"><span>66% usado</span><span>Falta 1 dia</span></div></div>'
+ +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="fx-card"><span class="fx-label">Entrou</span><p class="num fx-fig fx-pos" style="margin:4px 0 0">+R$ 6.000</p></div><div class="fx-card"><span class="fx-label">Saiu</span><p class="num fx-fig" style="margin:4px 0 0">−R$ 2.781</p></div></div>'
+ +sec('Para onde foi','<div class="fx-card"><div class="mini-bars">'+[['1.800','Moradia',100,1],['412','Mercado',23],['300','Compras',17],['269','Outros',15]].map(([v,n,h,on])=>'<div><b>'+v+'</b><i class="'+(on?'on':'')+'" style="height:'+h+'%"></i><small>'+n+'</small></div>').join('')+'</div></div>')
+ +sec('Gasto por dia','<div class="fx-card"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="fx-label">Média</span><span class="num fx-fig">R$ 93<span style="font-size:13px;color:var(--mute);font-weight:500">/dia</span></span></div><div class="days" style="margin-top:12px">'+Array.from({length:30},(_,i)=>{const h=[8,4,0,12,30,6,0,58,10,96,4,8,0,20,40,6,0,30,14,48,8,0,12,6,22,36,4,10,8,14][i];return '<i class="'+(i===29?'today':h>40?'on':'')+'" style="height:'+Math.max(6,h)+'%"></i>'}).join('')+'</div><div class="fx-label num" style="display:flex;justify-content:space-between;margin-top:6px"><span>1 nov</span><span>hoje</span></div></div>')
+ +sec('Lançamentos','<div class="fx-card list">'+row('bag','iFood','20 de nov · Nubank','−R$ 58,90')+row('health','Farmácia','18 de nov · Débito','−R$ 89,90')+row('car','Uber','26 de nov · Nubank','−R$ 120,00')+'</div>','Ver todos')
+const cal=()=>{let h=['D','S','T','Q','Q','S','S'].map(d=>'<span class="h">'+d+'</span>').join('');h+='<span></span>'.repeat(6);for(let d=1;d<=30;d++)h+='<span class="'+(d===30?'t':d===5?'d p':[10,12].includes(d)?'d':'')+'">'+d+'</span>';return h}
+const agenda=head('Agenda','Novembro',av)
+ +'<div class="fx-seg"><button aria-pressed="true">Calendário</button><button aria-pressed="false">Ritmo do mês</button></div>'
+ +'<div class="fx-card"><div class="cal">'+cal()+'</div><div class="fx-label" style="display:flex;gap:14px;margin-top:12px"><span>● conta</span><span style="color:var(--pos)">● entrada</span></div></div>'
+ +sec('Hoje','<div class="fx-card"><p class="fx-row-meta" style="margin:0;font-size:15px;color:var(--ink-2)">Nenhuma conta ou entrada hoje.</p></div>')
+ +sec('Até o fim do mês','<div class="fx-card list">'+row('bolt','Luz','Dia 10 · paga','<span class="fx-badge pos">Paga</span>')+row('fluxi','Netflix','Dia 12 · Nubank','<span class="fx-badge pos">Paga</span>')+'</div>')
+const carteira=head('O que está planejado','Carteira','<button class="fx-btn secondary" style="width:44px;padding:0" aria-label="Novo">+</button>')
+ +'<div class="fx-seg" style="overflow:hidden"><button aria-pressed="true">Cartões</button><button aria-pressed="false">Contas</button><button aria-pressed="false">Metas</button></div>'
+ +'<div class="cc"><div style="display:flex;justify-content:space-between"><b style="font-size:17px">Nubank</b><span style="font-size:12px;opacity:.75">fecha 3 · vence 10</span></div><div><span style="font-size:13px;opacity:.8">Fatura aberta</span><p class="num" style="font-size:32px;font-weight:500;letter-spacing:-.03em;margin:2px 0 12px">R$ 478,90</p><div class="bar"><i></i></div><div style="display:flex;justify-content:space-between;font-size:12px;opacity:.75;margin-top:6px" class="num"><span>usado R$ 479</span><span>livre R$ 4.521</span></div></div></div>'
+ +sec('Fatura aberta','<div class="fx-card list">'+row('bag','iFood','20 de nov','R$ 58,90')+row('car','Uber','26 de nov','R$ 120,00')+row('bag','Tênis · 1/3','15 de nov','R$ 100,00')+'</div>','Ver tudo')
+ +sec('Próximas faturas','<div class="fx-card list">'+row('wallet','Janeiro','2 parcelas','R$ 200,00')+row('wallet','Fevereiro','1 parcela','R$ 100,00')+'</div>')
+const lancar='<div class="sheet-h"><button class="fx-btn secondary" style="width:44px;padding:0" aria-label="Voltar">‹</button><b style="font-size:15px">Lançar</b><span style="width:44px"></span></div>'
+ +'<div class="fx-seg"><button aria-pressed="true">Saída</button><button aria-pressed="false">Entrada</button></div>'
+ +'<div style="text-align:center"><p class="num fx-fig-hero" style="margin:8px 0 2px"><span class="cur">R$</span>23,50</p><p class="fx-label" style="margin:0">Almoço · hoje</p></div>'
+ +'<div style="display:flex;flex-direction:column;gap:10px"><span class="fx-label">Categoria</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="fx-chip" aria-pressed="true">Alimentação</button><button class="fx-chip" aria-pressed="false">Mercado</button><button class="fx-chip" aria-pressed="false">Transporte</button></div><span class="fx-label">Pagar com</span><div style="display:flex;gap:8px"><button class="fx-chip" aria-pressed="true">Débito/Pix</button><button class="fx-chip" aria-pressed="false">Nubank</button></div></div>'
+ +'<div class="keys">'+['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(k=>'<button class="'+(k===','||k==='⌫'?'x':'')+'">'+k+'</button>').join('')+'</div><button class="fx-btn primary">Lançar R$ 23,50</button>'
+const telas=[['Início',m=>inicio(m),'Início'],['Fluxo',()=>fluxo,'Fluxo'],['Agenda',()=>agenda,'Agenda'],['Carteira',()=>carteira,'Carteira'],['Lançar',()=>lancar,null]]
+let modo='reta'
+const monta=()=>{document.getElementById('fones').innerHTML=telas.map(([n,f,on])=>'<figure><figcaption>'+n+'</figcaption><div class="cel fx"><div class="sc"><div class="fx-screen" style="gap:'+(n==='Lançar'?'20px':'32px')+'">'+f(modo)+'</div></div>'+(on?nav(on):'')+'</div></figure>').join('')
+ for(const el of document.querySelectorAll('#fones [data-i]'))el.innerHTML=ic(el.dataset.i,20)
+ const g=document.querySelector('.g-ini');g.innerHTML=modo==='reta'?reta(.34):arco('fora',.34)}
+for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>{modo=b.dataset.m;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);monta()}
+monta()
+}
 /* tema */
 for(const b of document.querySelectorAll('[data-t]')) if(b.tagName==='BUTTON') b.onclick=()=>{document.documentElement.dataset.t=b.dataset.t;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b)}
 
